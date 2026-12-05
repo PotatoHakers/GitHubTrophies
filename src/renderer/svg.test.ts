@@ -3,36 +3,54 @@ import assert from "node:assert/strict";
 import { ACHIEVEMENTS } from "../config/achievements.js";
 import { evaluateAchievements } from "../engine/achievements.js";
 import { createSampleStats } from "../sample.js";
-import { renderTrophiesSvg, sortAchievementsLikeTrophies } from "./svg.js";
-import { iconMarkup } from "./icons.js";
+import { renderTrophiesSvg } from "./svg.js";
 
-test("renders twelve distinct trophy cups with unique achievement colours", () => {
-  const states = evaluateAchievements(createSampleStats(), ACHIEVEMENTS);
-  const svg = renderTrophiesSvg(createSampleStats(), states);
+test("renders the exact nine-card source layout with Tokyo Night colors", () => {
+  const stats = createSampleStats();
+  const svg = renderTrophiesSvg(stats, evaluateAchievements(stats, ACHIEVEMENTS));
 
-  assert.equal(ACHIEVEMENTS.length, 12);
-  assert.equal(new Set(ACHIEVEMENTS.map((item) => item.icon)).size, 12);
-  assert.equal(new Set(ACHIEVEMENTS.map((item) => item.accentColor)).size, 12);
-  assert.equal((svg.match(/<rect width="268" height="116"/g) ?? []).length, 12);
-  assert.equal((svg.match(/<animate attributeName="width"/g) ?? []).length, 12);
-  assert.equal((svg.match(/begin="0s"/g) ?? []).length, 12);
-  assert.equal((svg.match(/data-tier-jewel="true"/g) ?? []).length, 12);
-  assert.ok(svg.includes("Pull Shark"));
-  assert.ok(svg.includes("Galaxy Brain"));
-  assert.ok(svg.includes("12 / 12 unlocked"));
+  assert.equal(ACHIEVEMENTS.length, 9);
+  assert.match(svg, /width="720"/);
+  assert.match(svg, /height="232"/);
+  assert.match(svg, /viewBox="0 0 720 232"/);
+  for (const title of [
+    "MultiLanguage", "Repositories", "Commits", "PullRequest", "Issues",
+    "Stars", "Experience", "Followers", "Reviews",
+  ]) {
+    assert.ok(svg.includes("<text"));
+    assert.ok(svg.includes(title));
+  }
+  for (const caption of [
+    "Rainbow Lang User", "Deep Repo Creator", "Ultra Committer", "Hyper Puller",
+    "High Issuer", "You are a Star", "Intermediate Dev", "First Friend", "New Reviewer",
+  ]) {
+    assert.ok(svg.includes(caption));
+  }
+
+  assert.equal((svg.match(/Rank-progress/g) ?? []).length, 9);
+  assert.equal((svg.match(/@keyframes [A-Za-z]+RankAnimation/g) ?? []).length, 9);
+  assert.equal((svg.match(/pt<\/text>/g) ?? []).length, 9);
+  for (const oldColor of ["#e1e4e8", "#282c34", "#e06c75", "#c678dd", "#61afef", "#e5c07b", "#98c379", "#56b6c2", "#AAA", "#abb2bf", "#FFF"]) {
+    assert.equal(svg.includes(oldColor), false, "old color should be replaced: " + oldColor);
+  }
+  assert.ok(svg.includes("#1a1b27"));
+  assert.ok(svg.includes("#f7768e"));
+  assert.ok(svg.includes("#bb9af7"));
+  assert.ok(svg.includes("#7aa2f7"));
+  assert.ok(svg.includes("#e0af68"));
+  assert.ok(svg.includes("#9ece6a"));
+  assert.ok(svg.includes("#7dcfff"));
 });
 
-test("achievement glyph sits in the cup bowl, not over the stem", () => {
-  const icon = iconMarkup("code", "#7aa2f7", "#e0af68", 72);
-  assert.ok(icon.includes('viewBox="0 0 70 70"'));
-  assert.ok(icon.includes('transform="translate(24 13) scale(.36)"'));
-  assert.ok(icon.includes('data-tier-jewel="true"'));
-});
+test("keeps trophy order fixed and updates labels and animated bars from live stats", () => {
+  const stats = { ...createSampleStats(), uniqueLanguages: 8, repositories: 24, commits: 1_250 };
+  const svg = renderTrophiesSvg(stats, evaluateAchievements(stats, ACHIEVEMENTS));
 
-test("sorts highest trophy tiers first and locked trophies last", () => {
-  const states = evaluateAchievements(createSampleStats(), ACHIEVEMENTS);
-  const sorted = sortAchievementsLikeTrophies(states);
-  const ranks = sorted.map((item) => item.unlockedTier?.name ?? "Locked");
-  const order = ["Mythic", "Platinum", "Gold", "Silver", "Bronze", "Locked"];
-  assert.deepEqual(ranks, [...ranks].sort((a, b) => order.indexOf(a) - order.indexOf(b)));
+  assert.ok(svg.includes(">8pt</text>"));
+  assert.ok(svg.includes(">24pt</text>"));
+  assert.ok(svg.includes(">1,250pt</text>"));
+  assert.ok(svg.includes("width: 40.00px"));
+  assert.ok(svg.indexOf("MultiLanguage") < svg.indexOf("Repositories"));
+  assert.ok(svg.indexOf("Repositories") < svg.indexOf("Commits"));
+  assert.ok(svg.indexOf("Experience") < svg.indexOf("Followers"));
 });
