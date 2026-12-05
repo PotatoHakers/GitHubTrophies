@@ -19,7 +19,7 @@ test("renders fifteen unique trophy cups in the original Tokyo Night card layout
   assert.equal((svg.match(/<animate attributeName="width"/g) ?? []).length, 15);
   assert.equal((svg.match(/data-tier-jewel="true"/g) ?? []).length, 15);
   assert.ok(svg.includes('width="900"'));
-  assert.ok(svg.includes('height="716"'));
+  assert.ok(svg.includes('height="742"'));
   assert.ok(svg.includes('data-tokyo-night-background="true"'));
   assert.ok(svg.includes('fill="#1a1b27"'));
   assert.ok(svg.includes("url(#tokyo-night-glow)"));
