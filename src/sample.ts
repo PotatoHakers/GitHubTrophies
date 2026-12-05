@@ -21,6 +21,9 @@ export function createSampleStats(): GithubStats {
     longestStreak: 31,
     followers: 42,
     accountAgeDays: 1_460,
+    forks: 18,
+    watchers: 68,
+    topRepositoryStars: 42,
     languages: [
       { name: "CSS", bytes: 35, percentage: 35.32 },
       { name: "Python", bytes: 27, percentage: 26.83 },

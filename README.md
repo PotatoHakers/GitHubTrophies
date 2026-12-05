@@ -1,39 +1,44 @@
 # Tokyo Night Trophies
 
-A self-hosted GitHub profile achievements board. It collects profile and contribution activity through the GitHub GraphQL API and renders **12 custom vector trophies** in an animated Tokyo Night SVG.
+A self-hosted GitHub profile achievements board. It collects activity and repository statistics through the GitHub GraphQL API and renders **15 animated SVG trophies**.
 
 ## Preview
 
 ![Animated Tokyo Night trophies](https://raw.githubusercontent.com/PotatoHakers/GitHubTrophies/master/dist/trophies.svg)
 
-## The 12 trophies
+## The 15 trophies
 
-| Trophy | Caption | Live metric |
-| --- | --- | --- |
-| **MultiLanguage** | Rainbow Lang User | Distinct programming languages |
-| **Repositories** | Deep Repo Creator | Owned repositories, excluding forks |
-| **Commits** | Ultra Committer | Commits made in the last 365 days |
-| **PullRequest** | Hyper Puller | Pull request activity in the last 365 days |
-| **Issues** | High Issuer | Issue contributions in the last 365 days |
-| **Stars** | You are a Star | Stars earned by your own repositories |
-| **Experience** | Intermediate Dev | Days since the GitHub account was created |
-| **Followers** | First Friend | People who follow the GitHub profile |
-| **Reviews** | New Reviewer | Pull request reviews in the last 365 days |
-| **Yearly Contributions** | Code All Year | All GitHub contributions in the last 365 days |
-| **Daily Streak** | Never Miss A Day | Current run of active days |
-| **Longest Streak** | Your Personal Best | Longest run of active days |
+| Trophy | What it tracks |
+| --- | --- |
+| **Commit Forge** | Commits made in the last 365 days |
+| **Pull Shark** | Pull request contributions in the last 365 days |
+| **Galaxy Brain** | Pull request reviews in the last 365 days |
+| **Starstruck** | Stars earned across owned repositories |
+| **Polyglot** | Distinct programming languages across owned repositories |
+| **Streak Master** | Longest run of active days |
+| **Repo Architect** | Owned repositories, excluding forks |
+| **Issue Hunter** | Issue contributions in the last 365 days |
+| **Year of Code** | All GitHub contributions in the last 365 days |
+| **Daily Grind** | Current run of active days |
+| **Community Builder** | People following the GitHub profile |
+| **GitHub Veteran** | Days since the GitHub account was created |
+| **Fork Magnet** | Total forks across owned repositories |
+| **Watch Tower** | Total watchers across owned repositories |
+| **Flagship Project** | Stars on the most-starred owned repository |
 
-## Visual design
+## Design
 
-Each achievement has its own hand-built SVG cup: a shaded bowl, handles, stem, base, decorative highlights, an individual glyph, and a separate level jewel. The board uses a deep Tokyo Night background with raised navy cards, slate borders, and a balanced set of pink, lavender, blue, cyan, green, amber, and teal accents.
+The original 12 achievement identities are retained and expanded to 15. The visual layout follows the linked profile trophy SVG: compact 110×110 transparent tiles in a six-column grid, with a gold title, large laurel wreath, custom coloured cup, rank label, value threshold, and animated progress bar. A Tokyo Night background and subtle radial glows tie the collection together.
 
-The 12 cards use a fixed 3×4 grid. Values and progress bars are generated from the live profile stats; bars animate in a short stagger. Rank levels are independent of achievement accent colours: Locked, Bronze, Silver, Gold, Platinum, and Mythic.
+Each trophy is drawn as layered SVG: an open botanical laurel wreath frames a gradient cup bowl with curved handles, reflective highlight, stem, pedestal, individual achievement glyph, and a separate jewel for its current level. Progress bars animate when the SVG loads. The level remains independent from the permanent achievement colour.
+
+Levels: Locked, Bronze, Silver, Gold, Platinum, and Mythic.
 
 ## Stack
 
 - Node.js 24+
 - TypeScript
-- GitHub GraphQL API with cursor pagination
+- GitHub GraphQL API with repository pagination
 - Animated SVG using SMIL (no JavaScript or GIF)
 - GitHub Actions for CI and daily generation
 
@@ -62,19 +67,17 @@ Never commit `.env` or paste a personal access token into source files.
 3. Under **Settings → Actions → General → Workflow permissions**, enable **Read and write permissions**.
 4. Run **Actions → Generate Tokyo Night Trophies** once. After that, generation runs daily.
 
-The CI workflow type-checks the project, runs tests, builds TypeScript, and verifies sample SVG generation. The generator commits `dist/trophies.svg` only when the board changes.
-
 ## Embed in a GitHub profile README
 
 ```html
 <p align="center">
-  <img src="https://raw.githubusercontent.com/PotatoHakers/GitHubTrophies/master/dist/trophies.svg" width="900" alt="GitHub trophies" />
+  <img src="https://raw.githubusercontent.com/PotatoHakers/GitHubTrophies/master/dist/trophies.svg" width="720" alt="GitHub trophies" />
 </p>
 ```
 
-## Configure achievements
+## Configure trophies
 
-Edit `src/config/achievements.ts` to adjust trophy captions, accent colours, and rank thresholds. Edit `src/renderer/icons.ts` to refine the vector cup artwork, and `src/config/theme.ts` to adjust the Tokyo Night background and palette.
+Edit `src/config/achievements.ts` to change trophy names, colours, and tier thresholds. Edit `src/renderer/icons.ts` to refine the vector cup artwork, `src/config/theme.ts` to adjust the Tokyo Night palette, and `src/api/github.ts` to extend the collected statistics.
 
 ## License
 
