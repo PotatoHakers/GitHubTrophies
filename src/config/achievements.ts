@@ -5,9 +5,9 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   {
     id: "commit-forge",
     title: "Commit Forge",
-    description: "Commits made in the last 365 days",
     metric: "commits",
     icon: "code",
+    accentColor: "#7aa2f7",
     tiers: [
       { name: "Bronze", requirement: 100, rarity: "common", color: TIER_COLORS.bronze },
       { name: "Silver", requirement: 250, rarity: "rare", color: TIER_COLORS.silver },
@@ -18,10 +18,10 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   },
   {
     id: "pull-request-pro",
-    title: "Pull Request Pro",
-    description: "Pull request activity in the last 365 days",
+    title: "Pull Shark",
     metric: "pullRequests",
     icon: "pull-request",
+    accentColor: "#bb9af7",
     tiers: [
       { name: "Bronze", requirement: 5, rarity: "common", color: TIER_COLORS.bronze },
       { name: "Silver", requirement: 15, rarity: "rare", color: TIER_COLORS.silver },
@@ -32,10 +32,10 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   },
   {
     id: "code-reviewer",
-    title: "Code Reviewer",
-    description: "Pull request reviews in the last 365 days",
+    title: "Galaxy Brain",
     metric: "reviews",
     icon: "review",
+    accentColor: "#f7768e",
     tiers: [
       { name: "Bronze", requirement: 1, rarity: "common", color: TIER_COLORS.bronze },
       { name: "Silver", requirement: 5, rarity: "rare", color: TIER_COLORS.silver },
@@ -46,10 +46,10 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   },
   {
     id: "star-collector",
-    title: "Star Collector",
-    description: "Stars earned by your own repositories",
+    title: "Starstruck",
     metric: "stars",
     icon: "star",
+    accentColor: "#e0af68",
     tiers: [
       { name: "Bronze", requirement: 5, rarity: "common", color: TIER_COLORS.bronze },
       { name: "Silver", requirement: 15, rarity: "rare", color: TIER_COLORS.silver },
@@ -60,10 +60,10 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   },
   {
     id: "multilanguage",
-    title: "Multilanguage",
-    description: "Programming languages used across your repositories",
+    title: "Polyglot",
     metric: "uniqueLanguages",
     icon: "globe",
+    accentColor: "#7dcfff",
     tiers: [
       { name: "Bronze", requirement: 2, rarity: "common", color: TIER_COLORS.bronze },
       { name: "Silver", requirement: 4, rarity: "rare", color: TIER_COLORS.silver },
@@ -74,10 +74,10 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   },
   {
     id: "longest-streak",
-    title: "Longest Streak",
-    description: "Your longest run of active days in a row",
+    title: "Streak Master",
     metric: "longestStreak",
     icon: "flame",
+    accentColor: "#9ece6a",
     valueSuffix: "d",
     tiers: [
       { name: "Bronze", requirement: 3, rarity: "common", color: TIER_COLORS.bronze },
@@ -89,10 +89,10 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   },
   {
     id: "repository-builder",
-    title: "Repository Builder",
-    description: "Your owned repositories, excluding forks",
+    title: "Repo Architect",
     metric: "repositories",
     icon: "repository",
+    accentColor: "#ff9e64",
     tiers: [
       { name: "Bronze", requirement: 1, rarity: "common", color: TIER_COLORS.bronze },
       { name: "Silver", requirement: 5, rarity: "rare", color: TIER_COLORS.silver },
@@ -103,10 +103,10 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   },
   {
     id: "issue-solver",
-    title: "Issue Solver",
-    description: "Issue contributions in the last 365 days",
+    title: "Issue Hunter",
     metric: "issues",
     icon: "issue",
+    accentColor: "#2ac3de",
     tiers: [
       { name: "Bronze", requirement: 1, rarity: "common", color: TIER_COLORS.bronze },
       { name: "Silver", requirement: 5, rarity: "rare", color: TIER_COLORS.silver },
@@ -117,10 +117,10 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   },
   {
     id: "yearly-contributions",
-    title: "Yearly Contributions",
-    description: "All GitHub contributions in the last 365 days",
+    title: "Year of Code",
     metric: "contributions",
     icon: "activity",
+    accentColor: "#c099ff",
     tiers: [
       { name: "Bronze", requirement: 100, rarity: "common", color: TIER_COLORS.bronze },
       { name: "Silver", requirement: 250, rarity: "rare", color: TIER_COLORS.silver },
@@ -131,10 +131,10 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   },
   {
     id: "daily-streak",
-    title: "Daily Streak",
-    description: "Your current run of active days in a row",
+    title: "Daily Grind",
     metric: "currentStreak",
-    icon: "flame",
+    icon: "streak",
+    accentColor: "#73daca",
     valueSuffix: "d",
     tiers: [
       { name: "Bronze", requirement: 1, rarity: "common", color: TIER_COLORS.bronze },
@@ -146,10 +146,10 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   },
   {
     id: "community-magnet",
-    title: "Community Magnet",
-    description: "People who follow your GitHub profile",
+    title: "Community Builder",
     metric: "followers",
-    icon: "star",
+    icon: "followers",
+    accentColor: "#fca7ea",
     tiers: [
       { name: "Bronze", requirement: 1, rarity: "common", color: TIER_COLORS.bronze },
       { name: "Silver", requirement: 5, rarity: "rare", color: TIER_COLORS.silver },
@@ -161,9 +161,9 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   {
     id: "github-veteran",
     title: "GitHub Veteran",
-    description: "Days since your GitHub account was created",
     metric: "accountAgeDays",
-    icon: "activity",
+    icon: "languages",
+    accentColor: "#a9b1d6",
     valueSuffix: "d",
     tiers: [
       { name: "Bronze", requirement: 365, rarity: "common", color: TIER_COLORS.bronze },
