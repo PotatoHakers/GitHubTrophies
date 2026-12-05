@@ -3,34 +3,51 @@ import { calculateStreaks } from "../engine/streaks.js";
 
 const GRAPHQL_ENDPOINT = "https://api.github.com/graphql";
 
-interface GraphQLResponse {
-  data?: {
-    user?: {
-      login: string;
-      name: string | null;
-      contributionsCollection: {
-        totalCommitContributions: number;
-        totalPullRequestContributions: number;
-        totalIssueContributions: number;
-        totalPullRequestReviewContributions: number;
-        contributionCalendar: {
-          totalContributions: number;
-          weeks: Array<{ contributionDays: Array<{ date: string; contributionCount: number }> }>;
-        };
-      };
-      repositories: {
-        totalCount: number;
-        nodes: Array<{
-          stargazerCount: number;
-          languages: { edges: Array<{ size: number; node: { name: string } }> };
-        }>;
-      };
-    } | null;
+interface ContributionDay {
+  date: string;
+  contributionCount: number;
+}
+
+interface ContributionCollection {
+  totalCommitContributions: number;
+  totalPullRequestContributions: number;
+  totalIssueContributions: number;
+  totalPullRequestReviewContributions: number;
+  contributionCalendar: {
+    totalContributions: number;
+    weeks: Array<{ contributionDays: ContributionDay[] }>;
   };
+}
+
+interface RepositoryNode {
+  stargazerCount: number;
+  languages: {
+    edges: Array<{ size: number; node: { name: string } }>;
+  };
+}
+
+interface RepositoryConnection {
+  totalCount: number;
+  pageInfo: {
+    hasNextPage: boolean;
+    endCursor: string | null;
+  };
+  nodes: RepositoryNode[];
+}
+
+interface GraphQLUser {
+  login: string;
+  name: string | null;
+  contributionsCollection?: ContributionCollection;
+  repositories?: RepositoryConnection;
+}
+
+interface GraphQLResponse {
+  data?: { user?: GraphQLUser | null };
   errors?: Array<{ message: string }>;
 }
 
-const QUERY = `
+const STATS_QUERY = `
   query TrophyStats($login: String!, $from: DateTime!, $to: DateTime!) {
     user(login: $login) {
       login
@@ -52,6 +69,10 @@ const QUERY = `
       }
       repositories(ownerAffiliations: OWNER, first: 100, isFork: false) {
         totalCount
+        pageInfo {
+          hasNextPage
+          endCursor
+        }
         nodes {
           stargazerCount
           languages(first: 20, orderBy: SIZE) {
@@ -66,9 +87,35 @@ const QUERY = `
   }
 `;
 
-export async function fetchGithubStats(login: string, token: string): Promise<GithubStats> {
-  const end = new Date();
-  const start = new Date(end.getTime() - 365 * 86_400_000);
+const REPOSITORIES_QUERY = `
+  query TrophyRepositories($login: String!, $after: String) {
+    user(login: $login) {
+      login
+      repositories(ownerAffiliations: OWNER, first: 100, after: $after, isFork: false) {
+        totalCount
+        pageInfo {
+          hasNextPage
+          endCursor
+        }
+        nodes {
+          stargazerCount
+          languages(first: 20, orderBy: SIZE) {
+            edges {
+              size
+              node { name }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+async function requestGraphQL(
+  query: string,
+  variables: Record<string, string | null>,
+  token: string,
+): Promise<GraphQLUser> {
   const response = await fetch(GRAPHQL_ENDPOINT, {
     method: "POST",
     headers: {
@@ -77,10 +124,7 @@ export async function fetchGithubStats(login: string, token: string): Promise<Gi
       Accept: "application/vnd.github+json",
       "User-Agent": "tokyo-night-trophies",
     },
-    body: JSON.stringify({
-      query: QUERY,
-      variables: { login, from: start.toISOString(), to: end.toISOString() },
-    }),
+    body: JSON.stringify({ query, variables }),
   });
 
   if (!response.ok) {
@@ -94,17 +138,63 @@ export async function fetchGithubStats(login: string, token: string): Promise<Gi
 
   const user = payload.data?.user;
   if (!user) {
-    throw new Error(`GitHub user "${login}" was not found or is not accessible to this token.`);
+    throw new Error("The GitHub profile was not found or is not accessible to this token.");
   }
 
-  const contributionDays = user.contributionsCollection.contributionCalendar.weeks.flatMap(
+  return user;
+}
+
+export async function fetchGithubStats(login: string, token: string): Promise<GithubStats> {
+  const end = new Date();
+  const start = new Date(end.getTime() - 365 * 86_400_000);
+  const dateVariables = {
+    login,
+    from: start.toISOString(),
+    to: end.toISOString(),
+  };
+
+  const user = await requestGraphQL(STATS_QUERY, dateVariables, token);
+  const collection = user.contributionsCollection;
+  const initialRepositories = user.repositories;
+
+  if (!collection || !initialRepositories) {
+    throw new Error("GitHub returned an incomplete profile response.");
+  }
+
+  // GitHub connections are paginated; collect every owned, non-fork repository.
+  const repositories = [...initialRepositories.nodes];
+  let hasNextPage = initialRepositories.pageInfo.hasNextPage;
+  let cursor = initialRepositories.pageInfo.endCursor;
+
+  while (hasNextPage) {
+    if (!cursor) {
+      throw new Error("GitHub indicated another repository page but returned no pagination cursor.");
+    }
+
+    const nextPage = await requestGraphQL(
+      REPOSITORIES_QUERY,
+      { login, after: cursor },
+      token,
+    );
+    const connection = nextPage.repositories;
+
+    if (!connection) {
+      throw new Error("GitHub returned an incomplete repository page.");
+    }
+
+    repositories.push(...connection.nodes);
+    hasNextPage = connection.pageInfo.hasNextPage;
+    cursor = connection.pageInfo.endCursor;
+  }
+
+  const contributionDays = collection.contributionCalendar.weeks.flatMap(
     (week) => week.contributionDays,
   );
   const streaks = calculateStreaks(contributionDays);
 
   const languageBytes = new Map<string, number>();
   let stars = 0;
-  for (const repository of user.repositories.nodes) {
+  for (const repository of repositories) {
     stars += repository.stargazerCount;
     for (const edge of repository.languages.edges) {
       languageBytes.set(edge.node.name, (languageBytes.get(edge.node.name) ?? 0) + edge.size);
@@ -120,7 +210,6 @@ export async function fetchGithubStats(login: string, token: string): Promise<Gi
     }))
     .sort((a, b) => b.bytes - a.bytes);
 
-  const collection = user.contributionsCollection;
   return {
     login: user.login,
     displayName: user.name ?? user.login,
@@ -132,7 +221,7 @@ export async function fetchGithubStats(login: string, token: string): Promise<Gi
     issues: collection.totalIssueContributions,
     reviews: collection.totalPullRequestReviewContributions,
     stars,
-    repositories: user.repositories.totalCount,
+    repositories: initialRepositories.totalCount,
     uniqueLanguages: languages.length,
     contributions: collection.contributionCalendar.totalContributions,
     currentStreak: streaks.currentStreak,
