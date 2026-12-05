@@ -61,7 +61,7 @@ export function renderTrophiesSvg(stats: GithubStats, achievements: AchievementS
   const gapY = 14;
   const height = startY + rows * cardHeight + Math.max(0, rows - 1) * gapY + 24;
   const unlocked = achievements.filter((item) => item.unlockedTier).length;
-  const cards = achievements.map(cardMarkup).join("\\n");
+  const cards = achievements.map(cardMarkup).join("\n");
   const headerTitle = escapeXml(`${stats.displayName}'s trophies`);
   const summary = `${unlocked} / ${achievements.length} unlocked`;
 
