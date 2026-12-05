@@ -14,7 +14,7 @@ const SYMBOLS: Record<AchievementDefinition["icon"], string> = {
   followers: '<circle cx="25" cy="21" r="8"/><path d="M9 48c1-10 7-15 16-15s15 5 16 15"/><path d="M42 17c6 1 9 5 9 10s-3 8-8 9m-1 2c6 1 9 4 10 10"/>',
   languages: '<path d="M10 16h26M23 10v6c0 13-7 21-15 25m4-18c4 6 10 11 17 14M39 46l8-22 8 22m-13-7h10"/>',
   "git-fork": '<circle cx="16" cy="15" r="5"/><circle cx="42" cy="15" r="5"/><circle cx="29" cy="43" r="5"/><path d="M16 20v5a8 8 0 0 0 8 8h5m13-13v5a8 8 0 0 1-8 8h-5M29 33v5"/>',
-  eye: '<path d="M5 29s9-16 24-16 24 16 24 16-9 16-24 16S5 29 5 29Z"/><circle cx="29" cy="29" r="8"/><circle cx="29" cy="29" r="2" fill="currentColor" stroke="none"/>',
+  eye: '<path d="M5 29s9-16 24-16 24 16 24 16-9 16-24 16S5 29 5 29Z"/><circle cx="29" cy="29" r="8"/><circle cx="29" cy="29" r="2" fill="#c0caf5" stroke="none"/>',
   crown: '<path d="m7 18 12 10 10-17 10 17 12-10-5 27H12L7 18Z"/><path d="M15 51h28"/>',
 };
 
