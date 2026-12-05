@@ -75,7 +75,7 @@ const STATS_QUERY = `
         }
         nodes {
           stargazerCount
-          languages(first: 20, orderBy: SIZE) {
+          languages(first: 20, orderBy: { field: SIZE, direction: DESC }) {
             edges {
               size
               node { name }
@@ -99,7 +99,7 @@ const REPOSITORIES_QUERY = `
         }
         nodes {
           stargazerCount
-          languages(first: 20, orderBy: SIZE) {
+          languages(first: 20, orderBy: { field: SIZE, direction: DESC }) {
             edges {
               size
               node { name }
