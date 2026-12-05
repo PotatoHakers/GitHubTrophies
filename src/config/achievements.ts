@@ -173,8 +173,6 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
       { name: "Mythic", requirement: 2_555, rarity: "mythic", color: TIER_COLORS.mythic },
     ],
   },
-,
-
   {
     id: "fork-magnet",
     title: "Fork Magnet",
