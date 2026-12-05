@@ -53,7 +53,9 @@ export function sortAchievementsLikeTrophies(achievements: AchievementState[]): 
   return [...achievements].sort((a, b) => {
     const aTier = a.unlockedTier?.name ?? "";
     const bTier = b.unlockedTier?.name ?? "";
-    const tierDiff = TIER_ORDER.indexOf(aTier) - TIER_ORDER.indexOf(bTier);
+    const aRank = aTier ? TIER_ORDER.indexOf(aTier) : TIER_ORDER.length;
+    const bRank = bTier ? TIER_ORDER.indexOf(bTier) : TIER_ORDER.length;
+    const tierDiff = aRank - bRank;
     if (tierDiff !== 0) return tierDiff;
     if (a.progress !== b.progress) return b.progress - a.progress;
     return a.definition.title.localeCompare(b.definition.title);
