@@ -1,48 +1,27 @@
-# Create the GitHub repository
+# Repository setup
 
-The starter is prepared for this repository:
+This project is already hosted at [PotatoHakers/GitHubTrophies](https://github.com/PotatoHakers/GitHubTrophies). You do not need to create another repository or run `git init`.
 
-- Owner: `PotatoHakers`
-- Name: `tokyo-night-trophies`
-- Visibility: Public
-- Description: `A customizable Tokyo Night GitHub achievements and trophies generator.`
+## Enable automatic trophy generation
 
-## Option A — GitHub CLI
+1. Create a GitHub personal access token with `read:user` permission. Add private repository access only if private statistics are required.
+2. In this repository, open **Settings → Secrets and variables → Actions**.
+3. Add a repository secret named `PROFILE_STATS_TOKEN` containing the token.
+4. Open **Settings → Actions → General → Workflow permissions** and select **Read and write permissions**.
+5. Open **Actions → Generate Tokyo Night Trophies → Run workflow**.
 
-From this project directory, run:
+The workflow validates the project, fetches the profile data for `PotatoHakers`, renders `dist/trophies.svg` and `dist/trophy-intro.gif`, and commits the assets only when they have changed.
 
-```bash
-gh auth login
-gh repo create PotatoHakers/tokyo-night-trophies \
-  --public \
-  --description "A customizable Tokyo Night GitHub achievements and trophies generator." \
-  --source=. \
-  --remote=origin \
-  --push
-```
-
-## Option B — GitHub website + git
-
-1. Open https://github.com/new
-2. Select `PotatoHakers` as owner and enter `tokyo-night-trophies` as the repository name.
-3. Choose **Public**. Leave README, `.gitignore`, and license initialization unchecked because they are already included here.
-4. In this project directory, run:
+## Local development
 
 ```bash
-git init -b main
-git add .
-git commit -m "chore: bootstrap Tokyo Night Trophies"
-git remote add origin https://github.com/PotatoHakers/tokyo-night-trophies.git
-git push -u origin main
+npm install
+cp .env.example .env
+# Add GITHUB_TOKEN and GITHUB_LOGIN to .env
+npm run typecheck
+npm test
+npm run build
+npm run generate:sample
 ```
 
-## Enable automatic generation
-
-After the first push:
-
-1. Add repository secret `PROFILE_STATS_TOKEN`.
-2. The token should have `read:user`; add repository access only if private repository data is required.
-3. In Settings → Actions → General → Workflow permissions, allow read and write permissions so the workflow can commit generated SVG/GIF files.
-4. Open Actions → Generate Tokyo Night Trophies → Run workflow.
-
-The project currently contains a sample preview. Real GitHub data is fetched after the secret is configured and the workflow is run.
+For live data, set `GITHUB_TOKEN` and `GITHUB_LOGIN` in `.env`, then run `npm run generate`. Keep `.env` out of Git.
