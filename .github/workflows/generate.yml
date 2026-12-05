@@ -44,20 +44,20 @@ jobs:
             exit 1
           fi
 
-      - name: Generate trophy assets
+      - name: Generate trophy board
         run: npm run generate
         env:
           GITHUB_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
           GITHUB_LOGIN: PotatoHakers
 
-      - name: Commit generated assets
+      - name: Commit generated board
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dist/trophies.svg dist/trophy-intro.gif
+          git add -A dist
           if git diff --cached --quiet; then
-            echo "Generated assets are already up to date."
+            echo "Generated trophy board is already up to date."
             exit 0
           fi
-          git commit -m "chore: update generated trophies"
+          git commit -m "chore: update generated trophy board"
           git push

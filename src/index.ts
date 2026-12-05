@@ -6,7 +6,6 @@ import { ACHIEVEMENTS } from "./config/achievements.js";
 import { evaluateAchievements } from "./engine/achievements.js";
 import { createSampleStats } from "./sample.js";
 import { renderTrophiesSvg } from "./renderer/svg.js";
-import { renderIntroGif } from "./renderer/intro-gif.js";
 
 async function main(): Promise<void> {
   const sampleMode = process.argv.includes("--sample");
@@ -25,16 +24,10 @@ async function main(): Promise<void> {
   await mkdir(outputDirectory, { recursive: true });
 
   const svg = renderTrophiesSvg(stats, achievements);
-  const gif = await renderIntroGif(achievements[0]!);
-
-  await Promise.all([
-    writeFile(resolve(outputDirectory, "trophies.svg"), svg, "utf8"),
-    writeFile(resolve(outputDirectory, "trophy-intro.gif"), gif),
-  ]);
+  await writeFile(resolve(outputDirectory, "trophies.svg"), svg, "utf8");
 
   console.log(`Generated ${achievements.filter((item) => item.unlockedTier).length}/${achievements.length} unlocked achievements.`);
   console.log(`SVG: ${resolve(outputDirectory, "trophies.svg")}`);
-  console.log(`GIF: ${resolve(outputDirectory, "trophy-intro.gif")}`);
 }
 
 main().catch((error: unknown) => {

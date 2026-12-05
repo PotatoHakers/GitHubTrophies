@@ -1,16 +1,16 @@
 # Repository setup
 
-This project is already hosted at [PotatoHakers/GitHubTrophies](https://github.com/PotatoHakers/GitHubTrophies). You do not need to create another repository or run `git init`.
+This project is hosted at [PotatoHakers/GitHubTrophies](https://github.com/PotatoHakers/GitHubTrophies).
 
 ## Enable automatic trophy generation
 
-1. Create a GitHub personal access token with `read:user` permission. Add private repository access only if private statistics are required.
+1. Create a GitHub personal access token with `read:user` permission.
 2. In this repository, open **Settings → Secrets and variables → Actions**.
-3. Add a repository secret named `PROFILE_STATS_TOKEN` containing the token.
-4. Open **Settings → Actions → General → Workflow permissions** and select **Read and write permissions**.
+3. Add a repository secret named `PROFILE_STATS_TOKEN`.
+4. Under **Settings → Actions → General → Workflow permissions**, select **Read and write permissions**.
 5. Open **Actions → Generate Tokyo Night Trophies → Run workflow**.
 
-The workflow validates the project, fetches the profile data for `PotatoHakers`, renders `dist/trophies.svg` and `dist/trophy-intro.gif`, and commits the assets only when they have changed.
+The workflow fetches the profile statistics, renders the animated `dist/trophies.svg` board with 12 achievements, and commits it only when the SVG changes.
 
 ## Local development
 
