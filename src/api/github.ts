@@ -38,6 +38,8 @@ interface RepositoryConnection {
 interface GraphQLUser {
   login: string;
   name: string | null;
+  createdAt?: string;
+  followers?: { totalCount: number };
   contributionsCollection?: ContributionCollection;
   repositories?: RepositoryConnection;
 }
@@ -52,6 +54,10 @@ const STATS_QUERY = `
     user(login: $login) {
       login
       name
+      createdAt
+      followers {
+        totalCount
+      }
       contributionsCollection(from: $from, to: $to) {
         totalCommitContributions
         totalPullRequestContributions
@@ -156,8 +162,10 @@ export async function fetchGithubStats(login: string, token: string): Promise<Gi
   const user = await requestGraphQL(STATS_QUERY, dateVariables, token);
   const collection = user.contributionsCollection;
   const initialRepositories = user.repositories;
+  const createdAt = user.createdAt ? new Date(user.createdAt) : null;
+  const followers = user.followers?.totalCount;
 
-  if (!collection || !initialRepositories) {
+  if (!collection || !initialRepositories || !createdAt || !Number.isFinite(createdAt.getTime()) || followers === undefined) {
     throw new Error("GitHub returned an incomplete profile response.");
   }
 
@@ -226,6 +234,8 @@ export async function fetchGithubStats(login: string, token: string): Promise<Gi
     contributions: collection.contributionCalendar.totalContributions,
     currentStreak: streaks.currentStreak,
     longestStreak: streaks.longestStreak,
+    followers,
+    accountAgeDays: Math.max(0, Math.floor((end.getTime() - createdAt.getTime()) / 86_400_000)),
     languages,
   };
 }
