@@ -15,10 +15,21 @@ export const TOKYO_NIGHT = {
   red: "#f7768e",
 } as const;
 
+// One stable colour per level: badge, icon accent, card edge and progress bar
+// all use the same token so a level is instantly recognisable.
+export const TIER_COLORS = {
+  locked: TOKYO_NIGHT.muted,
+  bronze: "#c18b5d",
+  silver: "#a9b1d6",
+  gold: "#e0af68",
+  platinum: "#bb9af7",
+  mythic: "#7dcfff",
+} as const;
+
 export const RARITY_COLORS = {
-  common: TOKYO_NIGHT.muted,
-  rare: TOKYO_NIGHT.green,
-  epic: TOKYO_NIGHT.cyan,
-  legendary: TOKYO_NIGHT.purple,
-  mythic: TOKYO_NIGHT.yellow,
+  common: TIER_COLORS.bronze,
+  rare: TIER_COLORS.silver,
+  epic: TIER_COLORS.gold,
+  legendary: TIER_COLORS.platinum,
+  mythic: TIER_COLORS.mythic,
 } as const;
