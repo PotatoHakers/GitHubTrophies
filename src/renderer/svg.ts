@@ -34,7 +34,7 @@ function cardMarkup(state: AchievementState, index: number): string {
   const levelColor = tierColor(state);
   const icon = iconMarkup(state.definition.icon, accent, levelColor, 70);
   const title = escapeXml(state.definition.title);
-  const titleSize = Math.max(7.4, Math.min(11.5, 112 / state.definition.title.length));
+  const titleSize = Math.max(7.8, Math.min(12, 136 / state.definition.title.length));
   const tierName = state.unlockedTier?.name ?? "Locked";
   const progressLabel = state.nextTier
     ? `${formatNumber(state.value)} / ${formatNumber(state.nextTier.requirement)}`
@@ -45,7 +45,7 @@ function cardMarkup(state: AchievementState, index: number): string {
     <g transform="translate(${x} ${y})" data-achievement-card="${state.definition.id}">
       <rect x=".5" y=".5" width="109" height="109" rx="4.5" fill="${C.surface}" fill-opacity=".17" stroke="${C.border}" stroke-opacity=".42"/>
       <g transform="translate(20 12)">${icon}</g>
-      <text x="55" y="16" text-anchor="middle" fill="${C.yellow}" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="${titleSize.toFixed(1)}" font-weight="700" textLength="98" lengthAdjust="spacingAndGlyphs">${title}</text>
+      <text x="55" y="18" text-anchor="middle" fill="${C.yellow}" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="${titleSize.toFixed(1)}" font-weight="700">${title}</text>
       <text x="55" y="85" text-anchor="middle" fill="${levelColor}" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="9.2" font-weight="700">${escapeXml(tierName)}</text>
       <text x="55" y="97" text-anchor="middle" fill="${C.textMuted}" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="8.1" font-weight="700">${escapeXml(progressLabel)}</text>
       <rect x="15" y="101" rx="1" width="80" height="3.2" opacity=".28" fill="${accent}"/>
