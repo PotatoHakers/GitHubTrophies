@@ -1,6 +1,24 @@
 import { Resvg } from "@resvg/resvg-js";
 import { PNG } from "pngjs";
-import { GIFEncoder, applyPalette, quantize } from "gifenc";
+import * as gifenc from "gifenc";
+
+type GifencExports = {
+  GIFEncoder?: typeof gifenc.GIFEncoder;
+  applyPalette?: typeof gifenc.applyPalette;
+  quantize?: typeof gifenc.quantize;
+};
+
+const gifencRuntime = gifenc as unknown as GifencExports & { default?: unknown };
+const gifencDefault = gifencRuntime.default;
+const gifencFallback = gifencDefault as GifencExports | undefined;
+
+const createGifEncoder = gifencRuntime.GIFEncoder
+  ?? gifencFallback?.GIFEncoder
+  ?? (typeof gifencDefault === "function"
+    ? gifencDefault as typeof gifenc.GIFEncoder
+    : undefined);
+const applyColorPalette = gifencRuntime.applyPalette ?? gifencFallback?.applyPalette;
+const quantizeColors = gifencRuntime.quantize ?? gifencFallback?.quantize;
 import type { AchievementState } from "../types.js";
 import { TOKYO_NIGHT as C } from "../config/theme.js";
 
@@ -36,8 +54,12 @@ export async function renderIntroGif(achievement: AchievementState): Promise<Uin
   const frameCount = 16;
   const width = 112;
   const height = 112;
-  const encoder = GIFEncoder();
-  let globalPalette: ReturnType<typeof quantize> | undefined;
+  if (!createGifEncoder || !applyColorPalette || !quantizeColors) {
+    throw new Error("The installed gifenc package does not expose the required encoder and palette functions.");
+  }
+
+  const encoder = createGifEncoder();
+  let globalPalette: ReturnType<typeof gifenc.quantize> | undefined;
 
   for (let frame = 0; frame < frameCount; frame += 1) {
     const progress = frame / (frameCount - 1);
@@ -47,8 +69,8 @@ export async function renderIntroGif(achievement: AchievementState): Promise<Uin
     const decoded = PNG.sync.read(Buffer.from(pngBuffer));
     const rgba = new Uint8Array(decoded.data);
 
-    if (!globalPalette) globalPalette = quantize(rgba, 256);
-    const indexed = applyPalette(rgba, globalPalette);
+    if (!globalPalette) globalPalette = quantizeColors(rgba, 256);
+    const indexed = applyColorPalette(rgba, globalPalette);
     const delay = frame === frameCount - 1 ? 1_000 : 65;
     const frameOptions = frame === 0
       ? { palette: globalPalette, delay, repeat: -1, dispose: 1 }
