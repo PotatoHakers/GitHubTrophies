@@ -15,26 +15,39 @@ const SYMBOLS: Record<AchievementDefinition["icon"], string> = {
   languages: '<path d="M10 16h26M23 10v6c0 13-7 21-15 25m4-18c4 6 10 11 17 14M39 46l8-22 8 22m-13-7h10"/>',
 };
 
-/**
- * Each trophy cup and inner glyph use the achievement's permanent accent.
- * A tiny metal jewel and the level pill show the earned tier independently.
- */
 export function iconMarkup(
   icon: AchievementDefinition["icon"],
   accentColor: string,
   tierColor: string,
-  size = 72,
+  size = 88,
 ): string {
   const symbol = SYMBOLS[icon];
-  return `<svg width="${size}" height="${size}" viewBox="0 0 70 70" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <g fill="none" stroke="${accentColor}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M15 7H55V17C55 30 47 39 35 43C23 39 15 30 15 17V7Z" fill="${accentColor}" fill-opacity=".10"/>
-      <path d="M15 13H7V20C7 30 14 37 24 39M55 13H63V20C63 30 56 37 46 39"/>
-      <path d="M35 43V55M23 62H47M27 55H43"/>
-    </g>
-    <g fill="none" stroke="${accentColor}" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" transform="translate(24 13) scale(.36)">
+  const id = icon.replace(/[^a-z0-9-]/gi, "");
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="cup-${id}" x1="18" y1="14" x2="77" y2="70" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="${accentColor}" stop-opacity=".95"/>
+        <stop offset=".48" stop-color="${accentColor}" stop-opacity=".42"/>
+        <stop offset="1" stop-color="${accentColor}" stop-opacity=".16"/>
+      </linearGradient>
+      <linearGradient id="cup-base-${id}" x1="34" y1="65" x2="66" y2="88" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="${accentColor}" stop-opacity=".75"/>
+        <stop offset="1" stop-color="${accentColor}" stop-opacity=".22"/>
+      </linearGradient>
+    </defs>
+    <circle cx="50" cy="48" r="43" fill="${accentColor}" fill-opacity=".045" stroke="${accentColor}" stroke-opacity=".18" stroke-width="1.2"/>
+    <circle cx="50" cy="48" r="36" fill="none" stroke="${accentColor}" stroke-opacity=".12" stroke-dasharray="2 5"/>
+    <path d="M28 18H72V31C72 47 63 58 50 63C37 58 28 47 28 31V18Z" fill="url(#cup-${id})" stroke="${accentColor}" stroke-width="2.1" stroke-linejoin="round" data-trophy-cup="true"/>
+    <path d="M28 26H18V33C18 44 25 51 38 52M72 26H82V33C82 44 75 51 62 52" fill="none" stroke="${accentColor}" stroke-width="4" stroke-linecap="round"/>
+    <path d="M35 24H65V31C65 41 59 49 50 53C41 49 35 41 35 31V24Z" fill="#ffffff" fill-opacity=".075"/>
+    <path d="M38 22H62" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
+    <g fill="none" stroke="#ffffff" stroke-opacity=".96" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(31 24) scale(.66)">
       ${symbol}
     </g>
-    <path data-tier-jewel="true" d="M56 46L62 52L56 58L50 52Z" fill="${tierColor}" stroke="${accentColor}" stroke-width="1.2"/>
+    <path d="M45 63V72H35V78H65V72H55V63" fill="url(#cup-base-${id})" stroke="${accentColor}" stroke-width="1.9" stroke-linejoin="round"/>
+    <path d="M31 84H69L73 89H27Z" fill="url(#cup-base-${id})" stroke="${accentColor}" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M50 10L52.2 15.3L57.5 17.5L52.2 19.7L50 25L47.8 19.7L42.5 17.5L47.8 15.3Z" fill="${accentColor}" fill-opacity=".9"/>
+    <path d="M77 42L78.5 45.5L82 47L78.5 48.5L77 52L75.5 48.5L72 47L75.5 45.5Z" fill="${accentColor}" fill-opacity=".72"/>
+    <path data-tier-jewel="true" d="M75 68L82 75L75 82L68 75Z" fill="${tierColor}" stroke="#1a1b27" stroke-width="2"/>
   </svg>`;
 }
