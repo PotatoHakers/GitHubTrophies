@@ -65,7 +65,9 @@ test("keeps the twelve trophies in a stable order", () => {
     "Experience", "Followers", "Reviews", "Yearly Contributions", "Daily Streak", "Longest Streak",
   ];
   for (let i = 0; i < titles.length - 1; i += 1) {
-    assert.ok(svg.indexOf(titles[i]) < svg.indexOf(titles[i + 1]));
+    const current = titles[i] ?? "";
+    const next = titles[i + 1] ?? "";
+    assert.ok(svg.indexOf(current) < svg.indexOf(next));
   }
 });
 
