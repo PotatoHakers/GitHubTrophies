@@ -23,20 +23,11 @@ A self-hosted GitHub profile achievements board. It collects activity through th
 | **Community Magnet** | People who follow your GitHub profile |
 | **GitHub Veteran** | Days since your GitHub account was created |
 
-## Achievement levels and colours
+## Achievement colours and levels
 
-The same level always uses the same colour across the badge, card edge, icon, and progress bar:
+Each achievement has a permanent accent colour unique across all 12 trophies. It colours the trophy cup, the symbol inside it, the card edge, and the progress bar.
 
-| Level | Colour | Hex |
-| --- | --- | --- |
-| Locked | Muted slate | `#565F89` |
-| Bronze | Warm bronze | `#C18B5D` |
-| Silver | Cool silver | `#A9B1D6` |
-| Gold | Tokyo amber | `#E0AF68` |
-| Platinum | Tokyo violet | `#BB9AF7` |
-| Mythic | Neon cyan | `#7DCFFF` |
-
-Cards show the current level without repeating the word “unlocked”. Under the progress bar, one bold line shows the current value, the requirement for the next level, and that next level's name. A completed Mythic achievement shows **MAX LEVEL REACHED**.
+The current level is separate: the small metallic level pill and matching jewel on the cup identify Locked, Bronze, Silver, Gold, Platinum, or Mythic. Reaching Gold or Bronze never recolours the achievement itself.
 
 ## Stack
 
