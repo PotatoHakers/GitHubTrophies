@@ -12,7 +12,7 @@ test("renders twelve explained achievements with a single bold next-tier counter
 
   assert.equal(ACHIEVEMENTS.length, 12);
   assert.ok(svg.includes("Gerzha Alexander&apos;s trophies"));
-  assert.ok(svg.includes("9 / 12 unlocked"));
+  assert.ok(svg.includes("12 / 12 unlocked"));
   assert.equal((svg.match(/<rect width="268" height="116"/g) ?? []).length, 12);
   assert.ok(svg.includes('<animate attributeName="width"'));
   assert.ok(svg.includes("Multilanguage"));
