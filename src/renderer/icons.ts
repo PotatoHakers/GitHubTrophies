@@ -19,14 +19,15 @@ const SYMBOLS: Record<AchievementDefinition["icon"], string> = {
 };
 
 /**
- * A fully vector trophy cup. The achievement glyph sits inside the bowl;
- * the separate jewel keeps the earned tier independent of the accent colour.
+ * A compact trophy medallion inspired by the linked profile SVG:
+ * laurel branches frame the cup, while the achievement glyph and tier jewel
+ * remain distinct. All artwork stays vector-based and accent-coloured.
  */
 export function iconMarkup(
   icon: AchievementDefinition["icon"],
   accentColor: string,
   tierColor: string,
-  size = 72,
+  size = 70,
 ): string {
   const symbol = SYMBOLS[icon];
   const id = icon.replace(/[^a-z0-9-]/gi, "");
@@ -34,35 +35,53 @@ export function iconMarkup(
     <defs>
       <linearGradient id="cup-body-${id}" x1="20" y1="15" x2="77" y2="67" gradientUnits="userSpaceOnUse">
         <stop offset="0" stop-color="${accentColor}" stop-opacity=".98"/>
-        <stop offset=".42" stop-color="${accentColor}" stop-opacity=".66"/>
-        <stop offset="1" stop-color="#1a1b27" stop-opacity=".96"/>
+        <stop offset=".48" stop-color="${accentColor}" stop-opacity=".72"/>
+        <stop offset="1" stop-color="#1a1b27" stop-opacity=".94"/>
       </linearGradient>
       <linearGradient id="cup-metal-${id}" x1="36" y1="60" x2="64" y2="94" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="${accentColor}" stop-opacity=".92"/>
-        <stop offset="1" stop-color="${accentColor}" stop-opacity=".28"/>
+        <stop offset="0" stop-color="${accentColor}" stop-opacity=".96"/>
+        <stop offset="1" stop-color="${accentColor}" stop-opacity=".42"/>
       </linearGradient>
       <linearGradient id="cup-glint-${id}" x1="28" y1="20" x2="72" y2="55" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#ffffff" stop-opacity=".52"/>
-        <stop offset=".55" stop-color="#ffffff" stop-opacity=".12"/>
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".6"/>
+        <stop offset=".55" stop-color="#ffffff" stop-opacity=".14"/>
         <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
       </linearGradient>
     </defs>
-    <circle cx="50" cy="45" r="44" fill="${accentColor}" fill-opacity=".055" stroke="${accentColor}" stroke-opacity=".23" stroke-width="1.2"/>
-    <circle cx="50" cy="45" r="38" fill="none" stroke="${accentColor}" stroke-opacity=".16" stroke-width=".8" stroke-dasharray="2 5"/>
-    <path d="M25 18H75V30C75 48 65 60 50 66C35 60 25 48 25 30V18Z" fill="url(#cup-body-${id})" stroke="${accentColor}" stroke-width="2.5" stroke-linejoin="round" data-trophy-cup="true"/>
-    <path d="M25 26H14V32C14 44 22 51 36 53M75 26H86V32C86 44 78 51 64 53" fill="none" stroke="${accentColor}" stroke-width="4" stroke-linecap="round"/>
-    <path d="M31 23H69V31C69 43 61 52 50 57C39 52 31 43 31 31V23Z" fill="url(#cup-glint-${id})"/>
-    <path d="M33 22H67" stroke="#ffffff" stroke-opacity=".72" stroke-width="1.7" stroke-linecap="round"/>
-    <path d="M37 27C37 38 41 46 50 51" fill="none" stroke="#ffffff" stroke-opacity=".2" stroke-width="2.3" stroke-linecap="round"/>
-    <g fill="none" stroke="#c0caf5" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" transform="translate(35 27) scale(.52)">
-      ${symbol}
+
+    <!-- Open laurel wreath, following the reference's large botanical silhouette. -->
+    <g fill="${accentColor}" fill-opacity=".42" stroke="${accentColor}" stroke-opacity=".7" stroke-width=".7" stroke-linejoin="round">
+      <path d="M48 87C31 77 20 61 17 43 15 29 19 17 27 8" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M41 77C31 79 23 75 18 68 27 65 35 68 41 77Z"/>
+      <path d="M33 67C23 68 16 62 12 54 22 52 29 57 33 67Z"/>
+      <path d="M27 55C18 53 13 46 12 37 21 38 27 45 27 55Z"/>
+      <path d="M23 43C15 38 13 30 16 22 24 26 27 35 23 43Z"/>
+      <path d="M24 29C19 21 21 13 27 8 33 16 31 24 24 29Z"/>
+      <path d="M52 87C69 77 80 61 83 43 85 29 81 17 73 8" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M59 77C69 79 77 75 82 68 73 65 65 68 59 77Z"/>
+      <path d="M67 67C77 68 84 62 88 54 78 52 71 57 67 67Z"/>
+      <path d="M73 55C82 53 87 46 88 37 79 38 73 45 73 55Z"/>
+      <path d="M77 43C85 38 87 30 84 22 76 26 73 35 77 43Z"/>
+      <path d="M76 29C81 21 79 13 73 8 67 16 69 24 76 29Z"/>
     </g>
-    <path d="M43 66V76H36V82H64V76H57V66" fill="url(#cup-metal-${id})" stroke="${accentColor}" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M30 84H70L75 91H25Z" fill="url(#cup-metal-${id})" stroke="${accentColor}" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M34 87H66" stroke="#ffffff" stroke-opacity=".3" stroke-width="1.3" stroke-linecap="round"/>
-    <path d="M50 8L53 14L59 17L53 20L50 26L47 20L41 17L47 14Z" fill="${accentColor}"/>
-    <path d="M83 48L85 52L89 54L85 56L83 60L81 56L77 54L81 52Z" fill="${accentColor}" fill-opacity=".8"/>
-    <path d="M76 68L84 76L76 84L68 76Z" fill="${tierColor}" stroke="#1a1b27" stroke-width="2.2" data-tier-jewel="true"/>
-    <path d="M76 70L82 76L76 82L70 76Z" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width=".8"/>
+
+    <g transform="translate(12 8) scale(.76)">
+      <circle cx="50" cy="45" r="37" fill="${accentColor}" fill-opacity=".055"/>
+      <path d="M25 18H75V30C75 48 65 60 50 66C35 60 25 48 25 30V18Z" fill="url(#cup-body-${id})" stroke="${accentColor}" stroke-width="2.8" stroke-linejoin="round" data-trophy-cup="true"/>
+      <path d="M25 26H14V32C14 44 22 51 36 53M75 26H86V32C86 44 78 51 64 53" fill="none" stroke="${accentColor}" stroke-width="4.2" stroke-linecap="round"/>
+      <path d="M31 23H69V31C69 43 61 52 50 57C39 52 31 43 31 31V23Z" fill="url(#cup-glint-${id})"/>
+      <path d="M33 22H67" stroke="#ffffff" stroke-opacity=".78" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M37 27C37 38 41 46 50 51" fill="none" stroke="#ffffff" stroke-opacity=".25" stroke-width="2.3" stroke-linecap="round"/>
+      <g fill="none" stroke="#c0caf5" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" transform="translate(35 27) scale(.52)">
+        ${symbol}
+      </g>
+      <path d="M43 66V76H36V82H64V76H57V66" fill="url(#cup-metal-${id})" stroke="${accentColor}" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M30 84H70L75 91H25Z" fill="url(#cup-metal-${id})" stroke="${accentColor}" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M34 87H66" stroke="#ffffff" stroke-opacity=".36" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M50 8L53 14L59 17L53 20L50 26L47 20L41 17L47 14Z" fill="${accentColor}"/>
+      <path d="M83 48L85 52L89 54L85 56L83 60L81 56L77 54L81 52Z" fill="${accentColor}" fill-opacity=".8"/>
+      <path d="M76 68L84 76L76 84L68 76Z" fill="${tierColor}" stroke="#1a1b27" stroke-width="2.2" data-tier-jewel="true"/>
+      <path d="M76 70L82 76L76 82L70 76Z" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width=".8"/>
+    </g>
   </svg>`;
 }
