@@ -27,7 +27,7 @@ test("renders the exact nine-card source layout with Tokyo Night colors", () => 
     assert.ok(svg.includes(caption));
   }
 
-  assert.equal((svg.match(/Rank-progress/g) ?? []).length, 9);
+  assert.equal((svg.match(/rank-progress/g) ?? []).length, 9);
   assert.equal((svg.match(/@keyframes [A-Za-z]+RankAnimation/g) ?? []).length, 9);
   assert.equal((svg.match(/pt<\/text>/g) ?? []).length, 9);
   for (const oldColor of ["#e1e4e8", "#282c34", "#e06c75", "#c678dd", "#61afef", "#e5c07b", "#98c379", "#56b6c2", "#AAA", "#abb2bf", "#FFF"]) {
