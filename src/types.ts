@@ -10,7 +10,10 @@ export type MetricKey =
   | "currentStreak"
   | "contributions"
   | "followers"
-  | "accountAgeDays";
+  | "accountAgeDays"
+  | "forks"
+  | "watchers"
+  | "topRepositoryStars";
 
 export interface LanguageStat {
   name: string;
@@ -36,6 +39,9 @@ export interface GithubStats {
   longestStreak: number;
   followers: number;
   accountAgeDays: number;
+  forks: number;
+  watchers: number;
+  topRepositoryStars: number;
   languages: LanguageStat[];
 }
 
@@ -49,9 +55,8 @@ export interface AchievementTier {
 export interface AchievementDefinition {
   id: string;
   title: string;
-  subtitle?: string;
   metric: MetricKey;
-  icon: "code" | "pull-request" | "review" | "star" | "globe" | "flame" | "activity" | "repository" | "issue" | "languages" | "streak" | "followers";
+  icon: "code" | "pull-request" | "review" | "star" | "globe" | "flame" | "activity" | "repository" | "issue" | "languages" | "streak" | "followers" | "git-fork" | "eye" | "crown";
   accentColor: string;
   valueSuffix?: string;
   tiers: AchievementTier[];
