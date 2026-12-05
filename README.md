@@ -28,9 +28,9 @@ A self-hosted GitHub profile achievements board. It collects activity and reposi
 
 ## Design
 
-The existing 12-card layout and achievement identities are retained. The board uses a three-column grid, Tokyo Night surfaces, dark navy background, subtle radial glows, and the existing accent-colour system.
+The original 12 achievement identities are retained and expanded to 15. The visual layout follows the linked profile trophy SVG: compact 110×110 transparent tiles in a six-column grid, with a gold title, large laurel wreath, custom coloured cup, rank label, value threshold, and animated progress bar. A Tokyo Night background and subtle radial glows tie the collection together.
 
-Each trophy is drawn as layered SVG: a gradient cup bowl, curved handles, reflective highlight, stem, pedestal, individual achievement glyph, and a separate jewel for its current level. Progress bars animate when the SVG loads. The level badge remains independent from the permanent achievement colour.
+Each trophy is drawn as layered SVG: an open botanical laurel wreath frames a gradient cup bowl with curved handles, reflective highlight, stem, pedestal, individual achievement glyph, and a separate jewel for its current level. Progress bars animate when the SVG loads. The level remains independent from the permanent achievement colour.
 
 Levels: Locked, Bronze, Silver, Gold, Platinum, and Mythic.
 
@@ -71,7 +71,7 @@ Never commit `.env` or paste a personal access token into source files.
 
 ```html
 <p align="center">
-  <img src="https://raw.githubusercontent.com/PotatoHakers/GitHubTrophies/master/dist/trophies.svg" width="900" alt="GitHub trophies" />
+  <img src="https://raw.githubusercontent.com/PotatoHakers/GitHubTrophies/master/dist/trophies.svg" width="720" alt="GitHub trophies" />
 </p>
 ```
 
