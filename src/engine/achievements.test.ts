@@ -20,13 +20,14 @@ const baseStats: GithubStats = {
   contributions: 0,
   currentStreak: 0,
   longestStreak: 0,
+  followers: 0,
+  accountAgeDays: 0,
   languages: [],
 };
 
 const definitions: AchievementDefinition[] = [{
   id: "commits",
-  title: "Commit Architect",
-  description: "Test achievement",
+  title: "Commit Forge",
   metric: "commits",
   icon: "code",
   tiers: [
