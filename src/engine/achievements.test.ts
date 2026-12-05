@@ -28,6 +28,7 @@ const baseStats: GithubStats = {
 const definitions: AchievementDefinition[] = [{
   id: "commits",
   title: "Commit Forge",
+  description: "Commits made in the last 365 days",
   metric: "commits",
   icon: "code",
   tiers: [
