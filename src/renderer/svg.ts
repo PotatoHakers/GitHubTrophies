@@ -4,6 +4,24 @@ import { formatNumber } from "../engine/achievements.js";
 import { iconMarkup } from "./icons.js";
 
 const GRID_COLUMNS = 6;
+const RANK_ORDER: Record<string, number> = {
+  "S+": 6,
+  Mythic: 5,
+  Platinum: 4,
+  Gold: 3,
+  Silver: 2,
+  Bronze: 1,
+};
+
+export function sortAchievementsByRank(achievements: AchievementState[]): AchievementState[] {
+  return [...achievements].sort((a, b) => {
+    const aRank = a.unlockedTier ? RANK_ORDER[a.unlockedTier.name] ?? 0 : 0;
+    const bRank = b.unlockedTier ? RANK_ORDER[b.unlockedTier.name] ?? 0 : 0;
+    if (aRank !== bRank) return bRank - aRank;
+    if (a.progress !== b.progress) return b.progress - a.progress;
+    return a.definition.title.localeCompare(b.definition.title);
+  });
+}
 const TILE_WIDTH = 108;
 const TILE_HEIGHT = 136;
 const COLUMN_GAP = 10;
@@ -14,6 +32,7 @@ const SVG_WIDTH = 720;
 const SVG_HEIGHT = TOP_MARGIN + TILE_HEIGHT * 2 + ROW_GAP + 10;
 
 const RANK_LETTERS: Record<string, string> = {
+  "S+": "S+",
   Mythic: "S",
   Platinum: "A",
   Gold: "B",
@@ -32,7 +51,7 @@ function tierColor(state: AchievementState): string {
 }
 
 function rankLetter(state: AchievementState): string {
-  return state.unlockedTier ? RANK_LETTERS[state.unlockedTier.name] ?? "?" : "–";
+  return state.unlockedTier ? RANK_LETTERS[state.unlockedTier.name] ?? "?" : "-";
 }
 
 function cardMarkup(state: AchievementState, index: number): string {
@@ -68,13 +87,14 @@ function cardMarkup(state: AchievementState, index: number): string {
 
 export function renderTrophiesSvg(stats: GithubStats, achievements: AchievementState[]): string {
   const unlocked = achievements.filter((item) => item.unlockedTier).length;
-  const cards = achievements.map(cardMarkup).join("\n");
+  const sortedAchievements = sortAchievementsByRank(achievements);
+  const cards = sortedAchievements.map(cardMarkup).join("\n");
   const summary = `${unlocked} / ${achievements.length} unlocked`;
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${SVG_WIDTH}" height="${SVG_HEIGHT}" viewBox="0 0 ${SVG_WIDTH} ${SVG_HEIGHT}" role="img" aria-labelledby="title desc">
   <title id="title">GitHub Trophies for ${escapeXml(stats.displayName)}</title>
-  <desc id="desc">${summary}. Twelve laurel-wreathed trophy illustrations in a six-column Tokyo Night collection.</desc>
+  <desc id="desc">${summary}. Twelve laurel-wreathed trophy illustrations, ranked automatically from S+ down to locked, in a six-column Tokyo Night collection.</desc>
   <defs>
     <linearGradient id="header-rule" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="${C.blue}"/>
