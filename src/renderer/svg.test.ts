@@ -74,6 +74,6 @@ test("sorts trophies automatically from S+ down to locked", () => {
   const rankOrder: Record<string, number> = { "S+": 6, Mythic: 5, Platinum: 4, Gold: 3, Silver: 2, Bronze: 1, "-": 0 };
 
   assert.equal(ranks[0], "S+");
-  assert.deepEqual(ranks, [...ranks].sort((a, b) => rankOrder[b] - rankOrder[a]));
+  assert.deepEqual(ranks, [...ranks].sort((a, b) => (rankOrder[b] ?? 0) - (rankOrder[a] ?? 0)));
   assert.equal(sorted.at(-1)?.unlockedTier, null);
 });
