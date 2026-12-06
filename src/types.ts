@@ -55,6 +55,7 @@ export interface AchievementTier {
 export interface AchievementDefinition {
   id: string;
   title: string;
+  subtitle?: string;
   metric: MetricKey;
   icon: "code" | "pull-request" | "review" | "star" | "globe" | "flame" | "activity" | "repository" | "issue" | "languages" | "streak" | "followers" | "git-fork" | "eye" | "crown";
   accentColor: string;
