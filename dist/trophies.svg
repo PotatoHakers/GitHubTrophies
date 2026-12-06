@@ -1,554 +1,828 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="612" viewBox="0 0 900 612" role="img" aria-labelledby="title desc">
-  <title id="title">Gerzha Alexander&apos;s trophies</title>
-  <desc id="desc">12 / 12 unlocked. Twelve custom vector trophy illustrations on a Tokyo Night background, each with its own achievement glyph and animated progress bar.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="334" viewBox="0 0 720 334" role="img" aria-labelledby="title desc">
+  <title id="title">GitHub Trophies for Gerzha Alexander</title>
+  <desc id="desc">10 / 12 unlocked. Twelve laurel-wreathed trophy illustrations in a six-column Tokyo Night collection.</desc>
   <defs>
-    <radialGradient id="night-glow" cx="52%" cy="0%" r="90%">
-      <stop offset="0%" stop-color="#24283b" stop-opacity=".95"/>
-      <stop offset="65%" stop-color="#1a1b27" stop-opacity=".55"/>
-      <stop offset="100%" stop-color="#1a1b27" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="header-accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#7aa2f7" stop-opacity=".8"/>
-      <stop offset=".5" stop-color="#bb9af7" stop-opacity=".8"/>
-      <stop offset="1" stop-color="#7dcfff" stop-opacity=".8"/>
+    <linearGradient id="header-rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7aa2f7"/>
+      <stop offset=".5" stop-color="#bb9af7"/>
+      <stop offset="1" stop-color="#7dcfff"/>
     </linearGradient>
+    <radialGradient id="night-glow" cx="48%" cy="0%" r="95%">
+      <stop offset="0" stop-color="#24283b" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#1a1b27" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect width="900" height="612" rx="18" fill="#1a1b27" data-tokyo-night-background="true"/>
-  <rect width="900" height="612" rx="18" fill="url(#night-glow)"/>
-  <circle cx="790" cy="28" r="190" fill="#bb9af7" fill-opacity=".025"/>
-  <circle cx="85" cy="565" r="220" fill="#7aa2f7" fill-opacity=".022"/>
-  <text x="32" y="38" fill="#c0caf5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" font-weight="800">Gerzha Alexander&apos;s trophies</text>
-  <text x="868" y="37" text-anchor="end" fill="#7dcfff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="800" letter-spacing=".7">12 / 12 UNLOCKED</text>
-  <text x="32" y="58" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.5" font-weight="700" letter-spacing="2.2">TOKYO NIGHT  /  ACHIEVEMENT COLLECTION</text>
-  <path d="M32 68H868" stroke="#343b58" stroke-width="1"/>
-  <path d="M32 68H280" stroke="url(#header-accent)" stroke-width="1.6" stroke-linecap="round"/>
-  
-    <g transform="translate(32 82)" data-trophy-card="multilanguage">
-      <rect width="268" height="116" rx="12" fill="#20243a" stroke="#343b58" stroke-width="1"/>
-      <rect width="3" height="116" rx="1.5" fill="#f7768e"/>
-      <path d="M14 1H254" stroke="#ffffff" stroke-opacity=".035"/>
-      <g transform="translate(5 12)"><svg width="88" height="88" viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <rect width="720" height="334" rx="14" fill="#1a1b27" data-tokyo-night-background="true"/>
+  <rect width="720" height="334" rx="14" fill="url(#night-glow)"/>
+  <text x="22" y="25" fill="#7aa2f7" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="800">GitHub Trophies</text>
+  <text x="698" y="24.5" text-anchor="end" fill="#38bdae" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.5" font-weight="800" letter-spacing=".35">10 / 12 UNLOCKED</text>
+  <path d="M20 36H700" stroke="#343b58" stroke-width="1"/>
+  <path d="M20 36H202" stroke="url(#header-rule)" stroke-width="1.8" stroke-linecap="round"/>
+  <g data-trophy-grid="six-column">
+    
+    <g transform="translate(8 44)" data-trophy-card="multilanguage">
+      <title>MultiLanguage — Rainbow Lang User — 13 LANG</title>
+      <rect width="108" height="136" rx="9" fill="#24283b" fill-opacity=".68" stroke="#343b58" stroke-width=".9"/>
+      <rect x="10" y="1" width="88" height="1.6" rx=".8" fill="#7dcfff" opacity=".78"/>
+      <text x="54" y="15.5" text-anchor="middle" fill="#7aa2f7" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9.5" font-weight="800">MultiLanguage</text>
+      <g transform="translate(20 19)"><svg width="68" height="68" viewBox="0 0 100 100" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="cup-globe" x1="18" y1="14" x2="77" y2="70" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#f7768e" stop-opacity=".95"/>
-        <stop offset=".48" stop-color="#f7768e" stop-opacity=".42"/>
-        <stop offset="1" stop-color="#f7768e" stop-opacity=".16"/>
+      <linearGradient id="trophy-bowl-globe" x1="26" y1="20" x2="76" y2="62" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#7dcfff"/>
+        <stop offset=".55" stop-color="#7dcfff" stop-opacity=".82"/>
+        <stop offset="1" stop-color="#343b58"/>
       </linearGradient>
-      <linearGradient id="cup-base-globe" x1="34" y1="65" x2="66" y2="88" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#f7768e" stop-opacity=".75"/>
-        <stop offset="1" stop-color="#f7768e" stop-opacity=".22"/>
+      <linearGradient id="trophy-stem-globe" x1="38" y1="58" x2="63" y2="88" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#7dcfff"/>
+        <stop offset="1" stop-color="#bb9af7"/>
+      </linearGradient>
+      <linearGradient id="trophy-sheen-globe" x1="30" y1="23" x2="66" y2="52" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".52"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
       </linearGradient>
     </defs>
-    <circle cx="50" cy="48" r="43" fill="#f7768e" fill-opacity=".045" stroke="#f7768e" stroke-opacity=".18" stroke-width="1.2"/>
-    <circle cx="50" cy="48" r="36" fill="none" stroke="#f7768e" stroke-opacity=".12" stroke-dasharray="2 5"/>
-    <path d="M28 18H72V31C72 47 63 58 50 63C37 58 28 47 28 31V18Z" fill="url(#cup-globe)" stroke="#f7768e" stroke-width="2.1" stroke-linejoin="round" data-trophy-cup="true"/>
-    <path d="M28 26H18V33C18 44 25 51 38 52M72 26H82V33C82 44 75 51 62 52" fill="none" stroke="#f7768e" stroke-width="4" stroke-linecap="round"/>
-    <path d="M35 24H65V31C65 41 59 49 50 53C41 49 35 41 35 31V24Z" fill="#ffffff" fill-opacity=".075"/>
-    <path d="M38 22H62" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
-    <g fill="none" stroke="#ffffff" stroke-opacity=".96" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(31 24) scale(.66)">
+
+    <g data-laurel-wreath="true" fill="#7dcfff" stroke="#7dcfff" stroke-linejoin="round">
+      <path d="M43 88C24 78 13 61 14 41C14 26 20 15 29 8" fill="none" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
+      <path d="M57 88C76 78 87 61 86 41C86 26 80 15 71 8" fill="none" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
+      <path d="M37 80C27 82 19 76 15 68C25 65 33 70 37 80Z" opacity=".88"/>
+      <path d="M29 69C19 69 13 62 11 53C22 52 28 59 29 69Z" opacity=".82"/>
+      <path d="M23 56C14 53 10 45 11 36C21 38 25 46 23 56Z" opacity=".78"/>
+      <path d="M21 42C13 36 12 27 17 19C25 26 26 35 21 42Z" opacity=".76"/>
+      <path d="M25 27C20 18 23 11 29 8C34 18 32 24 25 27Z" opacity=".72"/>
+      <path d="M63 80C73 82 81 76 85 68C75 65 67 70 63 80Z" opacity=".88"/>
+      <path d="M71 69C81 69 87 62 89 53C78 52 72 59 71 69Z" opacity=".82"/>
+      <path d="M77 56C86 53 90 45 89 36C79 38 75 46 77 56Z" opacity=".78"/>
+      <path d="M79 42C87 36 88 27 83 19C75 26 74 35 79 42Z" opacity=".76"/>
+      <path d="M75 27C80 18 77 11 71 8C66 18 68 24 75 27Z" opacity=".72"/>
+    </g>
+
+    <g data-trophy-cup="true" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M27 24H73V34C73 49 63 58 50 62C37 58 27 49 27 34V24Z" fill="url(#trophy-bowl-globe)" stroke="#7dcfff" stroke-width="2.8"/>
+      <path d="M27 30H18C14 30 13 34 14 40C15 47 21 51 33 52M73 30H82C86 30 87 34 86 40C85 47 79 51 67 52" fill="none" stroke="#7dcfff" stroke-width="4.4"/>
+      <path d="M31 27H69V34C69 45 61 52 50 56C39 52 31 45 31 34V27Z" fill="url(#trophy-sheen-globe)" stroke="none"/>
+      <path d="M32 25H68" stroke="#ffffff" stroke-opacity=".65" stroke-width="1.5"/>
+      <path d="M43 60V72H38V78H62V72H57V60" fill="url(#trophy-stem-globe)" stroke="#7dcfff" stroke-width="2"/>
+      <path d="M32 79H68L73 87H27Z" fill="url(#trophy-stem-globe)" stroke="#7dcfff" stroke-width="2"/>
+      <path d="M35 82H65" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.4"/>
+
+      <circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#bb9af7" stroke-width="2.2" data-rank-medallion="true"/>
+      <circle cx="50" cy="41" r="11.7" fill="none" stroke="#ffffff" stroke-opacity=".46" stroke-width=".8"/>
+      <text x="50" y="46.2" text-anchor="middle" fill="#1a1b27" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15.5" font-weight="800">A</text>
+      <path d="M50 10L52.4 15.3L58 17.5L52.4 19.7L50 25L47.6 19.7L42 17.5L47.6 15.3Z" fill="#bb9af7" stroke="none"/>
+      <path d="M80 55L82 59L86 61L82 63L80 67L78 63L74 61L78 59Z" fill="#7dcfff" stroke="none" opacity=".9"/>
+      <path d="M50 88L55 93L50 98L45 93Z" fill="#bb9af7" stroke="#1a1b27" stroke-width="1.8" data-tier-jewel="true"/>
+      <path d="M50 90L53 93L50 96L47 93Z" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width=".7"/>
+    </g>
+
+    <g transform="translate(43.5 65.5) scale(.22)" fill="none" stroke="#1a1b27" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity=".78">
       <circle cx="29" cy="29" r="20"/><path d="M9 29h40M29 9c6 6 9 13 9 20s-3 14-9 20c-6-6-9-13-9-20s3-14 9-20Z"/>
     </g>
-    <path d="M45 63V72H35V78H65V72H55V63" fill="url(#cup-base-globe)" stroke="#f7768e" stroke-width="1.9" stroke-linejoin="round"/>
-    <path d="M31 84H69L73 89H27Z" fill="url(#cup-base-globe)" stroke="#f7768e" stroke-width="1.8" stroke-linejoin="round"/>
-    <path d="M50 10L52.2 15.3L57.5 17.5L52.2 19.7L50 25L47.8 19.7L42.5 17.5L47.8 15.3Z" fill="#f7768e" fill-opacity=".9"/>
-    <path d="M77 42L78.5 45.5L82 47L78.5 48.5L77 52L75.5 48.5L72 47L75.5 45.5Z" fill="#f7768e" fill-opacity=".72"/>
-    <path data-tier-jewel="true" d="M75 68L82 75L75 82L68 75Z" fill="#bb9af7" stroke="#1a1b27" stroke-width="2"/>
   </svg></g>
-      <text x="100" y="24" fill="#c0caf5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11.5" font-weight="700">MultiLanguage</text>
-      <text x="100" y="40" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.8" font-weight="600" letter-spacing=".15">Rainbow Lang User</text>
-      <rect x="100" y="48" width="60.4" height="15" rx="7.5" fill="#bb9af7" fill-opacity=".16" stroke="#bb9af7" stroke-opacity=".62" stroke-width=".75"/>
-      <text x="130.2" y="58.4" text-anchor="middle" fill="#bb9af7" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.9" font-weight="800" letter-spacing=".55">PLATINUM</text>
-      <text x="100" y="77" fill="#c0caf5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9.3" font-weight="700">13 languages</text>
-      <rect x="100" y="85" width="150" height="5.5" rx="2.75" fill="#343b58"/>
-      <rect x="100" y="85" width="0" height="5.5" rx="2.75" fill="#f7768e">
-        <animate attributeName="width" from="0" to="90.00" dur="950ms" begin="0ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
+      <text x="54" y="105.5" text-anchor="middle" fill="#38bdae" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.2" font-weight="700">Rainbow Lang User</text>
+      <text x="54" y="117.5" text-anchor="middle" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.8" font-weight="700">13 LANG</text>
+      <rect x="15" y="126" width="78" height="3.6" rx="1.8" fill="#343b58"/>
+      <rect x="15" y="126" width="0" height="3.6" rx="1.8" fill="#7dcfff">
+        <animate attributeName="width" from="0" to="46.80" dur="900ms" begin="0ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
       </rect>
-      <text x="100" y="104" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.2" font-weight="600">15 to Mythic</text>
-      <text x="250" y="104" text-anchor="end" fill="#f7768e" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.6" font-weight="800">60%</text>
     </g>
 
-    <g transform="translate(316 82)" data-trophy-card="repositories">
-      <rect width="268" height="116" rx="12" fill="#20243a" stroke="#343b58" stroke-width="1"/>
-      <rect width="3" height="116" rx="1.5" fill="#9ece6a"/>
-      <path d="M14 1H254" stroke="#ffffff" stroke-opacity=".035"/>
-      <g transform="translate(5 12)"><svg width="88" height="88" viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(126 44)" data-trophy-card="repositories">
+      <title>Repositories — Deep Repo Creator — 44 REPOS</title>
+      <rect width="108" height="136" rx="9" fill="#24283b" fill-opacity=".68" stroke="#343b58" stroke-width=".9"/>
+      <rect x="10" y="1" width="88" height="1.6" rx=".8" fill="#9ece6a" opacity=".78"/>
+      <text x="54" y="15.5" text-anchor="middle" fill="#7aa2f7" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9.5" font-weight="800">Repositories</text>
+      <g transform="translate(20 19)"><svg width="68" height="68" viewBox="0 0 100 100" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="cup-repository" x1="18" y1="14" x2="77" y2="70" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#9ece6a" stop-opacity=".95"/>
-        <stop offset=".48" stop-color="#9ece6a" stop-opacity=".42"/>
-        <stop offset="1" stop-color="#9ece6a" stop-opacity=".16"/>
+      <linearGradient id="trophy-bowl-repository" x1="26" y1="20" x2="76" y2="62" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#9ece6a"/>
+        <stop offset=".55" stop-color="#9ece6a" stop-opacity=".82"/>
+        <stop offset="1" stop-color="#343b58"/>
       </linearGradient>
-      <linearGradient id="cup-base-repository" x1="34" y1="65" x2="66" y2="88" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#9ece6a" stop-opacity=".75"/>
-        <stop offset="1" stop-color="#9ece6a" stop-opacity=".22"/>
+      <linearGradient id="trophy-stem-repository" x1="38" y1="58" x2="63" y2="88" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#9ece6a"/>
+        <stop offset="1" stop-color="#bb9af7"/>
+      </linearGradient>
+      <linearGradient id="trophy-sheen-repository" x1="30" y1="23" x2="66" y2="52" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".52"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
       </linearGradient>
     </defs>
-    <circle cx="50" cy="48" r="43" fill="#9ece6a" fill-opacity=".045" stroke="#9ece6a" stroke-opacity=".18" stroke-width="1.2"/>
-    <circle cx="50" cy="48" r="36" fill="none" stroke="#9ece6a" stroke-opacity=".12" stroke-dasharray="2 5"/>
-    <path d="M28 18H72V31C72 47 63 58 50 63C37 58 28 47 28 31V18Z" fill="url(#cup-repository)" stroke="#9ece6a" stroke-width="2.1" stroke-linejoin="round" data-trophy-cup="true"/>
-    <path d="M28 26H18V33C18 44 25 51 38 52M72 26H82V33C82 44 75 51 62 52" fill="none" stroke="#9ece6a" stroke-width="4" stroke-linecap="round"/>
-    <path d="M35 24H65V31C65 41 59 49 50 53C41 49 35 41 35 31V24Z" fill="#ffffff" fill-opacity=".075"/>
-    <path d="M38 22H62" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
-    <g fill="none" stroke="#ffffff" stroke-opacity=".96" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(31 24) scale(.66)">
+
+    <g data-laurel-wreath="true" fill="#9ece6a" stroke="#9ece6a" stroke-linejoin="round">
+      <path d="M43 88C24 78 13 61 14 41C14 26 20 15 29 8" fill="none" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
+      <path d="M57 88C76 78 87 61 86 41C86 26 80 15 71 8" fill="none" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
+      <path d="M37 80C27 82 19 76 15 68C25 65 33 70 37 80Z" opacity=".88"/>
+      <path d="M29 69C19 69 13 62 11 53C22 52 28 59 29 69Z" opacity=".82"/>
+      <path d="M23 56C14 53 10 45 11 36C21 38 25 46 23 56Z" opacity=".78"/>
+      <path d="M21 42C13 36 12 27 17 19C25 26 26 35 21 42Z" opacity=".76"/>
+      <path d="M25 27C20 18 23 11 29 8C34 18 32 24 25 27Z" opacity=".72"/>
+      <path d="M63 80C73 82 81 76 85 68C75 65 67 70 63 80Z" opacity=".88"/>
+      <path d="M71 69C81 69 87 62 89 53C78 52 72 59 71 69Z" opacity=".82"/>
+      <path d="M77 56C86 53 90 45 89 36C79 38 75 46 77 56Z" opacity=".78"/>
+      <path d="M79 42C87 36 88 27 83 19C75 26 74 35 79 42Z" opacity=".76"/>
+      <path d="M75 27C80 18 77 11 71 8C66 18 68 24 75 27Z" opacity=".72"/>
+    </g>
+
+    <g data-trophy-cup="true" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M27 24H73V34C73 49 63 58 50 62C37 58 27 49 27 34V24Z" fill="url(#trophy-bowl-repository)" stroke="#9ece6a" stroke-width="2.8"/>
+      <path d="M27 30H18C14 30 13 34 14 40C15 47 21 51 33 52M73 30H82C86 30 87 34 86 40C85 47 79 51 67 52" fill="none" stroke="#9ece6a" stroke-width="4.4"/>
+      <path d="M31 27H69V34C69 45 61 52 50 56C39 52 31 45 31 34V27Z" fill="url(#trophy-sheen-repository)" stroke="none"/>
+      <path d="M32 25H68" stroke="#ffffff" stroke-opacity=".65" stroke-width="1.5"/>
+      <path d="M43 60V72H38V78H62V72H57V60" fill="url(#trophy-stem-repository)" stroke="#9ece6a" stroke-width="2"/>
+      <path d="M32 79H68L73 87H27Z" fill="url(#trophy-stem-repository)" stroke="#9ece6a" stroke-width="2"/>
+      <path d="M35 82H65" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.4"/>
+
+      <circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#bb9af7" stroke-width="2.2" data-rank-medallion="true"/>
+      <circle cx="50" cy="41" r="11.7" fill="none" stroke="#ffffff" stroke-opacity=".46" stroke-width=".8"/>
+      <text x="50" y="46.2" text-anchor="middle" fill="#1a1b27" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15.5" font-weight="800">A</text>
+      <path d="M50 10L52.4 15.3L58 17.5L52.4 19.7L50 25L47.6 19.7L42 17.5L47.6 15.3Z" fill="#bb9af7" stroke="none"/>
+      <path d="M80 55L82 59L86 61L82 63L80 67L78 63L74 61L78 59Z" fill="#9ece6a" stroke="none" opacity=".9"/>
+      <path d="M50 88L55 93L50 98L45 93Z" fill="#bb9af7" stroke="#1a1b27" stroke-width="1.8" data-tier-jewel="true"/>
+      <path d="M50 90L53 93L50 96L47 93Z" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width=".7"/>
+    </g>
+
+    <g transform="translate(43.5 65.5) scale(.22)" fill="none" stroke="#1a1b27" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity=".78">
       <rect x="12" y="10" width="34" height="39" rx="5"/><path d="M19 21h20M19 29h20M19 37h12"/><circle cx="39" cy="40" r="4"/>
     </g>
-    <path d="M45 63V72H35V78H65V72H55V63" fill="url(#cup-base-repository)" stroke="#9ece6a" stroke-width="1.9" stroke-linejoin="round"/>
-    <path d="M31 84H69L73 89H27Z" fill="url(#cup-base-repository)" stroke="#9ece6a" stroke-width="1.8" stroke-linejoin="round"/>
-    <path d="M50 10L52.2 15.3L57.5 17.5L52.2 19.7L50 25L47.8 19.7L42.5 17.5L47.8 15.3Z" fill="#9ece6a" fill-opacity=".9"/>
-    <path d="M77 42L78.5 45.5L82 47L78.5 48.5L77 52L75.5 48.5L72 47L75.5 45.5Z" fill="#9ece6a" fill-opacity=".72"/>
-    <path data-tier-jewel="true" d="M75 68L82 75L75 82L68 75Z" fill="#bb9af7" stroke="#1a1b27" stroke-width="2"/>
   </svg></g>
-      <text x="100" y="24" fill="#c0caf5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700">Repositories</text>
-      <text x="100" y="40" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.8" font-weight="600" letter-spacing=".15">Deep Repo Creator</text>
-      <rect x="100" y="48" width="60.4" height="15" rx="7.5" fill="#bb9af7" fill-opacity=".16" stroke="#bb9af7" stroke-opacity=".62" stroke-width=".75"/>
-      <text x="130.2" y="58.4" text-anchor="middle" fill="#bb9af7" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.9" font-weight="800" letter-spacing=".55">PLATINUM</text>
-      <text x="100" y="77" fill="#c0caf5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9.3" font-weight="700">44 repos</text>
-      <rect x="100" y="85" width="150" height="5.5" rx="2.75" fill="#343b58"/>
-      <rect x="100" y="85" width="0" height="5.5" rx="2.75" fill="#9ece6a">
-        <animate attributeName="width" from="0" to="114.00" dur="950ms" begin="65ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
+      <text x="54" y="105.5" text-anchor="middle" fill="#38bdae" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.2" font-weight="700">Deep Repo Creator</text>
+      <text x="54" y="117.5" text-anchor="middle" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.8" font-weight="700">44 REPOS</text>
+      <rect x="15" y="126" width="78" height="3.6" rx="1.8" fill="#343b58"/>
+      <rect x="15" y="126" width="0" height="3.6" rx="1.8" fill="#9ece6a">
+        <animate attributeName="width" from="0" to="59.28" dur="900ms" begin="55ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
       </rect>
-      <text x="100" y="104" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.2" font-weight="600">50 to Mythic</text>
-      <text x="250" y="104" text-anchor="end" fill="#9ece6a" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.6" font-weight="800">76%</text>
     </g>
 
-    <g transform="translate(600 82)" data-trophy-card="commits">
-      <rect width="268" height="116" rx="12" fill="#20243a" stroke="#343b58" stroke-width="1"/>
-      <rect width="3" height="116" rx="1.5" fill="#7aa2f7"/>
-      <path d="M14 1H254" stroke="#ffffff" stroke-opacity=".035"/>
-      <g transform="translate(5 12)"><svg width="88" height="88" viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(244 44)" data-trophy-card="commits">
+      <title>Commits — Ultra Committer — 789 COMMITS</title>
+      <rect width="108" height="136" rx="9" fill="#24283b" fill-opacity=".68" stroke="#343b58" stroke-width=".9"/>
+      <rect x="10" y="1" width="88" height="1.6" rx=".8" fill="#7aa2f7" opacity=".78"/>
+      <text x="54" y="15.5" text-anchor="middle" fill="#7aa2f7" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9.5" font-weight="800">Commits</text>
+      <g transform="translate(20 19)"><svg width="68" height="68" viewBox="0 0 100 100" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="cup-code" x1="18" y1="14" x2="77" y2="70" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#7aa2f7" stop-opacity=".95"/>
-        <stop offset=".48" stop-color="#7aa2f7" stop-opacity=".42"/>
-        <stop offset="1" stop-color="#7aa2f7" stop-opacity=".16"/>
+      <linearGradient id="trophy-bowl-code" x1="26" y1="20" x2="76" y2="62" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#7aa2f7"/>
+        <stop offset=".55" stop-color="#7aa2f7" stop-opacity=".82"/>
+        <stop offset="1" stop-color="#343b58"/>
       </linearGradient>
-      <linearGradient id="cup-base-code" x1="34" y1="65" x2="66" y2="88" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#7aa2f7" stop-opacity=".75"/>
-        <stop offset="1" stop-color="#7aa2f7" stop-opacity=".22"/>
+      <linearGradient id="trophy-stem-code" x1="38" y1="58" x2="63" y2="88" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#7aa2f7"/>
+        <stop offset="1" stop-color="#e0af68"/>
+      </linearGradient>
+      <linearGradient id="trophy-sheen-code" x1="30" y1="23" x2="66" y2="52" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".52"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
       </linearGradient>
     </defs>
-    <circle cx="50" cy="48" r="43" fill="#7aa2f7" fill-opacity=".045" stroke="#7aa2f7" stroke-opacity=".18" stroke-width="1.2"/>
-    <circle cx="50" cy="48" r="36" fill="none" stroke="#7aa2f7" stroke-opacity=".12" stroke-dasharray="2 5"/>
-    <path d="M28 18H72V31C72 47 63 58 50 63C37 58 28 47 28 31V18Z" fill="url(#cup-code)" stroke="#7aa2f7" stroke-width="2.1" stroke-linejoin="round" data-trophy-cup="true"/>
-    <path d="M28 26H18V33C18 44 25 51 38 52M72 26H82V33C82 44 75 51 62 52" fill="none" stroke="#7aa2f7" stroke-width="4" stroke-linecap="round"/>
-    <path d="M35 24H65V31C65 41 59 49 50 53C41 49 35 41 35 31V24Z" fill="#ffffff" fill-opacity=".075"/>
-    <path d="M38 22H62" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
-    <g fill="none" stroke="#ffffff" stroke-opacity=".96" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(31 24) scale(.66)">
+
+    <g data-laurel-wreath="true" fill="#7aa2f7" stroke="#7aa2f7" stroke-linejoin="round">
+      <path d="M43 88C24 78 13 61 14 41C14 26 20 15 29 8" fill="none" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
+      <path d="M57 88C76 78 87 61 86 41C86 26 80 15 71 8" fill="none" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
+      <path d="M37 80C27 82 19 76 15 68C25 65 33 70 37 80Z" opacity=".88"/>
+      <path d="M29 69C19 69 13 62 11 53C22 52 28 59 29 69Z" opacity=".82"/>
+      <path d="M23 56C14 53 10 45 11 36C21 38 25 46 23 56Z" opacity=".78"/>
+      <path d="M21 42C13 36 12 27 17 19C25 26 26 35 21 42Z" opacity=".76"/>
+      <path d="M25 27C20 18 23 11 29 8C34 18 32 24 25 27Z" opacity=".72"/>
+      <path d="M63 80C73 82 81 76 85 68C75 65 67 70 63 80Z" opacity=".88"/>
+      <path d="M71 69C81 69 87 62 89 53C78 52 72 59 71 69Z" opacity=".82"/>
+      <path d="M77 56C86 53 90 45 89 36C79 38 75 46 77 56Z" opacity=".78"/>
+      <path d="M79 42C87 36 88 27 83 19C75 26 74 35 79 42Z" opacity=".76"/>
+      <path d="M75 27C80 18 77 11 71 8C66 18 68 24 75 27Z" opacity=".72"/>
+    </g>
+
+    <g data-trophy-cup="true" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M27 24H73V34C73 49 63 58 50 62C37 58 27 49 27 34V24Z" fill="url(#trophy-bowl-code)" stroke="#7aa2f7" stroke-width="2.8"/>
+      <path d="M27 30H18C14 30 13 34 14 40C15 47 21 51 33 52M73 30H82C86 30 87 34 86 40C85 47 79 51 67 52" fill="none" stroke="#7aa2f7" stroke-width="4.4"/>
+      <path d="M31 27H69V34C69 45 61 52 50 56C39 52 31 45 31 34V27Z" fill="url(#trophy-sheen-code)" stroke="none"/>
+      <path d="M32 25H68" stroke="#ffffff" stroke-opacity=".65" stroke-width="1.5"/>
+      <path d="M43 60V72H38V78H62V72H57V60" fill="url(#trophy-stem-code)" stroke="#7aa2f7" stroke-width="2"/>
+      <path d="M32 79H68L73 87H27Z" fill="url(#trophy-stem-code)" stroke="#7aa2f7" stroke-width="2"/>
+      <path d="M35 82H65" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.4"/>
+
+      <circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#e0af68" stroke-width="2.2" data-rank-medallion="true"/>
+      <circle cx="50" cy="41" r="11.7" fill="none" stroke="#ffffff" stroke-opacity=".46" stroke-width=".8"/>
+      <text x="50" y="46.2" text-anchor="middle" fill="#1a1b27" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15.5" font-weight="800">B</text>
+      <path d="M50 10L52.4 15.3L58 17.5L52.4 19.7L50 25L47.6 19.7L42 17.5L47.6 15.3Z" fill="#e0af68" stroke="none"/>
+      <path d="M80 55L82 59L86 61L82 63L80 67L78 63L74 61L78 59Z" fill="#7aa2f7" stroke="none" opacity=".9"/>
+      <path d="M50 88L55 93L50 98L45 93Z" fill="#e0af68" stroke="#1a1b27" stroke-width="1.8" data-tier-jewel="true"/>
+      <path d="M50 90L53 93L50 96L47 93Z" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width=".7"/>
+    </g>
+
+    <g transform="translate(43.5 65.5) scale(.22)" fill="none" stroke="#1a1b27" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity=".78">
       <path d="m20 20-9 9 9 9m18-18 9 9-9 9m-5-24-8 48"/>
     </g>
-    <path d="M45 63V72H35V78H65V72H55V63" fill="url(#cup-base-code)" stroke="#7aa2f7" stroke-width="1.9" stroke-linejoin="round"/>
-    <path d="M31 84H69L73 89H27Z" fill="url(#cup-base-code)" stroke="#7aa2f7" stroke-width="1.8" stroke-linejoin="round"/>
-    <path d="M50 10L52.2 15.3L57.5 17.5L52.2 19.7L50 25L47.8 19.7L42.5 17.5L47.8 15.3Z" fill="#7aa2f7" fill-opacity=".9"/>
-    <path d="M77 42L78.5 45.5L82 47L78.5 48.5L77 52L75.5 48.5L72 47L75.5 45.5Z" fill="#7aa2f7" fill-opacity=".72"/>
-    <path data-tier-jewel="true" d="M75 68L82 75L75 82L68 75Z" fill="#e0af68" stroke="#1a1b27" stroke-width="2"/>
   </svg></g>
-      <text x="100" y="24" fill="#c0caf5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700">Commits</text>
-      <text x="100" y="40" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.8" font-weight="600" letter-spacing=".15">Ultra Committer</text>
-      <rect x="100" y="48" width="47" height="15" rx="7.5" fill="#e0af68" fill-opacity=".16" stroke="#e0af68" stroke-opacity=".62" stroke-width=".75"/>
-      <text x="123.5" y="58.4" text-anchor="middle" fill="#e0af68" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.9" font-weight="800" letter-spacing=".55">GOLD</text>
-      <text x="100" y="77" fill="#c0caf5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9.3" font-weight="700">776 commits</text>
-      <rect x="100" y="85" width="150" height="5.5" rx="2.75" fill="#343b58"/>
-      <rect x="100" y="85" width="0" height="5.5" rx="2.75" fill="#7aa2f7">
-        <animate attributeName="width" from="0" to="82.80" dur="950ms" begin="130ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
+      <text x="54" y="105.5" text-anchor="middle" fill="#38bdae" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.2" font-weight="700">Ultra Committer</text>
+      <text x="54" y="117.5" text-anchor="middle" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.8" font-weight="700">789 COMMITS</text>
+      <rect x="15" y="126" width="78" height="3.6" rx="1.8" fill="#343b58"/>
+      <rect x="15" y="126" width="0" height="3.6" rx="1.8" fill="#7aa2f7">
+        <animate attributeName="width" from="0" to="45.08" dur="900ms" begin="110ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
       </rect>
-      <text x="100" y="104" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.2" font-weight="600">1,000 to Platinum</text>
-      <text x="250" y="104" text-anchor="end" fill="#7aa2f7" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.6" font-weight="800">55%</text>
     </g>
 
-    <g transform="translate(32 212)" data-trophy-card="pull-request">
-      <rect width="268" height="116" rx="12" fill="#20243a" stroke="#343b58" stroke-width="1"/>
-      <rect width="3" height="116" rx="1.5" fill="#bb9af7"/>
-      <path d="M14 1H254" stroke="#ffffff" stroke-opacity=".035"/>
-      <g transform="translate(5 12)"><svg width="88" height="88" viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(362 44)" data-trophy-card="pull-request">
+      <title>PullRequest — Hyper Puller — 90 PRS</title>
+      <rect width="108" height="136" rx="9" fill="#24283b" fill-opacity=".68" stroke="#343b58" stroke-width=".9"/>
+      <rect x="10" y="1" width="88" height="1.6" rx=".8" fill="#bb9af7" opacity=".78"/>
+      <text x="54" y="15.5" text-anchor="middle" fill="#7aa2f7" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9.5" font-weight="800">PullRequest</text>
+      <g transform="translate(20 19)"><svg width="68" height="68" viewBox="0 0 100 100" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="cup-pull-request" x1="18" y1="14" x2="77" y2="70" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#bb9af7" stop-opacity=".95"/>
-        <stop offset=".48" stop-color="#bb9af7" stop-opacity=".42"/>
-        <stop offset="1" stop-color="#bb9af7" stop-opacity=".16"/>
+      <linearGradient id="trophy-bowl-pull-request" x1="26" y1="20" x2="76" y2="62" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#bb9af7"/>
+        <stop offset=".55" stop-color="#bb9af7" stop-opacity=".82"/>
+        <stop offset="1" stop-color="#343b58"/>
       </linearGradient>
-      <linearGradient id="cup-base-pull-request" x1="34" y1="65" x2="66" y2="88" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#bb9af7" stop-opacity=".75"/>
-        <stop offset="1" stop-color="#bb9af7" stop-opacity=".22"/>
+      <linearGradient id="trophy-stem-pull-request" x1="38" y1="58" x2="63" y2="88" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#bb9af7"/>
+        <stop offset="1" stop-color="#bb9af7"/>
+      </linearGradient>
+      <linearGradient id="trophy-sheen-pull-request" x1="30" y1="23" x2="66" y2="52" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".52"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
       </linearGradient>
     </defs>
-    <circle cx="50" cy="48" r="43" fill="#bb9af7" fill-opacity=".045" stroke="#bb9af7" stroke-opacity=".18" stroke-width="1.2"/>
-    <circle cx="50" cy="48" r="36" fill="none" stroke="#bb9af7" stroke-opacity=".12" stroke-dasharray="2 5"/>
-    <path d="M28 18H72V31C72 47 63 58 50 63C37 58 28 47 28 31V18Z" fill="url(#cup-pull-request)" stroke="#bb9af7" stroke-width="2.1" stroke-linejoin="round" data-trophy-cup="true"/>
-    <path d="M28 26H18V33C18 44 25 51 38 52M72 26H82V33C82 44 75 51 62 52" fill="none" stroke="#bb9af7" stroke-width="4" stroke-linecap="round"/>
-    <path d="M35 24H65V31C65 41 59 49 50 53C41 49 35 41 35 31V24Z" fill="#ffffff" fill-opacity=".075"/>
-    <path d="M38 22H62" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
-    <g fill="none" stroke="#ffffff" stroke-opacity=".96" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(31 24) scale(.66)">
+
+    <g data-laurel-wreath="true" fill="#bb9af7" stroke="#bb9af7" stroke-linejoin="round">
+      <path d="M43 88C24 78 13 61 14 41C14 26 20 15 29 8" fill="none" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
+      <path d="M57 88C76 78 87 61 86 41C86 26 80 15 71 8" fill="none" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
+      <path d="M37 80C27 82 19 76 15 68C25 65 33 70 37 80Z" opacity=".88"/>
+      <path d="M29 69C19 69 13 62 11 53C22 52 28 59 29 69Z" opacity=".82"/>
+      <path d="M23 56C14 53 10 45 11 36C21 38 25 46 23 56Z" opacity=".78"/>
+      <path d="M21 42C13 36 12 27 17 19C25 26 26 35 21 42Z" opacity=".76"/>
+      <path d="M25 27C20 18 23 11 29 8C34 18 32 24 25 27Z" opacity=".72"/>
+      <path d="M63 80C73 82 81 76 85 68C75 65 67 70 63 80Z" opacity=".88"/>
+      <path d="M71 69C81 69 87 62 89 53C78 52 72 59 71 69Z" opacity=".82"/>
+      <path d="M77 56C86 53 90 45 89 36C79 38 75 46 77 56Z" opacity=".78"/>
+      <path d="M79 42C87 36 88 27 83 19C75 26 74 35 79 42Z" opacity=".76"/>
+      <path d="M75 27C80 18 77 11 71 8C66 18 68 24 75 27Z" opacity=".72"/>
+    </g>
+
+    <g data-trophy-cup="true" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M27 24H73V34C73 49 63 58 50 62C37 58 27 49 27 34V24Z" fill="url(#trophy-bowl-pull-request)" stroke="#bb9af7" stroke-width="2.8"/>
+      <path d="M27 30H18C14 30 13 34 14 40C15 47 21 51 33 52M73 30H82C86 30 87 34 86 40C85 47 79 51 67 52" fill="none" stroke="#bb9af7" stroke-width="4.4"/>
+      <path d="M31 27H69V34C69 45 61 52 50 56C39 52 31 45 31 34V27Z" fill="url(#trophy-sheen-pull-request)" stroke="none"/>
+      <path d="M32 25H68" stroke="#ffffff" stroke-opacity=".65" stroke-width="1.5"/>
+      <path d="M43 60V72H38V78H62V72H57V60" fill="url(#trophy-stem-pull-request)" stroke="#bb9af7" stroke-width="2"/>
+      <path d="M32 79H68L73 87H27Z" fill="url(#trophy-stem-pull-request)" stroke="#bb9af7" stroke-width="2"/>
+      <path d="M35 82H65" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.4"/>
+
+      <circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#bb9af7" stroke-width="2.2" data-rank-medallion="true"/>
+      <circle cx="50" cy="41" r="11.7" fill="none" stroke="#ffffff" stroke-opacity=".46" stroke-width=".8"/>
+      <text x="50" y="46.2" text-anchor="middle" fill="#1a1b27" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15.5" font-weight="800">A</text>
+      <path d="M50 10L52.4 15.3L58 17.5L52.4 19.7L50 25L47.6 19.7L42 17.5L47.6 15.3Z" fill="#bb9af7" stroke="none"/>
+      <path d="M80 55L82 59L86 61L82 63L80 67L78 63L74 61L78 59Z" fill="#bb9af7" stroke="none" opacity=".9"/>
+      <path d="M50 88L55 93L50 98L45 93Z" fill="#bb9af7" stroke="#1a1b27" stroke-width="1.8" data-tier-jewel="true"/>
+      <path d="M50 90L53 93L50 96L47 93Z" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width=".7"/>
+    </g>
+
+    <g transform="translate(43.5 65.5) scale(.22)" fill="none" stroke="#1a1b27" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity=".78">
       <circle cx="17" cy="16" r="5"/><circle cx="41" cy="42" r="5"/><path d="M17 21v15a9 9 0 0 0 9 9h10M41 37V27a11 11 0 0 0-11-11h-5m-5-5-5 5 5 5"/>
     </g>
-    <path d="M45 63V72H35V78H65V72H55V63" fill="url(#cup-base-pull-request)" stroke="#bb9af7" stroke-width="1.9" stroke-linejoin="round"/>
-    <path d="M31 84H69L73 89H27Z" fill="url(#cup-base-pull-request)" stroke="#bb9af7" stroke-width="1.8" stroke-linejoin="round"/>
-    <path d="M50 10L52.2 15.3L57.5 17.5L52.2 19.7L50 25L47.8 19.7L42.5 17.5L47.8 15.3Z" fill="#bb9af7" fill-opacity=".9"/>
-    <path d="M77 42L78.5 45.5L82 47L78.5 48.5L77 52L75.5 48.5L72 47L75.5 45.5Z" fill="#bb9af7" fill-opacity=".72"/>
-    <path data-tier-jewel="true" d="M75 68L82 75L75 82L68 75Z" fill="#bb9af7" stroke="#1a1b27" stroke-width="2"/>
   </svg></g>
-      <text x="100" y="24" fill="#c0caf5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700">PullRequest</text>
-      <text x="100" y="40" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.8" font-weight="600" letter-spacing=".15">Hyper Puller</text>
-      <rect x="100" y="48" width="60.4" height="15" rx="7.5" fill="#bb9af7" fill-opacity=".16" stroke="#bb9af7" stroke-opacity=".62" stroke-width=".75"/>
-      <text x="130.2" y="58.4" text-anchor="middle" fill="#bb9af7" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.9" font-weight="800" letter-spacing=".55">PLATINUM</text>
-      <text x="100" y="77" fill="#c0caf5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9.3" font-weight="700">89 PRs</text>
-      <rect x="100" y="85" width="150" height="5.5" rx="2.75" fill="#343b58"/>
-      <rect x="100" y="85" width="0" height="5.5" rx="2.75" fill="#bb9af7">
-        <animate attributeName="width" from="0" to="72.50" dur="950ms" begin="195ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
+      <text x="54" y="105.5" text-anchor="middle" fill="#38bdae" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.2" font-weight="700">Hyper Puller</text>
+      <text x="54" y="117.5" text-anchor="middle" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.8" font-weight="700">90 PRS</text>
+      <rect x="15" y="126" width="78" height="3.6" rx="1.8" fill="#343b58"/>
+      <rect x="15" y="126" width="0" height="3.6" rx="1.8" fill="#bb9af7">
+        <animate attributeName="width" from="0" to="39.00" dur="900ms" begin="165ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
       </rect>
-      <text x="100" y="104" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.2" font-weight="600">120 to Mythic</text>
-      <text x="250" y="104" text-anchor="end" fill="#bb9af7" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.6" font-weight="800">48%</text>
     </g>
 
-    <g transform="translate(316 212)" data-trophy-card="issues">
-      <rect width="268" height="116" rx="12" fill="#20243a" stroke="#343b58" stroke-width="1"/>
-      <rect width="3" height="116" rx="1.5" fill="#7dcfff"/>
-      <path d="M14 1H254" stroke="#ffffff" stroke-opacity=".035"/>
-      <g transform="translate(5 12)"><svg width="88" height="88" viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(480 44)" data-trophy-card="issues">
+      <title>Issues — High Issuer — 41 ISSUES</title>
+      <rect width="108" height="136" rx="9" fill="#24283b" fill-opacity=".68" stroke="#343b58" stroke-width=".9"/>
+      <rect x="10" y="1" width="88" height="1.6" rx=".8" fill="#38bdae" opacity=".78"/>
+      <text x="54" y="15.5" text-anchor="middle" fill="#7aa2f7" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9.5" font-weight="800">Issues</text>
+      <g transform="translate(20 19)"><svg width="68" height="68" viewBox="0 0 100 100" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="cup-issue" x1="18" y1="14" x2="77" y2="70" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#7dcfff" stop-opacity=".95"/>
-        <stop offset=".48" stop-color="#7dcfff" stop-opacity=".42"/>
-        <stop offset="1" stop-color="#7dcfff" stop-opacity=".16"/>
+      <linearGradient id="trophy-bowl-issue" x1="26" y1="20" x2="76" y2="62" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#38bdae"/>
+        <stop offset=".55" stop-color="#38bdae" stop-opacity=".82"/>
+        <stop offset="1" stop-color="#343b58"/>
       </linearGradient>
-      <linearGradient id="cup-base-issue" x1="34" y1="65" x2="66" y2="88" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#7dcfff" stop-opacity=".75"/>
-        <stop offset="1" stop-color="#7dcfff" stop-opacity=".22"/>
+      <linearGradient id="trophy-stem-issue" x1="38" y1="58" x2="63" y2="88" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#38bdae"/>
+        <stop offset="1" stop-color="#bb9af7"/>
+      </linearGradient>
+      <linearGradient id="trophy-sheen-issue" x1="30" y1="23" x2="66" y2="52" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".52"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
       </linearGradient>
     </defs>
-    <circle cx="50" cy="48" r="43" fill="#7dcfff" fill-opacity=".045" stroke="#7dcfff" stroke-opacity=".18" stroke-width="1.2"/>
-    <circle cx="50" cy="48" r="36" fill="none" stroke="#7dcfff" stroke-opacity=".12" stroke-dasharray="2 5"/>
-    <path d="M28 18H72V31C72 47 63 58 50 63C37 58 28 47 28 31V18Z" fill="url(#cup-issue)" stroke="#7dcfff" stroke-width="2.1" stroke-linejoin="round" data-trophy-cup="true"/>
-    <path d="M28 26H18V33C18 44 25 51 38 52M72 26H82V33C82 44 75 51 62 52" fill="none" stroke="#7dcfff" stroke-width="4" stroke-linecap="round"/>
-    <path d="M35 24H65V31C65 41 59 49 50 53C41 49 35 41 35 31V24Z" fill="#ffffff" fill-opacity=".075"/>
-    <path d="M38 22H62" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
-    <g fill="none" stroke="#ffffff" stroke-opacity=".96" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(31 24) scale(.66)">
+
+    <g data-laurel-wreath="true" fill="#38bdae" stroke="#38bdae" stroke-linejoin="round">
+      <path d="M43 88C24 78 13 61 14 41C14 26 20 15 29 8" fill="none" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
+      <path d="M57 88C76 78 87 61 86 41C86 26 80 15 71 8" fill="none" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
+      <path d="M37 80C27 82 19 76 15 68C25 65 33 70 37 80Z" opacity=".88"/>
+      <path d="M29 69C19 69 13 62 11 53C22 52 28 59 29 69Z" opacity=".82"/>
+      <path d="M23 56C14 53 10 45 11 36C21 38 25 46 23 56Z" opacity=".78"/>
+      <path d="M21 42C13 36 12 27 17 19C25 26 26 35 21 42Z" opacity=".76"/>
+      <path d="M25 27C20 18 23 11 29 8C34 18 32 24 25 27Z" opacity=".72"/>
+      <path d="M63 80C73 82 81 76 85 68C75 65 67 70 63 80Z" opacity=".88"/>
+      <path d="M71 69C81 69 87 62 89 53C78 52 72 59 71 69Z" opacity=".82"/>
+      <path d="M77 56C86 53 90 45 89 36C79 38 75 46 77 56Z" opacity=".78"/>
+      <path d="M79 42C87 36 88 27 83 19C75 26 74 35 79 42Z" opacity=".76"/>
+      <path d="M75 27C80 18 77 11 71 8C66 18 68 24 75 27Z" opacity=".72"/>
+    </g>
+
+    <g data-trophy-cup="true" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M27 24H73V34C73 49 63 58 50 62C37 58 27 49 27 34V24Z" fill="url(#trophy-bowl-issue)" stroke="#38bdae" stroke-width="2.8"/>
+      <path d="M27 30H18C14 30 13 34 14 40C15 47 21 51 33 52M73 30H82C86 30 87 34 86 40C85 47 79 51 67 52" fill="none" stroke="#38bdae" stroke-width="4.4"/>
+      <path d="M31 27H69V34C69 45 61 52 50 56C39 52 31 45 31 34V27Z" fill="url(#trophy-sheen-issue)" stroke="none"/>
+      <path d="M32 25H68" stroke="#ffffff" stroke-opacity=".65" stroke-width="1.5"/>
+      <path d="M43 60V72H38V78H62V72H57V60" fill="url(#trophy-stem-issue)" stroke="#38bdae" stroke-width="2"/>
+      <path d="M32 79H68L73 87H27Z" fill="url(#trophy-stem-issue)" stroke="#38bdae" stroke-width="2"/>
+      <path d="M35 82H65" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.4"/>
+
+      <circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#bb9af7" stroke-width="2.2" data-rank-medallion="true"/>
+      <circle cx="50" cy="41" r="11.7" fill="none" stroke="#ffffff" stroke-opacity=".46" stroke-width=".8"/>
+      <text x="50" y="46.2" text-anchor="middle" fill="#1a1b27" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15.5" font-weight="800">A</text>
+      <path d="M50 10L52.4 15.3L58 17.5L52.4 19.7L50 25L47.6 19.7L42 17.5L47.6 15.3Z" fill="#bb9af7" stroke="none"/>
+      <path d="M80 55L82 59L86 61L82 63L80 67L78 63L74 61L78 59Z" fill="#38bdae" stroke="none" opacity=".9"/>
+      <path d="M50 88L55 93L50 98L45 93Z" fill="#bb9af7" stroke="#1a1b27" stroke-width="1.8" data-tier-jewel="true"/>
+      <path d="M50 90L53 93L50 96L47 93Z" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width=".7"/>
+    </g>
+
+    <g transform="translate(43.5 65.5) scale(.22)" fill="none" stroke="#1a1b27" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity=".78">
       <circle cx="29" cy="29" r="20"/><path d="M29 16v15"/><circle cx="29" cy="39" r="1.8"/>
     </g>
-    <path d="M45 63V72H35V78H65V72H55V63" fill="url(#cup-base-issue)" stroke="#7dcfff" stroke-width="1.9" stroke-linejoin="round"/>
-    <path d="M31 84H69L73 89H27Z" fill="url(#cup-base-issue)" stroke="#7dcfff" stroke-width="1.8" stroke-linejoin="round"/>
-    <path d="M50 10L52.2 15.3L57.5 17.5L52.2 19.7L50 25L47.8 19.7L42.5 17.5L47.8 15.3Z" fill="#7dcfff" fill-opacity=".9"/>
-    <path d="M77 42L78.5 45.5L82 47L78.5 48.5L77 52L75.5 48.5L72 47L75.5 45.5Z" fill="#7dcfff" fill-opacity=".72"/>
-    <path data-tier-jewel="true" d="M75 68L82 75L75 82L68 75Z" fill="#bb9af7" stroke="#1a1b27" stroke-width="2"/>
   </svg></g>
-      <text x="100" y="24" fill="#c0caf5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700">Issues</text>
-      <text x="100" y="40" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.8" font-weight="600" letter-spacing=".15">High Issuer</text>
-      <rect x="100" y="48" width="60.4" height="15" rx="7.5" fill="#bb9af7" fill-opacity=".16" stroke="#bb9af7" stroke-opacity=".62" stroke-width=".75"/>
-      <text x="130.2" y="58.4" text-anchor="middle" fill="#bb9af7" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.9" font-weight="800" letter-spacing=".55">PLATINUM</text>
-      <text x="100" y="77" fill="#c0caf5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9.3" font-weight="700">41 issues</text>
-      <rect x="100" y="85" width="150" height="5.5" rx="2.75" fill="#343b58"/>
-      <rect x="100" y="85" width="0" height="5.5" rx="2.75" fill="#7dcfff">
-        <animate attributeName="width" from="0" to="55.00" dur="950ms" begin="260ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
+      <text x="54" y="105.5" text-anchor="middle" fill="#38bdae" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.2" font-weight="700">High Issuer</text>
+      <text x="54" y="117.5" text-anchor="middle" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.8" font-weight="700">41 ISSUES</text>
+      <rect x="15" y="126" width="78" height="3.6" rx="1.8" fill="#343b58"/>
+      <rect x="15" y="126" width="0" height="3.6" rx="1.8" fill="#38bdae">
+        <animate attributeName="width" from="0" to="28.60" dur="900ms" begin="220ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
       </rect>
-      <text x="100" y="104" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.2" font-weight="600">60 to Mythic</text>
-      <text x="250" y="104" text-anchor="end" fill="#7dcfff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.6" font-weight="800">37%</text>
     </g>
 
-    <g transform="translate(600 212)" data-trophy-card="stars">
-      <rect width="268" height="116" rx="12" fill="#20243a" stroke="#343b58" stroke-width="1"/>
-      <rect width="3" height="116" rx="1.5" fill="#e0af68"/>
-      <path d="M14 1H254" stroke="#ffffff" stroke-opacity=".035"/>
-      <g transform="translate(5 12)"><svg width="88" height="88" viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(598 44)" data-trophy-card="stars">
+      <title>Stars — You are a Star — 30 STARS</title>
+      <rect width="108" height="136" rx="9" fill="#24283b" fill-opacity=".68" stroke="#343b58" stroke-width=".9"/>
+      <rect x="10" y="1" width="88" height="1.6" rx=".8" fill="#e0af68" opacity=".78"/>
+      <text x="54" y="15.5" text-anchor="middle" fill="#7aa2f7" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9.5" font-weight="800">Stars</text>
+      <g transform="translate(20 19)"><svg width="68" height="68" viewBox="0 0 100 100" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="cup-star" x1="18" y1="14" x2="77" y2="70" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#e0af68" stop-opacity=".95"/>
-        <stop offset=".48" stop-color="#e0af68" stop-opacity=".42"/>
-        <stop offset="1" stop-color="#e0af68" stop-opacity=".16"/>
+      <linearGradient id="trophy-bowl-star" x1="26" y1="20" x2="76" y2="62" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#e0af68"/>
+        <stop offset=".55" stop-color="#e0af68" stop-opacity=".82"/>
+        <stop offset="1" stop-color="#343b58"/>
       </linearGradient>
-      <linearGradient id="cup-base-star" x1="34" y1="65" x2="66" y2="88" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#e0af68" stop-opacity=".75"/>
-        <stop offset="1" stop-color="#e0af68" stop-opacity=".22"/>
+      <linearGradient id="trophy-stem-star" x1="38" y1="58" x2="63" y2="88" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#e0af68"/>
+        <stop offset="1" stop-color="#e0af68"/>
+      </linearGradient>
+      <linearGradient id="trophy-sheen-star" x1="30" y1="23" x2="66" y2="52" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".52"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
       </linearGradient>
     </defs>
-    <circle cx="50" cy="48" r="43" fill="#e0af68" fill-opacity=".045" stroke="#e0af68" stroke-opacity=".18" stroke-width="1.2"/>
-    <circle cx="50" cy="48" r="36" fill="none" stroke="#e0af68" stroke-opacity=".12" stroke-dasharray="2 5"/>
-    <path d="M28 18H72V31C72 47 63 58 50 63C37 58 28 47 28 31V18Z" fill="url(#cup-star)" stroke="#e0af68" stroke-width="2.1" stroke-linejoin="round" data-trophy-cup="true"/>
-    <path d="M28 26H18V33C18 44 25 51 38 52M72 26H82V33C82 44 75 51 62 52" fill="none" stroke="#e0af68" stroke-width="4" stroke-linecap="round"/>
-    <path d="M35 24H65V31C65 41 59 49 50 53C41 49 35 41 35 31V24Z" fill="#ffffff" fill-opacity=".075"/>
-    <path d="M38 22H62" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
-    <g fill="none" stroke="#ffffff" stroke-opacity=".96" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(31 24) scale(.66)">
+
+    <g data-laurel-wreath="true" fill="#e0af68" stroke="#e0af68" stroke-linejoin="round">
+      <path d="M43 88C24 78 13 61 14 41C14 26 20 15 29 8" fill="none" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
+      <path d="M57 88C76 78 87 61 86 41C86 26 80 15 71 8" fill="none" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
+      <path d="M37 80C27 82 19 76 15 68C25 65 33 70 37 80Z" opacity=".88"/>
+      <path d="M29 69C19 69 13 62 11 53C22 52 28 59 29 69Z" opacity=".82"/>
+      <path d="M23 56C14 53 10 45 11 36C21 38 25 46 23 56Z" opacity=".78"/>
+      <path d="M21 42C13 36 12 27 17 19C25 26 26 35 21 42Z" opacity=".76"/>
+      <path d="M25 27C20 18 23 11 29 8C34 18 32 24 25 27Z" opacity=".72"/>
+      <path d="M63 80C73 82 81 76 85 68C75 65 67 70 63 80Z" opacity=".88"/>
+      <path d="M71 69C81 69 87 62 89 53C78 52 72 59 71 69Z" opacity=".82"/>
+      <path d="M77 56C86 53 90 45 89 36C79 38 75 46 77 56Z" opacity=".78"/>
+      <path d="M79 42C87 36 88 27 83 19C75 26 74 35 79 42Z" opacity=".76"/>
+      <path d="M75 27C80 18 77 11 71 8C66 18 68 24 75 27Z" opacity=".72"/>
+    </g>
+
+    <g data-trophy-cup="true" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M27 24H73V34C73 49 63 58 50 62C37 58 27 49 27 34V24Z" fill="url(#trophy-bowl-star)" stroke="#e0af68" stroke-width="2.8"/>
+      <path d="M27 30H18C14 30 13 34 14 40C15 47 21 51 33 52M73 30H82C86 30 87 34 86 40C85 47 79 51 67 52" fill="none" stroke="#e0af68" stroke-width="4.4"/>
+      <path d="M31 27H69V34C69 45 61 52 50 56C39 52 31 45 31 34V27Z" fill="url(#trophy-sheen-star)" stroke="none"/>
+      <path d="M32 25H68" stroke="#ffffff" stroke-opacity=".65" stroke-width="1.5"/>
+      <path d="M43 60V72H38V78H62V72H57V60" fill="url(#trophy-stem-star)" stroke="#e0af68" stroke-width="2"/>
+      <path d="M32 79H68L73 87H27Z" fill="url(#trophy-stem-star)" stroke="#e0af68" stroke-width="2"/>
+      <path d="M35 82H65" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.4"/>
+
+      <circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#e0af68" stroke-width="2.2" data-rank-medallion="true"/>
+      <circle cx="50" cy="41" r="11.7" fill="none" stroke="#ffffff" stroke-opacity=".46" stroke-width=".8"/>
+      <text x="50" y="46.2" text-anchor="middle" fill="#1a1b27" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15.5" font-weight="800">B</text>
+      <path d="M50 10L52.4 15.3L58 17.5L52.4 19.7L50 25L47.6 19.7L42 17.5L47.6 15.3Z" fill="#e0af68" stroke="none"/>
+      <path d="M80 55L82 59L86 61L82 63L80 67L78 63L74 61L78 59Z" fill="#e0af68" stroke="none" opacity=".9"/>
+      <path d="M50 88L55 93L50 98L45 93Z" fill="#e0af68" stroke="#1a1b27" stroke-width="1.8" data-tier-jewel="true"/>
+      <path d="M50 90L53 93L50 96L47 93Z" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width=".7"/>
+    </g>
+
+    <g transform="translate(43.5 65.5) scale(.22)" fill="none" stroke="#1a1b27" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity=".78">
       <path d="m29 7 6.7 13.6 15 2.2-10.8 10.5 2.6 14.9L29 41.2l-13.5 7.1 2.6-14.9L7.3 22.8l15-2.2L29 7Z"/>
     </g>
-    <path d="M45 63V72H35V78H65V72H55V63" fill="url(#cup-base-star)" stroke="#e0af68" stroke-width="1.9" stroke-linejoin="round"/>
-    <path d="M31 84H69L73 89H27Z" fill="url(#cup-base-star)" stroke="#e0af68" stroke-width="1.8" stroke-linejoin="round"/>
-    <path d="M50 10L52.2 15.3L57.5 17.5L52.2 19.7L50 25L47.8 19.7L42.5 17.5L47.8 15.3Z" fill="#e0af68" fill-opacity=".9"/>
-    <path d="M77 42L78.5 45.5L82 47L78.5 48.5L77 52L75.5 48.5L72 47L75.5 45.5Z" fill="#e0af68" fill-opacity=".72"/>
-    <path data-tier-jewel="true" d="M75 68L82 75L75 82L68 75Z" fill="#e0af68" stroke="#1a1b27" stroke-width="2"/>
   </svg></g>
-      <text x="100" y="24" fill="#c0caf5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700">Stars</text>
-      <text x="100" y="40" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.8" font-weight="600" letter-spacing=".15">You are a Star</text>
-      <rect x="100" y="48" width="47" height="15" rx="7.5" fill="#e0af68" fill-opacity=".16" stroke="#e0af68" stroke-opacity=".62" stroke-width=".75"/>
-      <text x="123.5" y="58.4" text-anchor="middle" fill="#e0af68" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.9" font-weight="800" letter-spacing=".55">GOLD</text>
-      <text x="100" y="77" fill="#c0caf5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9.3" font-weight="700">30 stars</text>
-      <rect x="100" y="85" width="150" height="5.5" rx="2.75" fill="#343b58"/>
-      <rect x="100" y="85" width="0" height="5.5" rx="2.75" fill="#e0af68">
-        <animate attributeName="width" from="0" to="0.00" dur="950ms" begin="325ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
+      <text x="54" y="105.5" text-anchor="middle" fill="#38bdae" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.2" font-weight="700">You are a Star</text>
+      <text x="54" y="117.5" text-anchor="middle" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.8" font-weight="700">30 STARS</text>
+      <rect x="15" y="126" width="78" height="3.6" rx="1.8" fill="#343b58"/>
+      <rect x="15" y="126" width="0" height="3.6" rx="1.8" fill="#e0af68">
+        <animate attributeName="width" from="0" to="0.00" dur="900ms" begin="275ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
       </rect>
-      <text x="100" y="104" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.2" font-weight="600">75 to Platinum</text>
-      <text x="250" y="104" text-anchor="end" fill="#e0af68" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.6" font-weight="800">0%</text>
     </g>
 
-    <g transform="translate(32 342)" data-trophy-card="experience">
-      <rect width="268" height="116" rx="12" fill="#20243a" stroke="#343b58" stroke-width="1"/>
-      <rect width="3" height="116" rx="1.5" fill="#a9b1d6"/>
-      <path d="M14 1H254" stroke="#ffffff" stroke-opacity=".035"/>
-      <g transform="translate(5 12)"><svg width="88" height="88" viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(8 188)" data-trophy-card="experience">
+      <title>Experience — Intermediate Dev — 1,792 DAYS</title>
+      <rect width="108" height="136" rx="9" fill="#24283b" fill-opacity=".68" stroke="#343b58" stroke-width=".9"/>
+      <rect x="10" y="1" width="88" height="1.6" rx=".8" fill="#a9b1d6" opacity=".78"/>
+      <text x="54" y="15.5" text-anchor="middle" fill="#7aa2f7" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9.5" font-weight="800">Experience</text>
+      <g transform="translate(20 19)"><svg width="68" height="68" viewBox="0 0 100 100" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="cup-languages" x1="18" y1="14" x2="77" y2="70" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#a9b1d6" stop-opacity=".95"/>
-        <stop offset=".48" stop-color="#a9b1d6" stop-opacity=".42"/>
-        <stop offset="1" stop-color="#a9b1d6" stop-opacity=".16"/>
+      <linearGradient id="trophy-bowl-languages" x1="26" y1="20" x2="76" y2="62" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#a9b1d6"/>
+        <stop offset=".55" stop-color="#a9b1d6" stop-opacity=".82"/>
+        <stop offset="1" stop-color="#343b58"/>
       </linearGradient>
-      <linearGradient id="cup-base-languages" x1="34" y1="65" x2="66" y2="88" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#a9b1d6" stop-opacity=".75"/>
-        <stop offset="1" stop-color="#a9b1d6" stop-opacity=".22"/>
+      <linearGradient id="trophy-stem-languages" x1="38" y1="58" x2="63" y2="88" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#a9b1d6"/>
+        <stop offset="1" stop-color="#e0af68"/>
+      </linearGradient>
+      <linearGradient id="trophy-sheen-languages" x1="30" y1="23" x2="66" y2="52" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".52"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
       </linearGradient>
     </defs>
-    <circle cx="50" cy="48" r="43" fill="#a9b1d6" fill-opacity=".045" stroke="#a9b1d6" stroke-opacity=".18" stroke-width="1.2"/>
-    <circle cx="50" cy="48" r="36" fill="none" stroke="#a9b1d6" stroke-opacity=".12" stroke-dasharray="2 5"/>
-    <path d="M28 18H72V31C72 47 63 58 50 63C37 58 28 47 28 31V18Z" fill="url(#cup-languages)" stroke="#a9b1d6" stroke-width="2.1" stroke-linejoin="round" data-trophy-cup="true"/>
-    <path d="M28 26H18V33C18 44 25 51 38 52M72 26H82V33C82 44 75 51 62 52" fill="none" stroke="#a9b1d6" stroke-width="4" stroke-linecap="round"/>
-    <path d="M35 24H65V31C65 41 59 49 50 53C41 49 35 41 35 31V24Z" fill="#ffffff" fill-opacity=".075"/>
-    <path d="M38 22H62" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
-    <g fill="none" stroke="#ffffff" stroke-opacity=".96" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(31 24) scale(.66)">
+
+    <g data-laurel-wreath="true" fill="#a9b1d6" stroke="#a9b1d6" stroke-linejoin="round">
+      <path d="M43 88C24 78 13 61 14 41C14 26 20 15 29 8" fill="none" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
+      <path d="M57 88C76 78 87 61 86 41C86 26 80 15 71 8" fill="none" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
+      <path d="M37 80C27 82 19 76 15 68C25 65 33 70 37 80Z" opacity=".88"/>
+      <path d="M29 69C19 69 13 62 11 53C22 52 28 59 29 69Z" opacity=".82"/>
+      <path d="M23 56C14 53 10 45 11 36C21 38 25 46 23 56Z" opacity=".78"/>
+      <path d="M21 42C13 36 12 27 17 19C25 26 26 35 21 42Z" opacity=".76"/>
+      <path d="M25 27C20 18 23 11 29 8C34 18 32 24 25 27Z" opacity=".72"/>
+      <path d="M63 80C73 82 81 76 85 68C75 65 67 70 63 80Z" opacity=".88"/>
+      <path d="M71 69C81 69 87 62 89 53C78 52 72 59 71 69Z" opacity=".82"/>
+      <path d="M77 56C86 53 90 45 89 36C79 38 75 46 77 56Z" opacity=".78"/>
+      <path d="M79 42C87 36 88 27 83 19C75 26 74 35 79 42Z" opacity=".76"/>
+      <path d="M75 27C80 18 77 11 71 8C66 18 68 24 75 27Z" opacity=".72"/>
+    </g>
+
+    <g data-trophy-cup="true" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M27 24H73V34C73 49 63 58 50 62C37 58 27 49 27 34V24Z" fill="url(#trophy-bowl-languages)" stroke="#a9b1d6" stroke-width="2.8"/>
+      <path d="M27 30H18C14 30 13 34 14 40C15 47 21 51 33 52M73 30H82C86 30 87 34 86 40C85 47 79 51 67 52" fill="none" stroke="#a9b1d6" stroke-width="4.4"/>
+      <path d="M31 27H69V34C69 45 61 52 50 56C39 52 31 45 31 34V27Z" fill="url(#trophy-sheen-languages)" stroke="none"/>
+      <path d="M32 25H68" stroke="#ffffff" stroke-opacity=".65" stroke-width="1.5"/>
+      <path d="M43 60V72H38V78H62V72H57V60" fill="url(#trophy-stem-languages)" stroke="#a9b1d6" stroke-width="2"/>
+      <path d="M32 79H68L73 87H27Z" fill="url(#trophy-stem-languages)" stroke="#a9b1d6" stroke-width="2"/>
+      <path d="M35 82H65" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.4"/>
+
+      <circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#e0af68" stroke-width="2.2" data-rank-medallion="true"/>
+      <circle cx="50" cy="41" r="11.7" fill="none" stroke="#ffffff" stroke-opacity=".46" stroke-width=".8"/>
+      <text x="50" y="46.2" text-anchor="middle" fill="#1a1b27" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15.5" font-weight="800">B</text>
+      <path d="M50 10L52.4 15.3L58 17.5L52.4 19.7L50 25L47.6 19.7L42 17.5L47.6 15.3Z" fill="#e0af68" stroke="none"/>
+      <path d="M80 55L82 59L86 61L82 63L80 67L78 63L74 61L78 59Z" fill="#a9b1d6" stroke="none" opacity=".9"/>
+      <path d="M50 88L55 93L50 98L45 93Z" fill="#e0af68" stroke="#1a1b27" stroke-width="1.8" data-tier-jewel="true"/>
+      <path d="M50 90L53 93L50 96L47 93Z" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width=".7"/>
+    </g>
+
+    <g transform="translate(43.5 65.5) scale(.22)" fill="none" stroke="#1a1b27" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity=".78">
       <path d="M10 16h26M23 10v6c0 13-7 21-15 25m4-18c4 6 10 11 17 14M39 46l8-22 8 22m-13-7h10"/>
     </g>
-    <path d="M45 63V72H35V78H65V72H55V63" fill="url(#cup-base-languages)" stroke="#a9b1d6" stroke-width="1.9" stroke-linejoin="round"/>
-    <path d="M31 84H69L73 89H27Z" fill="url(#cup-base-languages)" stroke="#a9b1d6" stroke-width="1.8" stroke-linejoin="round"/>
-    <path d="M50 10L52.2 15.3L57.5 17.5L52.2 19.7L50 25L47.8 19.7L42.5 17.5L47.8 15.3Z" fill="#a9b1d6" fill-opacity=".9"/>
-    <path d="M77 42L78.5 45.5L82 47L78.5 48.5L77 52L75.5 48.5L72 47L75.5 45.5Z" fill="#a9b1d6" fill-opacity=".72"/>
-    <path data-tier-jewel="true" d="M75 68L82 75L75 82L68 75Z" fill="#e0af68" stroke="#1a1b27" stroke-width="2"/>
   </svg></g>
-      <text x="100" y="24" fill="#c0caf5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700">Experience</text>
-      <text x="100" y="40" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.8" font-weight="600" letter-spacing=".15">Intermediate Dev</text>
-      <rect x="100" y="48" width="47" height="15" rx="7.5" fill="#e0af68" fill-opacity=".16" stroke="#e0af68" stroke-opacity=".62" stroke-width=".75"/>
-      <text x="123.5" y="58.4" text-anchor="middle" fill="#e0af68" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.9" font-weight="800" letter-spacing=".55">GOLD</text>
-      <text x="100" y="77" fill="#c0caf5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9.3" font-weight="700">1,791 days</text>
-      <rect x="100" y="85" width="150" height="5.5" rx="2.75" fill="#343b58"/>
-      <rect x="100" y="85" width="0" height="5.5" rx="2.75" fill="#a9b1d6">
-        <animate attributeName="width" from="0" to="143.01" dur="950ms" begin="390ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
+      <text x="54" y="105.5" text-anchor="middle" fill="#38bdae" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.2" font-weight="700">Intermediate Dev</text>
+      <text x="54" y="117.5" text-anchor="middle" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.8" font-weight="700">1,792 DAYS</text>
+      <rect x="15" y="126" width="78" height="3.6" rx="1.8" fill="#343b58"/>
+      <rect x="15" y="126" width="0" height="3.6" rx="1.8" fill="#a9b1d6">
+        <animate attributeName="width" from="0" to="74.47" dur="900ms" begin="330ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
       </rect>
-      <text x="100" y="104" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.2" font-weight="600">1,825 to Platinum</text>
-      <text x="250" y="104" text-anchor="end" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.6" font-weight="800">95%</text>
     </g>
 
-    <g transform="translate(316 342)" data-trophy-card="followers">
-      <rect width="268" height="116" rx="12" fill="#20243a" stroke="#343b58" stroke-width="1"/>
-      <rect width="3" height="116" rx="1.5" fill="#73daca"/>
-      <path d="M14 1H254" stroke="#ffffff" stroke-opacity=".035"/>
-      <g transform="translate(5 12)"><svg width="88" height="88" viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(126 188)" data-trophy-card="reviews">
+      <title>Reviews — Intermediate Reviewer — 3 REVIEWS</title>
+      <rect width="108" height="136" rx="9" fill="#24283b" fill-opacity=".68" stroke="#343b58" stroke-width=".9"/>
+      <rect x="10" y="1" width="88" height="1.6" rx=".8" fill="#f7768e" opacity=".78"/>
+      <text x="54" y="15.5" text-anchor="middle" fill="#7aa2f7" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9.5" font-weight="800">Reviews</text>
+      <g transform="translate(20 19)"><svg width="68" height="68" viewBox="0 0 100 100" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="cup-followers" x1="18" y1="14" x2="77" y2="70" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#73daca" stop-opacity=".95"/>
-        <stop offset=".48" stop-color="#73daca" stop-opacity=".42"/>
-        <stop offset="1" stop-color="#73daca" stop-opacity=".16"/>
+      <linearGradient id="trophy-bowl-review" x1="26" y1="20" x2="76" y2="62" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#f7768e"/>
+        <stop offset=".55" stop-color="#f7768e" stop-opacity=".82"/>
+        <stop offset="1" stop-color="#343b58"/>
       </linearGradient>
-      <linearGradient id="cup-base-followers" x1="34" y1="65" x2="66" y2="88" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#73daca" stop-opacity=".75"/>
-        <stop offset="1" stop-color="#73daca" stop-opacity=".22"/>
+      <linearGradient id="trophy-stem-review" x1="38" y1="58" x2="63" y2="88" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#f7768e"/>
+        <stop offset="1" stop-color="#c18b5d"/>
+      </linearGradient>
+      <linearGradient id="trophy-sheen-review" x1="30" y1="23" x2="66" y2="52" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".52"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
       </linearGradient>
     </defs>
-    <circle cx="50" cy="48" r="43" fill="#73daca" fill-opacity=".045" stroke="#73daca" stroke-opacity=".18" stroke-width="1.2"/>
-    <circle cx="50" cy="48" r="36" fill="none" stroke="#73daca" stroke-opacity=".12" stroke-dasharray="2 5"/>
-    <path d="M28 18H72V31C72 47 63 58 50 63C37 58 28 47 28 31V18Z" fill="url(#cup-followers)" stroke="#73daca" stroke-width="2.1" stroke-linejoin="round" data-trophy-cup="true"/>
-    <path d="M28 26H18V33C18 44 25 51 38 52M72 26H82V33C82 44 75 51 62 52" fill="none" stroke="#73daca" stroke-width="4" stroke-linecap="round"/>
-    <path d="M35 24H65V31C65 41 59 49 50 53C41 49 35 41 35 31V24Z" fill="#ffffff" fill-opacity=".075"/>
-    <path d="M38 22H62" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
-    <g fill="none" stroke="#ffffff" stroke-opacity=".96" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(31 24) scale(.66)">
-      <circle cx="25" cy="21" r="8"/><path d="M9 48c1-10 7-15 16-15s15 5 16 15"/><path d="M42 17c6 1 9 5 9 10s-3 8-8 9m-1 2c6 1 9 4 10 10"/>
-    </g>
-    <path d="M45 63V72H35V78H65V72H55V63" fill="url(#cup-base-followers)" stroke="#73daca" stroke-width="1.9" stroke-linejoin="round"/>
-    <path d="M31 84H69L73 89H27Z" fill="url(#cup-base-followers)" stroke="#73daca" stroke-width="1.8" stroke-linejoin="round"/>
-    <path d="M50 10L52.2 15.3L57.5 17.5L52.2 19.7L50 25L47.8 19.7L42.5 17.5L47.8 15.3Z" fill="#73daca" fill-opacity=".9"/>
-    <path d="M77 42L78.5 45.5L82 47L78.5 48.5L77 52L75.5 48.5L72 47L75.5 45.5Z" fill="#73daca" fill-opacity=".72"/>
-    <path data-tier-jewel="true" d="M75 68L82 75L75 82L68 75Z" fill="#a9b1d6" stroke="#1a1b27" stroke-width="2"/>
-  </svg></g>
-      <text x="100" y="24" fill="#c0caf5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700">Followers</text>
-      <text x="100" y="40" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.8" font-weight="600" letter-spacing=".15">First Friend</text>
-      <rect x="100" y="48" width="48.8" height="15" rx="7.5" fill="#a9b1d6" fill-opacity=".16" stroke="#a9b1d6" stroke-opacity=".62" stroke-width=".75"/>
-      <text x="124.4" y="58.4" text-anchor="middle" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.9" font-weight="800" letter-spacing=".55">SILVER</text>
-      <text x="100" y="77" fill="#c0caf5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9.3" font-weight="700">5 followers</text>
-      <rect x="100" y="85" width="150" height="5.5" rx="2.75" fill="#343b58"/>
-      <rect x="100" y="85" width="0" height="5.5" rx="2.75" fill="#73daca">
-        <animate attributeName="width" from="0" to="0.00" dur="950ms" begin="455ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
-      </rect>
-      <text x="100" y="104" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.2" font-weight="600">10 to Gold</text>
-      <text x="250" y="104" text-anchor="end" fill="#73daca" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.6" font-weight="800">0%</text>
+
+    <g data-laurel-wreath="true" fill="#f7768e" stroke="#f7768e" stroke-linejoin="round">
+      <path d="M43 88C24 78 13 61 14 41C14 26 20 15 29 8" fill="none" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
+      <path d="M57 88C76 78 87 61 86 41C86 26 80 15 71 8" fill="none" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
+      <path d="M37 80C27 82 19 76 15 68C25 65 33 70 37 80Z" opacity=".88"/>
+      <path d="M29 69C19 69 13 62 11 53C22 52 28 59 29 69Z" opacity=".82"/>
+      <path d="M23 56C14 53 10 45 11 36C21 38 25 46 23 56Z" opacity=".78"/>
+      <path d="M21 42C13 36 12 27 17 19C25 26 26 35 21 42Z" opacity=".76"/>
+      <path d="M25 27C20 18 23 11 29 8C34 18 32 24 25 27Z" opacity=".72"/>
+      <path d="M63 80C73 82 81 76 85 68C75 65 67 70 63 80Z" opacity=".88"/>
+      <path d="M71 69C81 69 87 62 89 53C78 52 72 59 71 69Z" opacity=".82"/>
+      <path d="M77 56C86 53 90 45 89 36C79 38 75 46 77 56Z" opacity=".78"/>
+      <path d="M79 42C87 36 88 27 83 19C75 26 74 35 79 42Z" opacity=".76"/>
+      <path d="M75 27C80 18 77 11 71 8C66 18 68 24 75 27Z" opacity=".72"/>
     </g>
 
-    <g transform="translate(600 342)" data-trophy-card="reviews">
-      <rect width="268" height="116" rx="12" fill="#20243a" stroke="#343b58" stroke-width="1"/>
-      <rect width="3" height="116" rx="1.5" fill="#ff9e64"/>
-      <path d="M14 1H254" stroke="#ffffff" stroke-opacity=".035"/>
-      <g transform="translate(5 12)"><svg width="88" height="88" viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="cup-review" x1="18" y1="14" x2="77" y2="70" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#ff9e64" stop-opacity=".95"/>
-        <stop offset=".48" stop-color="#ff9e64" stop-opacity=".42"/>
-        <stop offset="1" stop-color="#ff9e64" stop-opacity=".16"/>
-      </linearGradient>
-      <linearGradient id="cup-base-review" x1="34" y1="65" x2="66" y2="88" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#ff9e64" stop-opacity=".75"/>
-        <stop offset="1" stop-color="#ff9e64" stop-opacity=".22"/>
-      </linearGradient>
-    </defs>
-    <circle cx="50" cy="48" r="43" fill="#ff9e64" fill-opacity=".045" stroke="#ff9e64" stroke-opacity=".18" stroke-width="1.2"/>
-    <circle cx="50" cy="48" r="36" fill="none" stroke="#ff9e64" stroke-opacity=".12" stroke-dasharray="2 5"/>
-    <path d="M28 18H72V31C72 47 63 58 50 63C37 58 28 47 28 31V18Z" fill="url(#cup-review)" stroke="#ff9e64" stroke-width="2.1" stroke-linejoin="round" data-trophy-cup="true"/>
-    <path d="M28 26H18V33C18 44 25 51 38 52M72 26H82V33C82 44 75 51 62 52" fill="none" stroke="#ff9e64" stroke-width="4" stroke-linecap="round"/>
-    <path d="M35 24H65V31C65 41 59 49 50 53C41 49 35 41 35 31V24Z" fill="#ffffff" fill-opacity=".075"/>
-    <path d="M38 22H62" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
-    <g fill="none" stroke="#ffffff" stroke-opacity=".96" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(31 24) scale(.66)">
+    <g data-trophy-cup="true" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M27 24H73V34C73 49 63 58 50 62C37 58 27 49 27 34V24Z" fill="url(#trophy-bowl-review)" stroke="#f7768e" stroke-width="2.8"/>
+      <path d="M27 30H18C14 30 13 34 14 40C15 47 21 51 33 52M73 30H82C86 30 87 34 86 40C85 47 79 51 67 52" fill="none" stroke="#f7768e" stroke-width="4.4"/>
+      <path d="M31 27H69V34C69 45 61 52 50 56C39 52 31 45 31 34V27Z" fill="url(#trophy-sheen-review)" stroke="none"/>
+      <path d="M32 25H68" stroke="#ffffff" stroke-opacity=".65" stroke-width="1.5"/>
+      <path d="M43 60V72H38V78H62V72H57V60" fill="url(#trophy-stem-review)" stroke="#f7768e" stroke-width="2"/>
+      <path d="M32 79H68L73 87H27Z" fill="url(#trophy-stem-review)" stroke="#f7768e" stroke-width="2"/>
+      <path d="M35 82H65" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.4"/>
+
+      <circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#c18b5d" stroke-width="2.2" data-rank-medallion="true"/>
+      <circle cx="50" cy="41" r="11.7" fill="none" stroke="#ffffff" stroke-opacity=".46" stroke-width=".8"/>
+      <text x="50" y="46.2" text-anchor="middle" fill="#1a1b27" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15.5" font-weight="800">D</text>
+      <path d="M50 10L52.4 15.3L58 17.5L52.4 19.7L50 25L47.6 19.7L42 17.5L47.6 15.3Z" fill="#c18b5d" stroke="none"/>
+      <path d="M80 55L82 59L86 61L82 63L80 67L78 63L74 61L78 59Z" fill="#f7768e" stroke="none" opacity=".9"/>
+      <path d="M50 88L55 93L50 98L45 93Z" fill="#c18b5d" stroke="#1a1b27" stroke-width="1.8" data-tier-jewel="true"/>
+      <path d="M50 90L53 93L50 96L47 93Z" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width=".7"/>
+    </g>
+
+    <g transform="translate(43.5 65.5) scale(.22)" fill="none" stroke="#1a1b27" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity=".78">
       <path d="m9 29 12 12 27-28"/><path d="m29 5 7 4 8-1 3 8 6 5-3 8 1 8-8 4-4 7-8-2-7 4-5-7-8-2 1-8-4-7 6-6-1-8 8-2Z" opacity=".35"/>
     </g>
-    <path d="M45 63V72H35V78H65V72H55V63" fill="url(#cup-base-review)" stroke="#ff9e64" stroke-width="1.9" stroke-linejoin="round"/>
-    <path d="M31 84H69L73 89H27Z" fill="url(#cup-base-review)" stroke="#ff9e64" stroke-width="1.8" stroke-linejoin="round"/>
-    <path d="M50 10L52.2 15.3L57.5 17.5L52.2 19.7L50 25L47.8 19.7L42.5 17.5L47.8 15.3Z" fill="#ff9e64" fill-opacity=".9"/>
-    <path d="M77 42L78.5 45.5L82 47L78.5 48.5L77 52L75.5 48.5L72 47L75.5 45.5Z" fill="#ff9e64" fill-opacity=".72"/>
-    <path data-tier-jewel="true" d="M75 68L82 75L75 82L68 75Z" fill="#c18b5d" stroke="#1a1b27" stroke-width="2"/>
   </svg></g>
-      <text x="100" y="24" fill="#c0caf5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700">Reviews</text>
-      <text x="100" y="40" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.8" font-weight="600" letter-spacing=".15">New Reviewer</text>
-      <rect x="100" y="48" width="48.8" height="15" rx="7.5" fill="#c18b5d" fill-opacity=".16" stroke="#c18b5d" stroke-opacity=".62" stroke-width=".75"/>
-      <text x="124.4" y="58.4" text-anchor="middle" fill="#c18b5d" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.9" font-weight="800" letter-spacing=".55">BRONZE</text>
-      <text x="100" y="77" fill="#c0caf5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9.3" font-weight="700">3 reviews</text>
-      <rect x="100" y="85" width="150" height="5.5" rx="2.75" fill="#343b58"/>
-      <rect x="100" y="85" width="0" height="5.5" rx="2.75" fill="#ff9e64">
-        <animate attributeName="width" from="0" to="75.00" dur="950ms" begin="520ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
+      <text x="54" y="105.5" text-anchor="middle" fill="#38bdae" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.2" font-weight="700">Intermediate Reviewer</text>
+      <text x="54" y="117.5" text-anchor="middle" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.8" font-weight="700">3 REVIEWS</text>
+      <rect x="15" y="126" width="78" height="3.6" rx="1.8" fill="#343b58"/>
+      <rect x="15" y="126" width="0" height="3.6" rx="1.8" fill="#f7768e">
+        <animate attributeName="width" from="0" to="39.00" dur="900ms" begin="385ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
       </rect>
-      <text x="100" y="104" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.2" font-weight="600">5 to Silver</text>
-      <text x="250" y="104" text-anchor="end" fill="#ff9e64" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.6" font-weight="800">50%</text>
     </g>
 
-    <g transform="translate(32 472)" data-trophy-card="yearly-contributions">
-      <rect width="268" height="116" rx="12" fill="#20243a" stroke="#343b58" stroke-width="1"/>
-      <rect width="3" height="116" rx="1.5" fill="#c099ff"/>
-      <path d="M14 1H254" stroke="#ffffff" stroke-opacity=".035"/>
-      <g transform="translate(5 12)"><svg width="88" height="88" viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(244 188)" data-trophy-card="followers">
+      <title>Followers — First Friend — 5 FOLLOWERS</title>
+      <rect width="108" height="136" rx="9" fill="#24283b" fill-opacity=".68" stroke="#343b58" stroke-width=".9"/>
+      <rect x="10" y="1" width="88" height="1.6" rx=".8" fill="#73daca" opacity=".78"/>
+      <text x="54" y="15.5" text-anchor="middle" fill="#7aa2f7" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9.5" font-weight="800">Followers</text>
+      <g transform="translate(20 19)"><svg width="68" height="68" viewBox="0 0 100 100" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="cup-activity" x1="18" y1="14" x2="77" y2="70" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#c099ff" stop-opacity=".95"/>
-        <stop offset=".48" stop-color="#c099ff" stop-opacity=".42"/>
-        <stop offset="1" stop-color="#c099ff" stop-opacity=".16"/>
+      <linearGradient id="trophy-bowl-followers" x1="26" y1="20" x2="76" y2="62" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#73daca"/>
+        <stop offset=".55" stop-color="#73daca" stop-opacity=".82"/>
+        <stop offset="1" stop-color="#343b58"/>
       </linearGradient>
-      <linearGradient id="cup-base-activity" x1="34" y1="65" x2="66" y2="88" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#c099ff" stop-opacity=".75"/>
-        <stop offset="1" stop-color="#c099ff" stop-opacity=".22"/>
+      <linearGradient id="trophy-stem-followers" x1="38" y1="58" x2="63" y2="88" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#73daca"/>
+        <stop offset="1" stop-color="#a9b1d6"/>
+      </linearGradient>
+      <linearGradient id="trophy-sheen-followers" x1="30" y1="23" x2="66" y2="52" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".52"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
       </linearGradient>
     </defs>
-    <circle cx="50" cy="48" r="43" fill="#c099ff" fill-opacity=".045" stroke="#c099ff" stroke-opacity=".18" stroke-width="1.2"/>
-    <circle cx="50" cy="48" r="36" fill="none" stroke="#c099ff" stroke-opacity=".12" stroke-dasharray="2 5"/>
-    <path d="M28 18H72V31C72 47 63 58 50 63C37 58 28 47 28 31V18Z" fill="url(#cup-activity)" stroke="#c099ff" stroke-width="2.1" stroke-linejoin="round" data-trophy-cup="true"/>
-    <path d="M28 26H18V33C18 44 25 51 38 52M72 26H82V33C82 44 75 51 62 52" fill="none" stroke="#c099ff" stroke-width="4" stroke-linecap="round"/>
-    <path d="M35 24H65V31C65 41 59 49 50 53C41 49 35 41 35 31V24Z" fill="#ffffff" fill-opacity=".075"/>
-    <path d="M38 22H62" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
-    <g fill="none" stroke="#ffffff" stroke-opacity=".96" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(31 24) scale(.66)">
-      <path d="M7 30h9l6-14 10 29 7-15h11"/><circle cx="7" cy="30" r="2"/><circle cx="50" cy="30" r="2"/>
-    </g>
-    <path d="M45 63V72H35V78H65V72H55V63" fill="url(#cup-base-activity)" stroke="#c099ff" stroke-width="1.9" stroke-linejoin="round"/>
-    <path d="M31 84H69L73 89H27Z" fill="url(#cup-base-activity)" stroke="#c099ff" stroke-width="1.8" stroke-linejoin="round"/>
-    <path d="M50 10L52.2 15.3L57.5 17.5L52.2 19.7L50 25L47.8 19.7L42.5 17.5L47.8 15.3Z" fill="#c099ff" fill-opacity=".9"/>
-    <path d="M77 42L78.5 45.5L82 47L78.5 48.5L77 52L75.5 48.5L72 47L75.5 45.5Z" fill="#c099ff" fill-opacity=".72"/>
-    <path data-tier-jewel="true" d="M75 68L82 75L75 82L68 75Z" fill="#e0af68" stroke="#1a1b27" stroke-width="2"/>
-  </svg></g>
-      <text x="100" y="24" fill="#c0caf5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.7" font-weight="700">Yearly Contributions</text>
-      <text x="100" y="40" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.8" font-weight="600" letter-spacing=".15">Code All Year</text>
-      <rect x="100" y="48" width="47" height="15" rx="7.5" fill="#e0af68" fill-opacity=".16" stroke="#e0af68" stroke-opacity=".62" stroke-width=".75"/>
-      <text x="123.5" y="58.4" text-anchor="middle" fill="#e0af68" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.9" font-weight="800" letter-spacing=".55">GOLD</text>
-      <text x="100" y="77" fill="#c0caf5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9.3" font-weight="700">950 contributions</text>
-      <rect x="100" y="85" width="150" height="5.5" rx="2.75" fill="#343b58"/>
-      <rect x="100" y="85" width="0" height="5.5" rx="2.75" fill="#c099ff">
-        <animate attributeName="width" from="0" to="135.00" dur="950ms" begin="585ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
-      </rect>
-      <text x="100" y="104" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.2" font-weight="600">1,000 to Platinum</text>
-      <text x="250" y="104" text-anchor="end" fill="#c099ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.6" font-weight="800">90%</text>
+
+    <g data-laurel-wreath="true" fill="#73daca" stroke="#73daca" stroke-linejoin="round">
+      <path d="M43 88C24 78 13 61 14 41C14 26 20 15 29 8" fill="none" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
+      <path d="M57 88C76 78 87 61 86 41C86 26 80 15 71 8" fill="none" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
+      <path d="M37 80C27 82 19 76 15 68C25 65 33 70 37 80Z" opacity=".88"/>
+      <path d="M29 69C19 69 13 62 11 53C22 52 28 59 29 69Z" opacity=".82"/>
+      <path d="M23 56C14 53 10 45 11 36C21 38 25 46 23 56Z" opacity=".78"/>
+      <path d="M21 42C13 36 12 27 17 19C25 26 26 35 21 42Z" opacity=".76"/>
+      <path d="M25 27C20 18 23 11 29 8C34 18 32 24 25 27Z" opacity=".72"/>
+      <path d="M63 80C73 82 81 76 85 68C75 65 67 70 63 80Z" opacity=".88"/>
+      <path d="M71 69C81 69 87 62 89 53C78 52 72 59 71 69Z" opacity=".82"/>
+      <path d="M77 56C86 53 90 45 89 36C79 38 75 46 77 56Z" opacity=".78"/>
+      <path d="M79 42C87 36 88 27 83 19C75 26 74 35 79 42Z" opacity=".76"/>
+      <path d="M75 27C80 18 77 11 71 8C66 18 68 24 75 27Z" opacity=".72"/>
     </g>
 
-    <g transform="translate(316 472)" data-trophy-card="daily-streak">
-      <rect width="268" height="116" rx="12" fill="#20243a" stroke="#343b58" stroke-width="1"/>
-      <rect width="3" height="116" rx="1.5" fill="#2ac3de"/>
-      <path d="M14 1H254" stroke="#ffffff" stroke-opacity=".035"/>
-      <g transform="translate(5 12)"><svg width="88" height="88" viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="cup-streak" x1="18" y1="14" x2="77" y2="70" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#2ac3de" stop-opacity=".95"/>
-        <stop offset=".48" stop-color="#2ac3de" stop-opacity=".42"/>
-        <stop offset="1" stop-color="#2ac3de" stop-opacity=".16"/>
-      </linearGradient>
-      <linearGradient id="cup-base-streak" x1="34" y1="65" x2="66" y2="88" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#2ac3de" stop-opacity=".75"/>
-        <stop offset="1" stop-color="#2ac3de" stop-opacity=".22"/>
-      </linearGradient>
-    </defs>
-    <circle cx="50" cy="48" r="43" fill="#2ac3de" fill-opacity=".045" stroke="#2ac3de" stroke-opacity=".18" stroke-width="1.2"/>
-    <circle cx="50" cy="48" r="36" fill="none" stroke="#2ac3de" stroke-opacity=".12" stroke-dasharray="2 5"/>
-    <path d="M28 18H72V31C72 47 63 58 50 63C37 58 28 47 28 31V18Z" fill="url(#cup-streak)" stroke="#2ac3de" stroke-width="2.1" stroke-linejoin="round" data-trophy-cup="true"/>
-    <path d="M28 26H18V33C18 44 25 51 38 52M72 26H82V33C82 44 75 51 62 52" fill="none" stroke="#2ac3de" stroke-width="4" stroke-linecap="round"/>
-    <path d="M35 24H65V31C65 41 59 49 50 53C41 49 35 41 35 31V24Z" fill="#ffffff" fill-opacity=".075"/>
-    <path d="M38 22H62" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
-    <g fill="none" stroke="#ffffff" stroke-opacity=".96" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(31 24) scale(.66)">
-      <path d="M13 43c-6-9 4-16 9-23 0 8 5 9 7 3 2-5 1-10-1-16 12 10 21 22 17 34-3 9-12 14-22 11-4-1-8-4-10-9Z"/><path d="M29 34c-5 5-6 10-2 13 4 3 9 0 9-4 0-3-3-6-7-9Z"/>
-    </g>
-    <path d="M45 63V72H35V78H65V72H55V63" fill="url(#cup-base-streak)" stroke="#2ac3de" stroke-width="1.9" stroke-linejoin="round"/>
-    <path d="M31 84H69L73 89H27Z" fill="url(#cup-base-streak)" stroke="#2ac3de" stroke-width="1.8" stroke-linejoin="round"/>
-    <path d="M50 10L52.2 15.3L57.5 17.5L52.2 19.7L50 25L47.8 19.7L42.5 17.5L47.8 15.3Z" fill="#2ac3de" fill-opacity=".9"/>
-    <path d="M77 42L78.5 45.5L82 47L78.5 48.5L77 52L75.5 48.5L72 47L75.5 45.5Z" fill="#2ac3de" fill-opacity=".72"/>
-    <path data-tier-jewel="true" d="M75 68L82 75L75 82L68 75Z" fill="#bb9af7" stroke="#1a1b27" stroke-width="2"/>
-  </svg></g>
-      <text x="100" y="24" fill="#c0caf5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" font-weight="700">Daily Streak</text>
-      <text x="100" y="40" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.8" font-weight="600" letter-spacing=".15">Never Miss A Day</text>
-      <rect x="100" y="48" width="60.4" height="15" rx="7.5" fill="#bb9af7" fill-opacity=".16" stroke="#bb9af7" stroke-opacity=".62" stroke-width=".75"/>
-      <text x="130.2" y="58.4" text-anchor="middle" fill="#bb9af7" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.9" font-weight="800" letter-spacing=".55">PLATINUM</text>
-      <text x="100" y="77" fill="#c0caf5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9.3" font-weight="700">22 days</text>
-      <rect x="100" y="85" width="150" height="5.5" rx="2.75" fill="#343b58"/>
-      <rect x="100" y="85" width="0" height="5.5" rx="2.75" fill="#2ac3de">
-        <animate attributeName="width" from="0" to="75.00" dur="950ms" begin="650ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
-      </rect>
-      <text x="100" y="104" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.2" font-weight="600">30 to Mythic</text>
-      <text x="250" y="104" text-anchor="end" fill="#2ac3de" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.6" font-weight="800">50%</text>
+    <g data-trophy-cup="true" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M27 24H73V34C73 49 63 58 50 62C37 58 27 49 27 34V24Z" fill="url(#trophy-bowl-followers)" stroke="#73daca" stroke-width="2.8"/>
+      <path d="M27 30H18C14 30 13 34 14 40C15 47 21 51 33 52M73 30H82C86 30 87 34 86 40C85 47 79 51 67 52" fill="none" stroke="#73daca" stroke-width="4.4"/>
+      <path d="M31 27H69V34C69 45 61 52 50 56C39 52 31 45 31 34V27Z" fill="url(#trophy-sheen-followers)" stroke="none"/>
+      <path d="M32 25H68" stroke="#ffffff" stroke-opacity=".65" stroke-width="1.5"/>
+      <path d="M43 60V72H38V78H62V72H57V60" fill="url(#trophy-stem-followers)" stroke="#73daca" stroke-width="2"/>
+      <path d="M32 79H68L73 87H27Z" fill="url(#trophy-stem-followers)" stroke="#73daca" stroke-width="2"/>
+      <path d="M35 82H65" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.4"/>
+
+      <circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#a9b1d6" stroke-width="2.2" data-rank-medallion="true"/>
+      <circle cx="50" cy="41" r="11.7" fill="none" stroke="#ffffff" stroke-opacity=".46" stroke-width=".8"/>
+      <text x="50" y="46.2" text-anchor="middle" fill="#1a1b27" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15.5" font-weight="800">C</text>
+      <path d="M50 10L52.4 15.3L58 17.5L52.4 19.7L50 25L47.6 19.7L42 17.5L47.6 15.3Z" fill="#a9b1d6" stroke="none"/>
+      <path d="M80 55L82 59L86 61L82 63L80 67L78 63L74 61L78 59Z" fill="#73daca" stroke="none" opacity=".9"/>
+      <path d="M50 88L55 93L50 98L45 93Z" fill="#a9b1d6" stroke="#1a1b27" stroke-width="1.8" data-tier-jewel="true"/>
+      <path d="M50 90L53 93L50 96L47 93Z" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width=".7"/>
     </g>
 
-    <g transform="translate(600 472)" data-trophy-card="longest-streak">
-      <rect width="268" height="116" rx="12" fill="#20243a" stroke="#343b58" stroke-width="1"/>
-      <rect width="3" height="116" rx="1.5" fill="#fca7ea"/>
-      <path d="M14 1H254" stroke="#ffffff" stroke-opacity=".035"/>
-      <g transform="translate(5 12)"><svg width="88" height="88" viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <g transform="translate(43.5 65.5) scale(.22)" fill="none" stroke="#1a1b27" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity=".78">
+      <circle cx="25" cy="21" r="8"/><path d="M9 48c1-10 7-15 16-15s15 5 16 15"/><path d="M42 17c6 1 9 5 9 10s-3 8-8 9m-1 2c6 1 9 4 10 10"/>
+    </g>
+  </svg></g>
+      <text x="54" y="105.5" text-anchor="middle" fill="#38bdae" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.2" font-weight="700">First Friend</text>
+      <text x="54" y="117.5" text-anchor="middle" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.8" font-weight="700">5 FOLLOWERS</text>
+      <rect x="15" y="126" width="78" height="3.6" rx="1.8" fill="#343b58"/>
+      <rect x="15" y="126" width="0" height="3.6" rx="1.8" fill="#73daca">
+        <animate attributeName="width" from="0" to="0.00" dur="900ms" begin="440ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
+      </rect>
+    </g>
+
+    <g transform="translate(362 188)" data-trophy-card="fork-magnet">
+      <title>Forks — Fork Magnet — 0 FORKS</title>
+      <rect width="108" height="136" rx="9" fill="#24283b" fill-opacity=".68" stroke="#343b58" stroke-width=".9"/>
+      <rect x="10" y="1" width="88" height="1.6" rx=".8" fill="#c3e88d" opacity=".78"/>
+      <text x="54" y="15.5" text-anchor="middle" fill="#7aa2f7" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9.5" font-weight="800">Forks</text>
+      <g transform="translate(20 19)"><svg width="68" height="68" viewBox="0 0 100 100" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="cup-flame" x1="18" y1="14" x2="77" y2="70" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#fca7ea" stop-opacity=".95"/>
-        <stop offset=".48" stop-color="#fca7ea" stop-opacity=".42"/>
-        <stop offset="1" stop-color="#fca7ea" stop-opacity=".16"/>
+      <linearGradient id="trophy-bowl-git-fork" x1="26" y1="20" x2="76" y2="62" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#c3e88d"/>
+        <stop offset=".55" stop-color="#c3e88d" stop-opacity=".82"/>
+        <stop offset="1" stop-color="#343b58"/>
       </linearGradient>
-      <linearGradient id="cup-base-flame" x1="34" y1="65" x2="66" y2="88" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#fca7ea" stop-opacity=".75"/>
-        <stop offset="1" stop-color="#fca7ea" stop-opacity=".22"/>
+      <linearGradient id="trophy-stem-git-fork" x1="38" y1="58" x2="63" y2="88" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#c3e88d"/>
+        <stop offset="1" stop-color="#565f89"/>
+      </linearGradient>
+      <linearGradient id="trophy-sheen-git-fork" x1="30" y1="23" x2="66" y2="52" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".52"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
       </linearGradient>
     </defs>
-    <circle cx="50" cy="48" r="43" fill="#fca7ea" fill-opacity=".045" stroke="#fca7ea" stroke-opacity=".18" stroke-width="1.2"/>
-    <circle cx="50" cy="48" r="36" fill="none" stroke="#fca7ea" stroke-opacity=".12" stroke-dasharray="2 5"/>
-    <path d="M28 18H72V31C72 47 63 58 50 63C37 58 28 47 28 31V18Z" fill="url(#cup-flame)" stroke="#fca7ea" stroke-width="2.1" stroke-linejoin="round" data-trophy-cup="true"/>
-    <path d="M28 26H18V33C18 44 25 51 38 52M72 26H82V33C82 44 75 51 62 52" fill="none" stroke="#fca7ea" stroke-width="4" stroke-linecap="round"/>
-    <path d="M35 24H65V31C65 41 59 49 50 53C41 49 35 41 35 31V24Z" fill="#ffffff" fill-opacity=".075"/>
-    <path d="M38 22H62" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
-    <g fill="none" stroke="#ffffff" stroke-opacity=".96" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(31 24) scale(.66)">
-      <path d="M30 7c2 10-5 12-4 19 1 4 5 5 7 1 2-3 2-7 1-10 9 8 14 16 11 25-3 8-10 12-18 11-10-1-17-9-16-19 1-8 7-14 12-19 0 7 2 10 5 10 4 0 5-6 2-18Z"/><path d="M29 35c-5 5-6 10-2 14 4 4 10 1 10-4 0-4-3-7-8-10Z"/>
+
+    <g data-laurel-wreath="true" fill="#c3e88d" stroke="#c3e88d" stroke-linejoin="round">
+      <path d="M43 88C24 78 13 61 14 41C14 26 20 15 29 8" fill="none" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
+      <path d="M57 88C76 78 87 61 86 41C86 26 80 15 71 8" fill="none" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
+      <path d="M37 80C27 82 19 76 15 68C25 65 33 70 37 80Z" opacity=".88"/>
+      <path d="M29 69C19 69 13 62 11 53C22 52 28 59 29 69Z" opacity=".82"/>
+      <path d="M23 56C14 53 10 45 11 36C21 38 25 46 23 56Z" opacity=".78"/>
+      <path d="M21 42C13 36 12 27 17 19C25 26 26 35 21 42Z" opacity=".76"/>
+      <path d="M25 27C20 18 23 11 29 8C34 18 32 24 25 27Z" opacity=".72"/>
+      <path d="M63 80C73 82 81 76 85 68C75 65 67 70 63 80Z" opacity=".88"/>
+      <path d="M71 69C81 69 87 62 89 53C78 52 72 59 71 69Z" opacity=".82"/>
+      <path d="M77 56C86 53 90 45 89 36C79 38 75 46 77 56Z" opacity=".78"/>
+      <path d="M79 42C87 36 88 27 83 19C75 26 74 35 79 42Z" opacity=".76"/>
+      <path d="M75 27C80 18 77 11 71 8C66 18 68 24 75 27Z" opacity=".72"/>
     </g>
-    <path d="M45 63V72H35V78H65V72H55V63" fill="url(#cup-base-flame)" stroke="#fca7ea" stroke-width="1.9" stroke-linejoin="round"/>
-    <path d="M31 84H69L73 89H27Z" fill="url(#cup-base-flame)" stroke="#fca7ea" stroke-width="1.8" stroke-linejoin="round"/>
-    <path d="M50 10L52.2 15.3L57.5 17.5L52.2 19.7L50 25L47.8 19.7L42.5 17.5L47.8 15.3Z" fill="#fca7ea" fill-opacity=".9"/>
-    <path d="M77 42L78.5 45.5L82 47L78.5 48.5L77 52L75.5 48.5L72 47L75.5 45.5Z" fill="#fca7ea" fill-opacity=".72"/>
-    <path data-tier-jewel="true" d="M75 68L82 75L75 82L68 75Z" fill="#e0af68" stroke="#1a1b27" stroke-width="2"/>
+
+    <g data-trophy-cup="true" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M27 24H73V34C73 49 63 58 50 62C37 58 27 49 27 34V24Z" fill="url(#trophy-bowl-git-fork)" stroke="#c3e88d" stroke-width="2.8"/>
+      <path d="M27 30H18C14 30 13 34 14 40C15 47 21 51 33 52M73 30H82C86 30 87 34 86 40C85 47 79 51 67 52" fill="none" stroke="#c3e88d" stroke-width="4.4"/>
+      <path d="M31 27H69V34C69 45 61 52 50 56C39 52 31 45 31 34V27Z" fill="url(#trophy-sheen-git-fork)" stroke="none"/>
+      <path d="M32 25H68" stroke="#ffffff" stroke-opacity=".65" stroke-width="1.5"/>
+      <path d="M43 60V72H38V78H62V72H57V60" fill="url(#trophy-stem-git-fork)" stroke="#c3e88d" stroke-width="2"/>
+      <path d="M32 79H68L73 87H27Z" fill="url(#trophy-stem-git-fork)" stroke="#c3e88d" stroke-width="2"/>
+      <path d="M35 82H65" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.4"/>
+
+      <circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#565f89" stroke-width="2.2" data-rank-medallion="true"/>
+      <circle cx="50" cy="41" r="11.7" fill="none" stroke="#ffffff" stroke-opacity=".46" stroke-width=".8"/>
+      <text x="50" y="46.2" text-anchor="middle" fill="#1a1b27" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15.5" font-weight="800">–</text>
+      <path d="M50 10L52.4 15.3L58 17.5L52.4 19.7L50 25L47.6 19.7L42 17.5L47.6 15.3Z" fill="#565f89" stroke="none"/>
+      <path d="M80 55L82 59L86 61L82 63L80 67L78 63L74 61L78 59Z" fill="#c3e88d" stroke="none" opacity=".9"/>
+      <path d="M50 88L55 93L50 98L45 93Z" fill="#565f89" stroke="#1a1b27" stroke-width="1.8" data-tier-jewel="true"/>
+      <path d="M50 90L53 93L50 96L47 93Z" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width=".7"/>
+    </g>
+
+    <g transform="translate(43.5 65.5) scale(.22)" fill="none" stroke="#1a1b27" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity=".78">
+      <circle cx="16" cy="15" r="5"/><circle cx="42" cy="15" r="5"/><circle cx="29" cy="43" r="5"/><path d="M16 20v5a8 8 0 0 0 8 8h5m13-13v5a8 8 0 0 1-8 8h-5M29 33v5"/>
+    </g>
   </svg></g>
-      <text x="100" y="24" fill="#c0caf5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11.5" font-weight="700">Longest Streak</text>
-      <text x="100" y="40" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.8" font-weight="600" letter-spacing=".15">Your Personal Best</text>
-      <rect x="100" y="48" width="47" height="15" rx="7.5" fill="#e0af68" fill-opacity=".16" stroke="#e0af68" stroke-opacity=".62" stroke-width=".75"/>
-      <text x="123.5" y="58.4" text-anchor="middle" fill="#e0af68" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.9" font-weight="800" letter-spacing=".55">GOLD</text>
-      <text x="100" y="77" fill="#c0caf5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9.3" font-weight="700">22 days</text>
-      <rect x="100" y="85" width="150" height="5.5" rx="2.75" fill="#343b58"/>
-      <rect x="100" y="85" width="0" height="5.5" rx="2.75" fill="#fca7ea">
-        <animate attributeName="width" from="0" to="75.00" dur="950ms" begin="715ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
+      <text x="54" y="105.5" text-anchor="middle" fill="#38bdae" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.2" font-weight="700">Fork Magnet</text>
+      <text x="54" y="117.5" text-anchor="middle" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.8" font-weight="700">0 FORKS</text>
+      <rect x="15" y="126" width="78" height="3.6" rx="1.8" fill="#343b58"/>
+      <rect x="15" y="126" width="0" height="3.6" rx="1.8" fill="#c3e88d">
+        <animate attributeName="width" from="0" to="0.00" dur="900ms" begin="495ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
       </rect>
-      <text x="100" y="104" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.2" font-weight="600">30 to Platinum</text>
-      <text x="250" y="104" text-anchor="end" fill="#fca7ea" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.6" font-weight="800">50%</text>
     </g>
+
+    <g transform="translate(480 188)" data-trophy-card="watch-tower">
+      <title>Watchers — Watch Tower — 37 WATCHERS</title>
+      <rect width="108" height="136" rx="9" fill="#24283b" fill-opacity=".68" stroke="#343b58" stroke-width=".9"/>
+      <rect x="10" y="1" width="88" height="1.6" rx=".8" fill="#f5c2e7" opacity=".78"/>
+      <text x="54" y="15.5" text-anchor="middle" fill="#7aa2f7" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9.5" font-weight="800">Watchers</text>
+      <g transform="translate(20 19)"><svg width="68" height="68" viewBox="0 0 100 100" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="trophy-bowl-eye" x1="26" y1="20" x2="76" y2="62" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#f5c2e7"/>
+        <stop offset=".55" stop-color="#f5c2e7" stop-opacity=".82"/>
+        <stop offset="1" stop-color="#343b58"/>
+      </linearGradient>
+      <linearGradient id="trophy-stem-eye" x1="38" y1="58" x2="63" y2="88" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#f5c2e7"/>
+        <stop offset="1" stop-color="#e0af68"/>
+      </linearGradient>
+      <linearGradient id="trophy-sheen-eye" x1="30" y1="23" x2="66" y2="52" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".52"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+
+    <g data-laurel-wreath="true" fill="#f5c2e7" stroke="#f5c2e7" stroke-linejoin="round">
+      <path d="M43 88C24 78 13 61 14 41C14 26 20 15 29 8" fill="none" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
+      <path d="M57 88C76 78 87 61 86 41C86 26 80 15 71 8" fill="none" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
+      <path d="M37 80C27 82 19 76 15 68C25 65 33 70 37 80Z" opacity=".88"/>
+      <path d="M29 69C19 69 13 62 11 53C22 52 28 59 29 69Z" opacity=".82"/>
+      <path d="M23 56C14 53 10 45 11 36C21 38 25 46 23 56Z" opacity=".78"/>
+      <path d="M21 42C13 36 12 27 17 19C25 26 26 35 21 42Z" opacity=".76"/>
+      <path d="M25 27C20 18 23 11 29 8C34 18 32 24 25 27Z" opacity=".72"/>
+      <path d="M63 80C73 82 81 76 85 68C75 65 67 70 63 80Z" opacity=".88"/>
+      <path d="M71 69C81 69 87 62 89 53C78 52 72 59 71 69Z" opacity=".82"/>
+      <path d="M77 56C86 53 90 45 89 36C79 38 75 46 77 56Z" opacity=".78"/>
+      <path d="M79 42C87 36 88 27 83 19C75 26 74 35 79 42Z" opacity=".76"/>
+      <path d="M75 27C80 18 77 11 71 8C66 18 68 24 75 27Z" opacity=".72"/>
+    </g>
+
+    <g data-trophy-cup="true" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M27 24H73V34C73 49 63 58 50 62C37 58 27 49 27 34V24Z" fill="url(#trophy-bowl-eye)" stroke="#f5c2e7" stroke-width="2.8"/>
+      <path d="M27 30H18C14 30 13 34 14 40C15 47 21 51 33 52M73 30H82C86 30 87 34 86 40C85 47 79 51 67 52" fill="none" stroke="#f5c2e7" stroke-width="4.4"/>
+      <path d="M31 27H69V34C69 45 61 52 50 56C39 52 31 45 31 34V27Z" fill="url(#trophy-sheen-eye)" stroke="none"/>
+      <path d="M32 25H68" stroke="#ffffff" stroke-opacity=".65" stroke-width="1.5"/>
+      <path d="M43 60V72H38V78H62V72H57V60" fill="url(#trophy-stem-eye)" stroke="#f5c2e7" stroke-width="2"/>
+      <path d="M32 79H68L73 87H27Z" fill="url(#trophy-stem-eye)" stroke="#f5c2e7" stroke-width="2"/>
+      <path d="M35 82H65" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.4"/>
+
+      <circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#e0af68" stroke-width="2.2" data-rank-medallion="true"/>
+      <circle cx="50" cy="41" r="11.7" fill="none" stroke="#ffffff" stroke-opacity=".46" stroke-width=".8"/>
+      <text x="50" y="46.2" text-anchor="middle" fill="#1a1b27" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15.5" font-weight="800">B</text>
+      <path d="M50 10L52.4 15.3L58 17.5L52.4 19.7L50 25L47.6 19.7L42 17.5L47.6 15.3Z" fill="#e0af68" stroke="none"/>
+      <path d="M80 55L82 59L86 61L82 63L80 67L78 63L74 61L78 59Z" fill="#f5c2e7" stroke="none" opacity=".9"/>
+      <path d="M50 88L55 93L50 98L45 93Z" fill="#e0af68" stroke="#1a1b27" stroke-width="1.8" data-tier-jewel="true"/>
+      <path d="M50 90L53 93L50 96L47 93Z" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width=".7"/>
+    </g>
+
+    <g transform="translate(43.5 65.5) scale(.22)" fill="none" stroke="#1a1b27" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity=".78">
+      <path d="M5 29s9-16 24-16 24 16 24 16-9 16-24 16S5 29 5 29Z"/><circle cx="29" cy="29" r="8"/><circle cx="29" cy="29" r="2" fill="#c0caf5" stroke="none"/>
+    </g>
+  </svg></g>
+      <text x="54" y="105.5" text-anchor="middle" fill="#38bdae" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.2" font-weight="700">Watch Tower</text>
+      <text x="54" y="117.5" text-anchor="middle" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.8" font-weight="700">37 WATCHERS</text>
+      <rect x="15" y="126" width="78" height="3.6" rx="1.8" fill="#343b58"/>
+      <rect x="15" y="126" width="0" height="3.6" rx="1.8" fill="#f5c2e7">
+        <animate attributeName="width" from="0" to="12.13" dur="900ms" begin="550ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
+      </rect>
+    </g>
+
+    <g transform="translate(598 188)" data-trophy-card="flagship-project">
+      <title>Flagship Repo — Standout Project — 2 STARS</title>
+      <rect width="108" height="136" rx="9" fill="#24283b" fill-opacity=".68" stroke="#343b58" stroke-width=".9"/>
+      <rect x="10" y="1" width="88" height="1.6" rx=".8" fill="#ff9e64" opacity=".78"/>
+      <text x="54" y="15.5" text-anchor="middle" fill="#7aa2f7" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9.5" font-weight="800">Flagship Repo</text>
+      <g transform="translate(20 19)"><svg width="68" height="68" viewBox="0 0 100 100" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="trophy-bowl-crown" x1="26" y1="20" x2="76" y2="62" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#ff9e64"/>
+        <stop offset=".55" stop-color="#ff9e64" stop-opacity=".82"/>
+        <stop offset="1" stop-color="#343b58"/>
+      </linearGradient>
+      <linearGradient id="trophy-stem-crown" x1="38" y1="58" x2="63" y2="88" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#ff9e64"/>
+        <stop offset="1" stop-color="#565f89"/>
+      </linearGradient>
+      <linearGradient id="trophy-sheen-crown" x1="30" y1="23" x2="66" y2="52" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#ffffff" stop-opacity=".52"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+
+    <g data-laurel-wreath="true" fill="#ff9e64" stroke="#ff9e64" stroke-linejoin="round">
+      <path d="M43 88C24 78 13 61 14 41C14 26 20 15 29 8" fill="none" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
+      <path d="M57 88C76 78 87 61 86 41C86 26 80 15 71 8" fill="none" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
+      <path d="M37 80C27 82 19 76 15 68C25 65 33 70 37 80Z" opacity=".88"/>
+      <path d="M29 69C19 69 13 62 11 53C22 52 28 59 29 69Z" opacity=".82"/>
+      <path d="M23 56C14 53 10 45 11 36C21 38 25 46 23 56Z" opacity=".78"/>
+      <path d="M21 42C13 36 12 27 17 19C25 26 26 35 21 42Z" opacity=".76"/>
+      <path d="M25 27C20 18 23 11 29 8C34 18 32 24 25 27Z" opacity=".72"/>
+      <path d="M63 80C73 82 81 76 85 68C75 65 67 70 63 80Z" opacity=".88"/>
+      <path d="M71 69C81 69 87 62 89 53C78 52 72 59 71 69Z" opacity=".82"/>
+      <path d="M77 56C86 53 90 45 89 36C79 38 75 46 77 56Z" opacity=".78"/>
+      <path d="M79 42C87 36 88 27 83 19C75 26 74 35 79 42Z" opacity=".76"/>
+      <path d="M75 27C80 18 77 11 71 8C66 18 68 24 75 27Z" opacity=".72"/>
+    </g>
+
+    <g data-trophy-cup="true" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M27 24H73V34C73 49 63 58 50 62C37 58 27 49 27 34V24Z" fill="url(#trophy-bowl-crown)" stroke="#ff9e64" stroke-width="2.8"/>
+      <path d="M27 30H18C14 30 13 34 14 40C15 47 21 51 33 52M73 30H82C86 30 87 34 86 40C85 47 79 51 67 52" fill="none" stroke="#ff9e64" stroke-width="4.4"/>
+      <path d="M31 27H69V34C69 45 61 52 50 56C39 52 31 45 31 34V27Z" fill="url(#trophy-sheen-crown)" stroke="none"/>
+      <path d="M32 25H68" stroke="#ffffff" stroke-opacity=".65" stroke-width="1.5"/>
+      <path d="M43 60V72H38V78H62V72H57V60" fill="url(#trophy-stem-crown)" stroke="#ff9e64" stroke-width="2"/>
+      <path d="M32 79H68L73 87H27Z" fill="url(#trophy-stem-crown)" stroke="#ff9e64" stroke-width="2"/>
+      <path d="M35 82H65" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.4"/>
+
+      <circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#565f89" stroke-width="2.2" data-rank-medallion="true"/>
+      <circle cx="50" cy="41" r="11.7" fill="none" stroke="#ffffff" stroke-opacity=".46" stroke-width=".8"/>
+      <text x="50" y="46.2" text-anchor="middle" fill="#1a1b27" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15.5" font-weight="800">–</text>
+      <path d="M50 10L52.4 15.3L58 17.5L52.4 19.7L50 25L47.6 19.7L42 17.5L47.6 15.3Z" fill="#565f89" stroke="none"/>
+      <path d="M80 55L82 59L86 61L82 63L80 67L78 63L74 61L78 59Z" fill="#ff9e64" stroke="none" opacity=".9"/>
+      <path d="M50 88L55 93L50 98L45 93Z" fill="#565f89" stroke="#1a1b27" stroke-width="1.8" data-tier-jewel="true"/>
+      <path d="M50 90L53 93L50 96L47 93Z" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width=".7"/>
+    </g>
+
+    <g transform="translate(43.5 65.5) scale(.22)" fill="none" stroke="#1a1b27" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity=".78">
+      <path d="m7 18 12 10 10-17 10 17 12-10-5 27H12L7 18Z"/><path d="M15 51h28"/>
+    </g>
+  </svg></g>
+      <text x="54" y="105.5" text-anchor="middle" fill="#38bdae" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.2" font-weight="700">Standout Project</text>
+      <text x="54" y="117.5" text-anchor="middle" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.8" font-weight="700">2 STARS</text>
+      <rect x="15" y="126" width="78" height="3.6" rx="1.8" fill="#343b58"/>
+      <rect x="15" y="126" width="0" height="3.6" rx="1.8" fill="#ff9e64">
+        <animate attributeName="width" from="0" to="31.20" dur="900ms" begin="605ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
+      </rect>
+    </g>
+  </g>
 </svg>
