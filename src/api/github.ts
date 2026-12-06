@@ -2,6 +2,7 @@ import type { GithubStats, LanguageStat } from "../types.js";
 import { calculateStreaks } from "../engine/streaks.js";
 
 const GRAPHQL_ENDPOINT = "https://api.github.com/graphql";
+const REST_API_ENDPOINT = "https://api.github.com";
 
 interface ContributionDay {
   date: string;
@@ -20,6 +21,7 @@ interface ContributionCollection {
 }
 
 interface RepositoryNode {
+  name: string;
   stargazerCount: number;
   forkCount: number;
   watchers: { totalCount: number };
@@ -44,6 +46,17 @@ interface GraphQLUser {
   followers?: { totalCount: number };
   contributionsCollection?: ContributionCollection;
   repositories?: RepositoryConnection;
+}
+
+interface ContributorWeeklyStats {
+  a: number;
+  d: number;
+  c: number;
+}
+
+interface ContributorStatsEntry {
+  author: { login: string } | null;
+  weeks: ContributorWeeklyStats[];
 }
 
 interface GraphQLResponse {
@@ -82,6 +95,7 @@ const STATS_QUERY = `
           endCursor
         }
         nodes {
+          name
           stargazerCount
           forkCount
           watchers(first: 1) { totalCount }
@@ -122,6 +136,75 @@ const REPOSITORIES_QUERY = `
     }
   }
 `;
+
+
+/** Sum GitHub's weekly line additions for one contributor across repositories. */
+export function sumContributorLinesAdded(entries: ContributorStatsEntry[], login: string): number {
+  const normalizedLogin = login.toLowerCase();
+  return entries
+    .filter((entry) => entry.author?.login.toLowerCase() === normalizedLogin)
+    .reduce((total, entry) => total + entry.weeks.reduce((sum, week) => sum + week.a, 0), 0);
+}
+
+function delay(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function fetchRepositoryLinesAdded(
+  owner: string,
+  repository: string,
+  login: string,
+  token: string,
+): Promise<number> {
+  const url = `${REST_API_ENDPOINT}/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repository)}/stats/contributors`;
+
+  // GitHub computes repository statistics asynchronously and returns 202
+  // until the cache is ready. Retry with a short increasing delay.
+  for (let attempt = 0; attempt < 5; attempt += 1) {
+    const response = await fetch(url, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "tokyo-night-trophies",
+      },
+    });
+
+    if (response.status === 202) {
+      await delay(1_000 + attempt * 1_000);
+      continue;
+    }
+    if (response.status === 204) return 0;
+    if (!response.ok) {
+      throw new Error(`GitHub contributor statistics failed for ${owner}/${repository} (${response.status}): ${response.statusText}`);
+    }
+
+    const entries = await response.json() as ContributorStatsEntry[];
+    return sumContributorLinesAdded(entries, login);
+  }
+
+  throw new Error(`GitHub is still calculating line statistics for ${owner}/${repository}. Try generation again shortly.`);
+}
+
+async function fetchLinesAddedAcrossRepositories(
+  repositories: RepositoryNode[],
+  login: string,
+  token: string,
+): Promise<number> {
+  let total = 0;
+  const batchSize = 4;
+
+  // Keep REST traffic bounded when profiles own many repositories.
+  for (let index = 0; index < repositories.length; index += batchSize) {
+    const batch = repositories.slice(index, index + batchSize);
+    const additions = await Promise.all(
+      batch.map((repository) => fetchRepositoryLinesAdded(login, repository.name, login, token)),
+    );
+    total += additions.reduce((sum, value) => sum + value, 0);
+  }
+
+  return total;
+}
 
 async function requestGraphQL(
   query: string,
@@ -210,16 +293,18 @@ export async function fetchGithubStats(login: string, token: string): Promise<Gi
   let stars = 0;
   let forks = 0;
   let watchers = 0;
-  let topRepositoryStars = 0;
+
   for (const repository of repositories) {
     stars += repository.stargazerCount;
     forks += repository.forkCount;
     watchers += repository.watchers.totalCount;
-    topRepositoryStars = Math.max(topRepositoryStars, repository.stargazerCount);
+
     for (const edge of repository.languages.edges) {
       languageBytes.set(edge.node.name, (languageBytes.get(edge.node.name) ?? 0) + edge.size);
     }
   }
+
+  const linesAdded = await fetchLinesAddedAcrossRepositories(repositories, user.login, token);
 
   const totalLanguageBytes = [...languageBytes.values()].reduce((sum, bytes) => sum + bytes, 0);
   const languages: LanguageStat[] = [...languageBytes.entries()]
@@ -250,7 +335,7 @@ export async function fetchGithubStats(login: string, token: string): Promise<Gi
     accountAgeDays: Math.max(0, Math.floor((end.getTime() - createdAt.getTime()) / 86_400_000)),
     forks,
     watchers,
-    topRepositoryStars,
+    linesAdded,
     languages,
   };
 }
