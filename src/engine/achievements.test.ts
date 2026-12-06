@@ -24,7 +24,7 @@ const baseStats: GithubStats = {
   accountAgeDays: 0,
   forks: 0,
   watchers: 0,
-  topRepositoryStars: 0,
+  linesAdded: 0,
   languages: [],
 };
 
