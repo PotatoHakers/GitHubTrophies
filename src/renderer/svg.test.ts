@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { ACHIEVEMENTS } from "../config/achievements.js";
 import { evaluateAchievements } from "../engine/achievements.js";
 import { createSampleStats } from "../sample.js";
-import { renderTrophiesSvg } from "./svg.js";
+import { renderTrophiesSvg, sortAchievementsByRank } from "./svg.js";
 import { iconMarkup } from "./icons.js";
 
 test("renders the nine reference trophies plus three new trophies in Tokyo Night styling", () => {
@@ -30,13 +30,13 @@ test("renders the nine reference trophies plus three new trophies in Tokyo Night
 
   for (const title of [
     "MultiLanguage", "Repositories", "Commits", "PullRequest", "Issues", "Stars",
-    "Experience", "Reviews", "Followers", "Forks", "Watchers", "Flagship Repo",
+    "Experience", "Reviews", "Followers", "Forks", "Watchers", "Lines Added",
   ]) assert.ok(svg.includes(title), title + " should be rendered");
 
   for (const subtitle of [
     "Rainbow Lang User", "Deep Repo Creator", "Ultra Committer", "Hyper Puller",
     "High Issuer", "You are a Star", "Intermediate Dev", "Intermediate Reviewer",
-    "First Friend", "Fork Magnet", "Watch Tower", "Standout Project",
+    "First Friend", "Fork Magnet", "Watch Tower", "Code Line Writer",
   ]) assert.ok(svg.includes(subtitle), subtitle + " should be rendered");
 });
 
@@ -46,11 +46,11 @@ test("renders actual metric values and progress for all three new trophies", () 
 
   assert.ok(svg.includes("18 FORKS"));
   assert.ok(svg.includes("68 WATCHERS"));
-  assert.ok(svg.includes("42 STARS"));
+  assert.ok(svg.includes("62,400 LINES"));
 });
 
 test("supports all S/A/B/C/D rank letters inside trophy medallions", () => {
-  for (const letter of ["S", "A", "B", "C", "D"]) {
+  for (const letter of ["S+", "S", "A", "B", "C", "D", "-"]) {
     const icon = iconMarkup("git-fork", "#c3e88d", "#e0af68", 68, letter);
     assert.ok(icon.includes(`>${letter}</text>`), `rank ${letter} should render inside the medallion`);
   }
@@ -64,4 +64,16 @@ test("draws a laurel-wreathed trophy in clean vector paths", () => {
   assert.ok(icon.includes('data-rank-medallion="true"'));
   assert.ok(icon.includes('data-tier-jewel="true"'));
   assert.ok(icon.includes("linearGradient"));
+});
+
+test("sorts trophies automatically from S+ down to locked", () => {
+  const stats = { ...createSampleStats(), linesAdded: 90_000, commits: 90_000, stars: 90_000 };
+  const states = evaluateAchievements(stats, ACHIEVEMENTS);
+  const sorted = sortAchievementsByRank(states);
+  const ranks = sorted.map((item) => item.unlockedTier?.name ?? "-");
+  const rankOrder: Record<string, number> = { "S+": 6, Mythic: 5, Platinum: 4, Gold: 3, Silver: 2, Bronze: 1, "-": 0 };
+
+  assert.equal(ranks[0], "S+");
+  assert.deepEqual(ranks, [...ranks].sort((a, b) => rankOrder[b] - rankOrder[a]));
+  assert.equal(sorted.at(-1)?.unlockedTier, null);
 });
