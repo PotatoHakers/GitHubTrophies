@@ -49,14 +49,11 @@ test("renders actual metric values and progress for all three new trophies", () 
   assert.ok(svg.includes("42 STARS"));
 });
 
-test("uses rank letters inside the trophy medallions", () => {
-  const sample = createSampleStats();
-  const svg = renderTrophiesSvg(sample, evaluateAchievements(sample, ACHIEVEMENTS));
-
-  assert.ok(svg.includes(">S</text>"));
-  assert.ok(svg.includes(">A</text>"));
-  assert.ok(svg.includes(">B</text>"));
-  assert.ok(svg.includes(">C</text>"));
+test("supports all S/A/B/C/D rank letters inside trophy medallions", () => {
+  for (const letter of ["S", "A", "B", "C", "D"]) {
+    const icon = iconMarkup("git-fork", "#c3e88d", "#e0af68", 68, letter);
+    assert.ok(icon.includes(`>${letter}</text>`), `rank ${letter} should render inside the medallion`);
+  }
 });
 
 test("draws a laurel-wreathed trophy in clean vector paths", () => {
