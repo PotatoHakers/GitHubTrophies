@@ -13,7 +13,7 @@ export type MetricKey =
   | "accountAgeDays"
   | "forks"
   | "watchers"
-  | "topRepositoryStars";
+  | "linesAdded";
 
 export interface LanguageStat {
   name: string;
@@ -41,14 +41,14 @@ export interface GithubStats {
   accountAgeDays: number;
   forks: number;
   watchers: number;
-  topRepositoryStars: number;
+  linesAdded: number;
   languages: LanguageStat[];
 }
 
 export interface AchievementTier {
   name: string;
   requirement: number;
-  rarity: "common" | "rare" | "epic" | "legendary" | "mythic";
+  rarity: "common" | "rare" | "epic" | "legendary" | "mythic" | "transcendent";
   color: string;
 }
 
@@ -57,7 +57,7 @@ export interface AchievementDefinition {
   title: string;
   subtitle?: string;
   metric: MetricKey;
-  icon: "code" | "pull-request" | "review" | "star" | "globe" | "flame" | "activity" | "repository" | "issue" | "languages" | "streak" | "followers" | "git-fork" | "eye" | "crown";
+  icon: "code" | "pull-request" | "review" | "star" | "globe" | "flame" | "activity" | "repository" | "issue" | "languages" | "streak" | "followers" | "git-fork" | "eye" | "lines-added";
   accentColor: string;
   valueSuffix?: string;
   tiers: AchievementTier[];
