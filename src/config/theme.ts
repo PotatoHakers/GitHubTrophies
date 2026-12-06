@@ -24,6 +24,7 @@ export const TIER_COLORS = {
   gold: "#e0af68",
   platinum: "#bb9af7",
   mythic: "#7dcfff",
+  transcendent: "#ff9e64",
 } as const;
 
 export const RARITY_COLORS = {
@@ -32,4 +33,5 @@ export const RARITY_COLORS = {
   epic: TIER_COLORS.gold,
   legendary: TIER_COLORS.platinum,
   mythic: TIER_COLORS.mythic,
+  transcendent: TIER_COLORS.transcendent,
 } as const;
