@@ -25,7 +25,7 @@ A self-hosted GitHub profile achievements board. It collects activity and reposi
 
 ## Design
 
-The Lines Added trophy sums GitHub contributor-statistics additions for the profile account across owned repositories. This measures cumulative added lines, not the current size of the codebase. GitHub excludes merge commits and empty commits, and reports zero additions/deletions for repositories with 10,000 or more commits.\n\nThe trophy layout follows the provided profile reference: six compact trophies per row, title above a laurel-wreathed cup, rank letter inside the cup, then a short achievement title, metric value, and animated progress bar. The styling is adapted to Tokyo Night with deep navy panels, blue headings, teal labels, and an Inter/Segoe UI sans-serif font.
+The Lines Added trophy sums GitHub contributor-statistics additions for the profile account across owned repositories. This measures cumulative added lines, not the current size of the codebase. It includes additions to tracked text and documentation files too, so it is not a source-code-only LOC count. GitHub excludes merge commits and empty commits, and reports zero additions/deletions for repositories with 10,000 or more commits.\n\nThe trophy layout follows the provided profile reference: six compact trophies per row, title above a laurel-wreathed cup, rank letter inside the cup, then a short achievement title, metric value, and animated progress bar. The styling is adapted to Tokyo Night with deep navy panels, blue headings, teal labels, and an Inter/Segoe UI sans-serif font.
 
 Ranks: Locked (–), D, C, B, A, S, and S+. Trophies are sorted automatically from the highest earned rank to the lowest.
 
