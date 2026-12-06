@@ -21,6 +21,8 @@ interface ContributionCollection {
 
 interface RepositoryNode {
   stargazerCount: number;
+  forkCount: number;
+  watchers: { totalCount: number };
   languages: {
     edges: Array<{ size: number; node: { name: string } }>;
   };
@@ -81,6 +83,8 @@ const STATS_QUERY = `
         }
         nodes {
           stargazerCount
+          forkCount
+          watchers(first: 1) { totalCount }
           languages(first: 20, orderBy: { field: SIZE, direction: DESC }) {
             edges {
               size
@@ -105,6 +109,8 @@ const REPOSITORIES_QUERY = `
         }
         nodes {
           stargazerCount
+          forkCount
+          watchers(first: 1) { totalCount }
           languages(first: 20, orderBy: { field: SIZE, direction: DESC }) {
             edges {
               size
@@ -202,8 +208,14 @@ export async function fetchGithubStats(login: string, token: string): Promise<Gi
 
   const languageBytes = new Map<string, number>();
   let stars = 0;
+  let forks = 0;
+  let watchers = 0;
+  let topRepositoryStars = 0;
   for (const repository of repositories) {
     stars += repository.stargazerCount;
+    forks += repository.forkCount;
+    watchers += repository.watchers.totalCount;
+    topRepositoryStars = Math.max(topRepositoryStars, repository.stargazerCount);
     for (const edge of repository.languages.edges) {
       languageBytes.set(edge.node.name, (languageBytes.get(edge.node.name) ?? 0) + edge.size);
     }
@@ -236,6 +248,9 @@ export async function fetchGithubStats(login: string, token: string): Promise<Gi
     longestStreak: streaks.longestStreak,
     followers,
     accountAgeDays: Math.max(0, Math.floor((end.getTime() - createdAt.getTime()) / 86_400_000)),
+    forks,
+    watchers,
+    topRepositoryStars,
     languages,
   };
 }
