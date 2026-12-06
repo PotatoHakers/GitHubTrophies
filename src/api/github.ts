@@ -122,6 +122,7 @@ const REPOSITORIES_QUERY = `
           endCursor
         }
         nodes {
+          name
           stargazerCount
           forkCount
           watchers(first: 1) { totalCount }
