@@ -22,6 +22,9 @@ const baseStats: GithubStats = {
   longestStreak: 0,
   followers: 0,
   accountAgeDays: 0,
+  forks: 0,
+  watchers: 0,
+  topRepositoryStars: 0,
   languages: [],
 };
 
