@@ -1,12 +1,12 @@
 # Tokyo Night Trophies
 
-A self-hosted GitHub profile achievements board. It collects activity and repository statistics through the GitHub GraphQL API and renders **15 animated SVG trophies**.
+A self-hosted GitHub profile achievements board. It collects activity and repository statistics through the GitHub GraphQL API and renders **12 animated SVG trophies** in a compact six-column grid.
 
 ## Preview
 
 ![Animated Tokyo Night trophies](https://raw.githubusercontent.com/PotatoHakers/GitHubTrophies/master/dist/trophies.svg)
 
-## The 15 trophies
+## The 12 trophies
 
 | Trophy | What it tracks |
 | --- | --- |
@@ -28,9 +28,7 @@ A self-hosted GitHub profile achievements board. It collects activity and reposi
 
 ## Design
 
-The original 12 achievement identities are retained and expanded to 15. The visual layout follows the linked profile trophy SVG: compact 110×110 transparent tiles in a six-column grid, with a gold title, large laurel wreath, custom coloured cup, rank label, value threshold, and animated progress bar. A Tokyo Night background and subtle radial glows tie the collection together.
-
-Each trophy is drawn as layered SVG: an open botanical laurel wreath frames a gradient cup bowl with curved handles, reflective highlight, stem, pedestal, individual achievement glyph, and a separate jewel for its current level. Progress bars animate when the SVG loads. The level remains independent from the permanent achievement colour.
+The trophy layout follows the provided profile reference: six compact trophies per row, title above a laurel-wreathed cup, rank letter inside the cup, then a short achievement title, metric value, and animated progress bar. The styling is adapted to Tokyo Night with deep navy panels, blue headings, teal labels, and an Inter/Segoe UI sans-serif font.
 
 Levels: Locked, Bronze, Silver, Gold, Platinum, and Mythic.
 
