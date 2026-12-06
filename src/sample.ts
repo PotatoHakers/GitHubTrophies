@@ -23,7 +23,7 @@ export function createSampleStats(): GithubStats {
     accountAgeDays: 1_460,
     forks: 18,
     watchers: 68,
-    topRepositoryStars: 42,
+    linesAdded: 62_400,
     languages: [
       { name: "CSS", bytes: 35, percentage: 35.32 },
       { name: "Python", bytes: 27, percentage: 26.83 },
