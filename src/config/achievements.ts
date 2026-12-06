@@ -25,7 +25,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     icon: "globe",
     accentColor: "#7dcfff",
     valueSuffix: "LANG",
-    tiers([2, 4, 6, 10, 15, 20]),
+    tiers: tiers([2, 4, 6, 10, 15, 20]),
   },
   {
     id: "repositories",
@@ -35,7 +35,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     icon: "repository",
     accentColor: "#9ece6a",
     valueSuffix: "REPOS",
-    tiers([1, 5, 10, 25, 50, 75]),
+    tiers: tiers([1, 5, 10, 25, 50, 75]),
   },
   {
     id: "commits",
@@ -45,7 +45,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     icon: "code",
     accentColor: "#7aa2f7",
     valueSuffix: "COMMITS",
-    tiers([100, 250, 500, 1000, 2500, 5000]),
+    tiers: tiers([100, 250, 500, 1000, 2500, 5000]),
   },
   {
     id: "pull-request",
@@ -55,7 +55,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     icon: "pull-request",
     accentColor: "#bb9af7",
     valueSuffix: "PRS",
-    tiers([5, 15, 30, 60, 120, 250]),
+    tiers: tiers([5, 15, 30, 60, 120, 250]),
   },
   {
     id: "issues",
@@ -65,7 +65,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     icon: "issue",
     accentColor: "#38bdae",
     valueSuffix: "ISSUES",
-    tiers([1, 5, 15, 30, 60, 120]),
+    tiers: tiers([1, 5, 15, 30, 60, 120]),
   },
   {
     id: "stars",
@@ -75,7 +75,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     icon: "star",
     accentColor: "#e0af68",
     valueSuffix: "STARS",
-    tiers([5, 15, 30, 75, 150, 300]),
+    tiers: tiers([5, 15, 30, 75, 150, 300]),
   },
   {
     id: "experience",
@@ -85,7 +85,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     icon: "languages",
     accentColor: "#a9b1d6",
     valueSuffix: "DAYS",
-    tiers([365, 730, 1095, 1825, 2555, 3650]),
+    tiers: tiers([365, 730, 1095, 1825, 2555, 3650]),
   },
   {
     id: "reviews",
@@ -95,7 +95,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     icon: "review",
     accentColor: "#f7768e",
     valueSuffix: "REVIEWS",
-    tiers([1, 5, 15, 30, 60, 120]),
+    tiers: tiers([1, 5, 15, 30, 60, 120]),
   },
   {
     id: "followers",
@@ -105,7 +105,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     icon: "followers",
     accentColor: "#73daca",
     valueSuffix: "FOLLOWERS",
-    tiers([1, 5, 10, 25, 50, 100]),
+    tiers: tiers([1, 5, 10, 25, 50, 100]),
   },
   {
     id: "fork-magnet",
@@ -115,7 +115,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     icon: "git-fork",
     accentColor: "#c3e88d",
     valueSuffix: "FORKS",
-    tiers([1, 5, 15, 30, 75, 150]),
+    tiers: tiers([1, 5, 15, 30, 75, 150]),
   },
   {
     id: "watch-tower",
@@ -125,7 +125,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     icon: "eye",
     accentColor: "#f5c2e7",
     valueSuffix: "WATCHERS",
-    tiers([5, 15, 30, 75, 150, 300]),
+    tiers: tiers([5, 15, 30, 75, 150, 300]),
   },
   {
     id: "lines-added",
