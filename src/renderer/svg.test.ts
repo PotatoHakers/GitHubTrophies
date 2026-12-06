@@ -67,7 +67,7 @@ test("draws a laurel-wreathed trophy in clean vector paths", () => {
 });
 
 test("sorts trophies automatically from S+ down to locked", () => {
-  const stats = { ...createSampleStats(), linesAdded: 90_000, commits: 90_000, stars: 90_000 };
+  const stats = { ...createSampleStats(), linesAdded: 90_000, commits: 90_000, stars: 90_000, followers: 0 };
   const states = evaluateAchievements(stats, ACHIEVEMENTS);
   const sorted = sortAchievementsByRank(states);
   const ranks = sorted.map((item) => item.unlockedTier?.name ?? "-");
