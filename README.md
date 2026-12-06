@@ -4,27 +4,24 @@ A self-hosted GitHub profile achievements board. It collects activity and reposi
 
 ## Preview
 
-![Animated Tokyo Night trophies](https://raw.githubusercontent.com/PotatoHakers/GitHubTrophies/master/dist/trophies.svg)
+![Animated Tokyo Night trophies](https://raw.githubusercontent.com/PotatoHakers/GitHubTrophies/feature/15-trophies-enhanced-svg-tokyo-night/dist/trophies.svg)
 
 ## The 12 trophies
 
 | Trophy | What it tracks |
 | --- | --- |
-| **Commit Forge** | Commits made in the last 365 days |
-| **Pull Shark** | Pull request contributions in the last 365 days |
-| **Galaxy Brain** | Pull request reviews in the last 365 days |
-| **Starstruck** | Stars earned across owned repositories |
-| **Polyglot** | Distinct programming languages across owned repositories |
-| **Streak Master** | Longest run of active days |
-| **Repo Architect** | Owned repositories, excluding forks |
-| **Issue Hunter** | Issue contributions in the last 365 days |
-| **Year of Code** | All GitHub contributions in the last 365 days |
-| **Daily Grind** | Current run of active days |
-| **Community Builder** | People following the GitHub profile |
-| **GitHub Veteran** | Days since the GitHub account was created |
-| **Fork Magnet** | Total forks across owned repositories |
-| **Watch Tower** | Total watchers across owned repositories |
-| **Flagship Project** | Stars on the most-starred owned repository |
+| **MultiLanguage** | Distinct programming languages across owned repositories |
+| **Repositories** | Owned repositories, excluding forks |
+| **Commits** | Commit contributions in the last 365 days |
+| **PullRequest** | Pull request contributions in the last 365 days |
+| **Issues** | Issue contributions in the last 365 days |
+| **Stars** | Stars earned across owned repositories |
+| **Experience** | Days since the GitHub account was created |
+| **Reviews** | Pull request reviews in the last 365 days |
+| **Followers** | People following the GitHub profile |
+| **Forks** | Total forks across owned repositories |
+| **Watchers** | Total watchers across owned repositories |
+| **Flagship Repo** | Stars on the most-starred owned repository |
 
 ## Design
 
