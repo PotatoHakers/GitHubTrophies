@@ -4,7 +4,7 @@ A self-hosted GitHub profile achievements board. It collects activity and reposi
 
 ## Preview
 
-![Animated Tokyo Night trophies](https://raw.githubusercontent.com/PotatoHakers/GitHubTrophies/feature/tokyo-night-reference-style-12-trophies/dist/trophies-preview.svg)
+![Animated Tokyo Night trophies](https://raw.githubusercontent.com/PotatoHakers/GitHubTrophies/feature/trophy-ranks-splus-lines-added/dist/trophies-preview.svg)
 
 ## The 12 trophies
 
