@@ -13,7 +13,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "generate": "node .build/index.js",
     "generate:sample": "node .build/index.js --sample",
-    "test": "tsx --test src/engine/*.test.ts src/renderer/*.test.ts",
+    "test": "tsx --test src/api/*.test.ts src/engine/*.test.ts src/renderer/*.test.ts",
     "dev": "tsx src/index.ts --sample"
   },
   "dependencies": {
