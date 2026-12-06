@@ -11,6 +11,10 @@ function tiers(requirements: [number, number, number, number, number]): Achievem
   ];
 }
 
+/**
+ * Nine core trophies follow the reference profile SVG. Three new repository
+ * trophies extend that collection with forks, watchers, and flagship stars.
+ */
 export const ACHIEVEMENTS: AchievementDefinition[] = [
   {
     id: "multilanguage",
@@ -18,7 +22,8 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     subtitle: "Rainbow Lang User",
     metric: "uniqueLanguages",
     icon: "globe",
-    accentColor: "#f7768e",
+    accentColor: "#7dcfff",
+    valueSuffix: "LANG",
     tiers: tiers([2, 4, 6, 10, 15]),
   },
   {
@@ -28,6 +33,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     metric: "repositories",
     icon: "repository",
     accentColor: "#9ece6a",
+    valueSuffix: "REPOS",
     tiers: tiers([1, 5, 10, 25, 50]),
   },
   {
@@ -37,6 +43,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     metric: "commits",
     icon: "code",
     accentColor: "#7aa2f7",
+    valueSuffix: "COMMITS",
     tiers: tiers([100, 250, 500, 1_000, 2_500]),
   },
   {
@@ -46,6 +53,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     metric: "pullRequests",
     icon: "pull-request",
     accentColor: "#bb9af7",
+    valueSuffix: "PRS",
     tiers: tiers([5, 15, 30, 60, 120]),
   },
   {
@@ -54,7 +62,8 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     subtitle: "High Issuer",
     metric: "issues",
     icon: "issue",
-    accentColor: "#7dcfff",
+    accentColor: "#38bdae",
+    valueSuffix: "ISSUES",
     tiers: tiers([1, 5, 15, 30, 60]),
   },
   {
@@ -64,6 +73,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     metric: "stars",
     icon: "star",
     accentColor: "#e0af68",
+    valueSuffix: "STARS",
     tiers: tiers([5, 15, 30, 75, 150]),
   },
   {
@@ -73,8 +83,18 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     metric: "accountAgeDays",
     icon: "languages",
     accentColor: "#a9b1d6",
-    valueSuffix: "d",
+    valueSuffix: "DAYS",
     tiers: tiers([365, 730, 1_095, 1_825, 2_555]),
+  },
+  {
+    id: "reviews",
+    title: "Reviews",
+    subtitle: "Intermediate Reviewer",
+    metric: "reviews",
+    icon: "review",
+    accentColor: "#f7768e",
+    valueSuffix: "REVIEWS",
+    tiers: tiers([1, 5, 15, 30, 60]),
   },
   {
     id: "followers",
@@ -83,44 +103,37 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     metric: "followers",
     icon: "followers",
     accentColor: "#73daca",
+    valueSuffix: "FOLLOWERS",
     tiers: tiers([1, 5, 10, 25, 50]),
   },
   {
-    id: "reviews",
-    title: "Reviews",
-    subtitle: "New Reviewer",
-    metric: "reviews",
-    icon: "review",
+    id: "fork-magnet",
+    title: "Forks",
+    subtitle: "Fork Magnet",
+    metric: "forks",
+    icon: "git-fork",
+    accentColor: "#c3e88d",
+    valueSuffix: "FORKS",
+    tiers: tiers([1, 5, 15, 30, 75]),
+  },
+  {
+    id: "watch-tower",
+    title: "Watchers",
+    subtitle: "Watch Tower",
+    metric: "watchers",
+    icon: "eye",
+    accentColor: "#f5c2e7",
+    valueSuffix: "WATCHERS",
+    tiers: tiers([5, 15, 30, 75, 150]),
+  },
+  {
+    id: "flagship-project",
+    title: "Flagship Repo",
+    subtitle: "Standout Project",
+    metric: "topRepositoryStars",
+    icon: "crown",
     accentColor: "#ff9e64",
-    tiers: tiers([1, 5, 15, 30, 60]),
-  },
-  {
-    id: "yearly-contributions",
-    title: "Yearly Contributions",
-    subtitle: "Code All Year",
-    metric: "contributions",
-    icon: "activity",
-    accentColor: "#c099ff",
-    tiers: tiers([100, 250, 500, 1_000, 2_000]),
-  },
-  {
-    id: "daily-streak",
-    title: "Daily Streak",
-    subtitle: "Never Miss A Day",
-    metric: "currentStreak",
-    icon: "streak",
-    accentColor: "#2ac3de",
-    valueSuffix: "d",
-    tiers: tiers([1, 3, 7, 14, 30]),
-  },
-  {
-    id: "longest-streak",
-    title: "Longest Streak",
-    subtitle: "Your Personal Best",
-    metric: "longestStreak",
-    icon: "flame",
-    accentColor: "#fca7ea",
-    valueSuffix: "d",
-    tiers: tiers([3, 7, 14, 30, 60]),
+    valueSuffix: "STARS",
+    tiers: tiers([5, 15, 30, 75, 150]),
   },
 ];
