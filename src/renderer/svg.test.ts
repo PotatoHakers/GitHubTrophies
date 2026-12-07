@@ -17,7 +17,7 @@ test("renders the nine reference trophies plus three new trophies in Tokyo Night
   assert.ok((svg.match(/data-laurel-wreath="true"/g) ?? []).length > 0);
   assert.equal((svg.match(/data-trophy-cup="true"/g) ?? []).length, 12);
   assert.equal((svg.match(/data-rank-medallion="true"/g) ?? []).length, 12);
-  assert.equal((svg.match(/data-rank-emblem=/g) ?? []).length, 0);
+  assert.ok((svg.match(/data-rank-emblem=/g) ?? []).length > 0);
   assert.equal((svg.match(/<animate attributeName="width"/g) ?? []).length, 12);
   assert.ok(svg.includes('width="720"'));
   assert.ok(svg.includes('height="334"'));
