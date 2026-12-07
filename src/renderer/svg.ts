@@ -45,11 +45,6 @@ function escapeXml(value: string): string {
     .replaceAll('"', "&quot;").replaceAll("'", "&apos;");
 }
 
-function tierColor(state: AchievementState): string {
-  if (!state.unlockedTier) return C.muted;
-  return state.unlockedTier.color;
-}
-
 function rankLetter(state: AchievementState): string {
   return state.unlockedTier ? RANK_LETTERS[state.unlockedTier.name] ?? "?" : "-";
 }
@@ -58,8 +53,7 @@ function cardMarkup(state: AchievementState, index: number): string {
   const x = LEFT_MARGIN + (index % GRID_COLUMNS) * (TILE_WIDTH + COLUMN_GAP);
   const y = TOP_MARGIN + Math.floor(index / GRID_COLUMNS) * (TILE_HEIGHT + ROW_GAP);
   const accent = state.definition.accentColor;
-  const levelColor = tierColor(state);
-  const icon = iconMarkup(state.definition.icon, accent, levelColor, 68, rankLetter(state));
+  const icon = iconMarkup(state.definition.icon, accent, 68, rankLetter(state));
   const title = escapeXml(state.definition.title);
   const subtitle = escapeXml(state.definition.subtitle ?? "");
   const value = `${formatNumber(state.value)} ${state.definition.valueSuffix ?? ""}`.trim();
@@ -94,7 +88,7 @@ export function renderTrophiesSvg(stats: GithubStats, achievements: AchievementS
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${SVG_WIDTH}" height="${SVG_HEIGHT}" viewBox="0 0 ${SVG_WIDTH} ${SVG_HEIGHT}" role="img" aria-labelledby="title desc">
   <title id="title">GitHub Trophies for ${escapeXml(stats.displayName)}</title>
-  <desc id="desc">${summary}. Twelve laurel-wreathed trophy illustrations, ranked automatically from S+ down to locked, in a six-column Tokyo Night collection.</desc>
+  <desc id="desc">${summary}. Twelve individually coloured vector trophies with letter-only ranks and laurels from A upward, automatically sorted from S+ down to locked in a six-column Tokyo Night collection.</desc>
   <defs>
     <linearGradient id="header-rule" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="${C.blue}"/>
