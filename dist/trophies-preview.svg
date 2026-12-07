@@ -1,49 +1,145 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="232" viewBox="0 0 720 232" role="img" aria-labelledby="title desc">
 <title id="title">Tokyo Night GitHub Trophies — PotatoHakers</title>
-<desc id="desc">Twelve sample trophy cards in the source generator's original rank order and compact SVG style, with a Tokyo Night background.</desc>
-<rect width="720" height="232" fill="#1a1b27" data-tokyo-night-background="true"/>
+<desc id="desc">Twelve sample trophy cards using the source rank system, mini cups, laurels, secret trophy, score points and progress bars.</desc>
 <defs>
-  <linearGradient id="cup-secret" gradientTransform="rotate(45)"><stop offset="0%" stop-color="#ff5555"/><stop offset="50%" stop-color="#ff79c6"/><stop offset="100%" stop-color="#388bfd"/></linearGradient>
-  <linearGradient id="cup-s" gradientTransform="rotate(45)"><stop offset="0%" stop-color="#ffb86c"/><stop offset="100%" stop-color="#ffb86c"/></linearGradient>
-  <linearGradient id="cup-a" gradientTransform="rotate(45)"><stop offset="0%" stop-color="#2dde98"/><stop offset="100%" stop-color="#2dde98"/></linearGradient>
-  <linearGradient id="cup-b" gradientTransform="rotate(45)"><stop offset="0%" stop-color="#8be9fd"/><stop offset="100%" stop-color="#8be9fd"/></linearGradient>
-  <linearGradient id="cup-c" gradientTransform="rotate(45)"><stop offset="0%" stop-color="#5c75c3"/><stop offset="100%" stop-color="#6272a4"/></linearGradient>
+  <linearGradient id="rank-secret" gradientTransform="rotate(45)"><stop offset="0%" stop-color="#ff5555"/><stop offset="50%" stop-color="#ff79c6"/><stop offset="100%" stop-color="#388bfd"/></linearGradient>
+  <linearGradient id="rank-s" gradientTransform="rotate(45)"><stop offset="0%" stop-color="#ffb86c"/><stop offset="100%" stop-color="#ffb86c"/></linearGradient>
+  <linearGradient id="rank-a" gradientTransform="rotate(45)"><stop offset="0%" stop-color="#2dde98"/><stop offset="100%" stop-color="#2dde98"/></linearGradient>
+  <linearGradient id="rank-b" gradientTransform="rotate(45)"><stop offset="0%" stop-color="#8be9fd"/><stop offset="100%" stop-color="#8be9fd"/></linearGradient>
+  <linearGradient id="rank-c" gradientTransform="rotate(45)"><stop offset="0%" stop-color="#5c75c3"/><stop offset="100%" stop-color="#6272a4"/></linearGradient>
 </defs>
-${[
- {id:"multilanguage",title:"MultiLanguage",rank:"SECRET",msg:"Rainbow Lang User",score:"13pt",progress:80},
- {id:"repositories",title:"Repositories",rank:"SS",msg:"Deep Repo Creator",score:"47pt",progress:32},
- {id:"commits",title:"Commits",rank:"AAA",msg:"Ultra Committer",score:"871pt",progress:59.36},
- {id:"pull-request",title:"PullRequest",rank:"AAA",msg:"Ultra Puller",score:"100pt",progress:0},
- {id:"issues",title:"Issues",rank:"A",msg:"High Issuer",score:"41pt",progress:56},
- {id:"stars",title:"Stars",rank:"A",msg:"You are a Star",score:"30pt",progress:0},
- {id:"experience",title:"Experience",rank:"A",msg:"Intermediate Dev",score:"17pt",progress:68.57},
- {id:"reviews",title:"Reviews",rank:"B",msg:"Intermediate Reviewer",score:"3pt",progress:0},
- {id:"followers",title:"Followers",rank:"C",msg:"First Friend",score:"5pt",progress:35.56},
- {id:"fork-magnet",title:"Forks",rank:"B",msg:"Fork Collector",score:"18pt",progress:17.5},
- {id:"watch-tower",title:"Watchers",rank:"A",msg:"People Are Watching",score:"68pt",progress:80},
- {id:"lines-added",title:"Lines Added",rank:"C",msg:"First Lines",score:"62.4kpt",progress:6.25}
-].map((t,i)=>{
- const x=(i%6)*122, y=Math.floor(i/6)*122;
- const first=t.rank==="SECRET"?"S":t.rank[0];
- const color=t.rank==="SECRET"?"url(#cup-secret)":t.rank.startsWith("S")?"url(#cup-s)":t.rank.startsWith("A")?"url(#cup-a)":t.rank==="B"?"url(#cup-b)":"url(#cup-c)";
- const repeated=t.rank.length>1?t.rank.length-1:0;
- const cups=Array.from({length:repeated},(_,j)=>`<g transform="translate(${j===0?68:7} 35) scale(.24)"><path d="M7 10h2v4H7v-4zM10 11c0 .55-.9 1-2 1s-2-.45-2-1 .9-1 2-1 2 .45 2 1zM3 1h10c-.5 3.5-.5 10-5 10S3.5 4.5 3 1z" fill="${color}"/></g>`).join("");
- const leaves=t.rank.startsWith("S")||t.rank.startsWith("A")?`<g fill="#178600"><path d="M36 84C12 65 12 28 38 10" fill="none" stroke="#178600" stroke-width="1.8"/><path d="M74 84C98 65 98 28 72 10" fill="none" stroke="#178600" stroke-width="1.8"/><path d="M34 70 21 61Q22 76 34 70M25 52 15 42Q15 56 25 52M24 34 20 22Q15 37 24 34M66 70 79 61Q78 76 66 70M75 52 85 42Q85 56 75 52M76 34 80 22Q85 37 76 34"/></g>`:"";
- return `<g transform="translate(${x} ${y})" data-trophy-card="${t.id}" data-rank="${t.rank}">
- <rect x=".5" y=".5" width="109" height="109" rx="4.5" fill="#20243a" fill-opacity=".35" stroke="#343b58" stroke-opacity=".5"/>
- <text x="55" y="18" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="13" fill="#70a5fd">${t.title}</text>
- ${leaves}
- <g transform="translate(28 20)">
- <g transform="translate(0 0)" fill="${color}"><path d="M3 1h10c-.5 3.5-.5 10-5 10S3.5 4.5 3 1zM3 15h10v2H3zM0 2h3v2H0zM13 2h2v2h-2z"/></g>
- <circle cx="8" cy="6" r="4" fill="#bf91f3"/>
- <text x="8" y="8.5" text-anchor="middle" font-family="Courier,monospace" font-size="6.5" fill="#0d1117">${first}</text>
+<rect width="720" height="232" fill="#1a1b27" data-tokyo-night-background="true"/>
+<g transform="translate(0 0)" data-trophy-card="multilanguage" data-rank="SECRET">
+ <rect x=".5" y=".5" rx="4.5" width="109" height="109" fill="none" stroke="none"/>
+ <text x="55" y="18" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#70a5fd">MultiLanguage</text>
+ <g data-laurel-wreath="true" fill="#178600" stroke="#178600" stroke-width="1.5"><path d="M36 84C12 65 12 28 38 10M74 84C98 65 98 28 72 10" fill="none"/><path d="M34 70 21 61Q22 76 34 70M25 52 15 42Q15 56 25 52M24 34 20 22Q15 37 24 34M66 70 79 61Q78 76 66 70M75 52 85 42Q85 56 75 52M76 34 80 22Q85 37 76 34"/></g>
+ <svg x="28" y="20" width="100" height="100" viewBox="0 0 15 17"><defs><linearGradient id="rank-multilanguage" gradientTransform="rotate(45)"><stop offset="0%" stop-color="#ff5555"/><stop offset="50%" stop-color="#ff79c6"/><stop offset="100%" stop-color="#388bfd"/></linearGradient></defs><g fill="url(#rank-multilanguage)"><path d="M7 10h2v4H7v-4z"/><path d="M10 11c0 .552-.895 1-2 1s-2-.448-2-1 .895-1 2-1 2 .448 2 1z"/><path fill-rule="evenodd" d="M12.5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0zm-6-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0z"/><path d="M3 1h10c-.495 3.467-.5 10-5 10S3.495 4.467 3 1zm0 15a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1H3zm2-1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1H5z"/></g><circle cx="8" cy="6" r="4" fill="#bf91f3"/><text x="6" y="8" font-family="Courier,Monospace" font-size="7" fill="#0d1117">S</text></svg>
+ 
+ <text x="55" y="85" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#38bdae">Rainbow Lang User</text>
+ <text x="55" y="97" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" font-weight="bold" fill="#38bdae">13pt</text>
+ <rect x="15" y="101" rx="1" width="80" height="3.2" opacity=".3" fill="#00aeff"/>
+ <rect x="15" y="101" rx="1" width="80" height="3.2" fill="#00aeff"/>
  </g>
- ${cups}
- <text x="55" y="85" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="10.5" fill="#38bdae">${t.msg}</text>
- <text x="55" y="97" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="10" fill="#38bdae">${t.score}</text>
- <rect x="15" y="101" width="80" height="3.2" rx="1" opacity=".3" fill="#00aeff"/>
- <rect x="15" y="101" width="${t.progress}" height="3.2" rx="1" fill="#00aeff"/>
- </g>`;
-}).join("\n")}
+<g transform="translate(122 0)" data-trophy-card="repositories" data-rank="SS">
+ <rect x=".5" y=".5" rx="4.5" width="109" height="109" fill="none" stroke="none"/>
+ <text x="55" y="18" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#70a5fd">Repositories</text>
+ <g data-laurel-wreath="true" fill="#178600" stroke="#178600" stroke-width="1.5"><path d="M36 84C12 65 12 28 38 10M74 84C98 65 98 28 72 10" fill="none"/><path d="M34 70 21 61Q22 76 34 70M25 52 15 42Q15 56 25 52M24 34 20 22Q15 37 24 34M66 70 79 61Q78 76 66 70M75 52 85 42Q85 56 75 52M76 34 80 22Q85 37 76 34"/></g>
+ <svg x="28" y="20" width="100" height="100" viewBox="0 0 15 17"><defs><linearGradient id="rank-repositories" gradientTransform="rotate(45)"><stop offset="0%" stop-color="#ffb86c"/><stop offset="100%" stop-color="#ffb86c"/></linearGradient></defs><g fill="url(#rank-repositories)"><path d="M7 10h2v4H7v-4z"/><path d="M10 11c0 .552-.895 1-2 1s-2-.448-2-1 .895-1 2-1 2 .448 2 1z"/><path fill-rule="evenodd" d="M12.5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0zm-6-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0z"/><path d="M3 1h10c-.495 3.467-.5 10-5 10S3.495 4.467 3 1zm0 15a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1H3zm2-1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1H5z"/></g><circle cx="8" cy="6" r="4" fill="#bf91f3"/><text x="6" y="8" font-family="Courier,Monospace" font-size="7" fill="#0d1117">S</text></svg>
+ <svg x="68" y="35" width="65" height="65" viewBox="0 0 15 17"><g fill="url(#rank-s)"><path d="M7 10h2v4H7v-4z"/><path d="M10 11c0 .552-.895 1-2 1s-2-.448-2-1 .895-1 2-1 2 .448 2 1z"/><path fill-rule="evenodd" d="M12.5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0zm-6-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0z"/><path d="M3 1h10c-.495 3.467-.5 10-5 10S3.495 4.467 3 1zm0 15a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1H3zm2-1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1H5z"/></g><circle cx="8" cy="6" r="4" fill="#bf91f3"/><text x="6" y="8" font-family="Courier,Monospace" font-size="7" fill="#0d1117">S</text></svg>
+ <text x="55" y="85" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#38bdae">Deep Repo Creator</text>
+ <text x="55" y="97" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" font-weight="bold" fill="#38bdae">47pt</text>
+ <rect x="15" y="101" rx="1" width="80" height="3.2" opacity=".3" fill="#00aeff"/>
+ <rect x="15" y="101" rx="1" width="32" height="3.2" fill="#00aeff"/>
+ </g>
+<g transform="translate(244 0)" data-trophy-card="commits" data-rank="AAA">
+ <rect x=".5" y=".5" rx="4.5" width="109" height="109" fill="none" stroke="none"/>
+ <text x="55" y="18" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#70a5fd">Commits</text>
+ <g data-laurel-wreath="true" fill="#178600" stroke="#178600" stroke-width="1.5"><path d="M36 84C12 65 12 28 38 10M74 84C98 65 98 28 72 10" fill="none"/><path d="M34 70 21 61Q22 76 34 70M25 52 15 42Q15 56 25 52M24 34 20 22Q15 37 24 34M66 70 79 61Q78 76 66 70M75 52 85 42Q85 56 75 52M76 34 80 22Q85 37 76 34"/></g>
+ <svg x="28" y="20" width="100" height="100" viewBox="0 0 15 17"><defs><linearGradient id="rank-commits" gradientTransform="rotate(45)"><stop offset="0%" stop-color="#2dde98"/><stop offset="100%" stop-color="#2dde98"/></linearGradient></defs><g fill="url(#rank-commits)"><path d="M7 10h2v4H7v-4z"/><path d="M10 11c0 .552-.895 1-2 1s-2-.448-2-1 .895-1 2-1 2 .448 2 1z"/><path fill-rule="evenodd" d="M12.5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0zm-6-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0z"/><path d="M3 1h10c-.495 3.467-.5 10-5 10S3.495 4.467 3 1zm0 15a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1H3zm2-1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1H5z"/></g><circle cx="8" cy="6" r="4" fill="#bf91f3"/><text x="6" y="8" font-family="Courier,Monospace" font-size="7" fill="#0d1117">A</text></svg>
+ <svg x="7" y="35" width="65" height="65" viewBox="0 0 15 17"><g fill="url(#rank-a)"><path d="M7 10h2v4H7v-4z"/><path d="M10 11c0 .552-.895 1-2 1s-2-.448-2-1 .895-1 2-1 2 .448 2 1z"/><path fill-rule="evenodd" d="M12.5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0zm-6-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0z"/><path d="M3 1h10c-.495 3.467-.5 10-5 10S3.495 4.467 3 1zm0 15a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1H3zm2-1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1H5z"/></g><circle cx="8" cy="6" r="4" fill="#bf91f3"/><text x="6" y="8" font-family="Courier,Monospace" font-size="7" fill="#0d1117">A</text></svg><svg x="68" y="35" width="65" height="65" viewBox="0 0 15 17"><g fill="url(#rank-a)"><path d="M7 10h2v4H7v-4z"/><path d="M10 11c0 .552-.895 1-2 1s-2-.448-2-1 .895-1 2-1 2 .448 2 1z"/><path fill-rule="evenodd" d="M12.5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0zm-6-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0z"/><path d="M3 1h10c-.495 3.467-.5 10-5 10S3.495 4.467 3 1zm0 15a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1H3zm2-1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1H5z"/></g><circle cx="8" cy="6" r="4" fill="#bf91f3"/><text x="6" y="8" font-family="Courier,Monospace" font-size="7" fill="#0d1117">A</text></svg>
+ <text x="55" y="85" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#38bdae">Ultra Committer</text>
+ <text x="55" y="97" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" font-weight="bold" fill="#38bdae">871pt</text>
+ <rect x="15" y="101" rx="1" width="80" height="3.2" opacity=".3" fill="#00aeff"/>
+ <rect x="15" y="101" rx="1" width="59.36" height="3.2" fill="#00aeff"/>
+ </g>
+<g transform="translate(366 0)" data-trophy-card="pull-request" data-rank="AAA">
+ <rect x=".5" y=".5" rx="4.5" width="109" height="109" fill="none" stroke="none"/>
+ <text x="55" y="18" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#70a5fd">PullRequest</text>
+ <g data-laurel-wreath="true" fill="#178600" stroke="#178600" stroke-width="1.5"><path d="M36 84C12 65 12 28 38 10M74 84C98 65 98 28 72 10" fill="none"/><path d="M34 70 21 61Q22 76 34 70M25 52 15 42Q15 56 25 52M24 34 20 22Q15 37 24 34M66 70 79 61Q78 76 66 70M75 52 85 42Q85 56 75 52M76 34 80 22Q85 37 76 34"/></g>
+ <svg x="28" y="20" width="100" height="100" viewBox="0 0 15 17"><defs><linearGradient id="rank-pull-request" gradientTransform="rotate(45)"><stop offset="0%" stop-color="#2dde98"/><stop offset="100%" stop-color="#2dde98"/></linearGradient></defs><g fill="url(#rank-pull-request)"><path d="M7 10h2v4H7v-4z"/><path d="M10 11c0 .552-.895 1-2 1s-2-.448-2-1 .895-1 2-1 2 .448 2 1z"/><path fill-rule="evenodd" d="M12.5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0zm-6-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0z"/><path d="M3 1h10c-.495 3.467-.5 10-5 10S3.495 4.467 3 1zm0 15a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1H3zm2-1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1H5z"/></g><circle cx="8" cy="6" r="4" fill="#bf91f3"/><text x="6" y="8" font-family="Courier,Monospace" font-size="7" fill="#0d1117">A</text></svg>
+ <svg x="7" y="35" width="65" height="65" viewBox="0 0 15 17"><g fill="url(#rank-a)"><path d="M7 10h2v4H7v-4z"/><path d="M10 11c0 .552-.895 1-2 1s-2-.448-2-1 .895-1 2-1 2 .448 2 1z"/><path fill-rule="evenodd" d="M12.5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0zm-6-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0z"/><path d="M3 1h10c-.495 3.467-.5 10-5 10S3.495 4.467 3 1zm0 15a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1H3zm2-1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1H5z"/></g><circle cx="8" cy="6" r="4" fill="#bf91f3"/><text x="6" y="8" font-family="Courier,Monospace" font-size="7" fill="#0d1117">A</text></svg><svg x="68" y="35" width="65" height="65" viewBox="0 0 15 17"><g fill="url(#rank-a)"><path d="M7 10h2v4H7v-4z"/><path d="M10 11c0 .552-.895 1-2 1s-2-.448-2-1 .895-1 2-1 2 .448 2 1z"/><path fill-rule="evenodd" d="M12.5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0zm-6-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0z"/><path d="M3 1h10c-.495 3.467-.5 10-5 10S3.495 4.467 3 1zm0 15a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1H3zm2-1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1H5z"/></g><circle cx="8" cy="6" r="4" fill="#bf91f3"/><text x="6" y="8" font-family="Courier,Monospace" font-size="7" fill="#0d1117">A</text></svg>
+ <text x="55" y="85" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#38bdae">Ultra Puller</text>
+ <text x="55" y="97" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" font-weight="bold" fill="#38bdae">100pt</text>
+ <rect x="15" y="101" rx="1" width="80" height="3.2" opacity=".3" fill="#00aeff"/>
+ <rect x="15" y="101" rx="1" width="0" height="3.2" fill="#00aeff"/>
+ </g>
+<g transform="translate(488 0)" data-trophy-card="issues" data-rank="A">
+ <rect x=".5" y=".5" rx="4.5" width="109" height="109" fill="none" stroke="none"/>
+ <text x="55" y="18" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#70a5fd">Issues</text>
+ <g data-laurel-wreath="true" fill="#178600" stroke="#178600" stroke-width="1.5"><path d="M36 84C12 65 12 28 38 10M74 84C98 65 98 28 72 10" fill="none"/><path d="M34 70 21 61Q22 76 34 70M25 52 15 42Q15 56 25 52M24 34 20 22Q15 37 24 34M66 70 79 61Q78 76 66 70M75 52 85 42Q85 56 75 52M76 34 80 22Q85 37 76 34"/></g>
+ <svg x="28" y="20" width="100" height="100" viewBox="0 0 15 17"><defs><linearGradient id="rank-issues" gradientTransform="rotate(45)"><stop offset="0%" stop-color="#2dde98"/><stop offset="100%" stop-color="#2dde98"/></linearGradient></defs><g fill="url(#rank-issues)"><path d="M7 10h2v4H7v-4z"/><path d="M10 11c0 .552-.895 1-2 1s-2-.448-2-1 .895-1 2-1 2 .448 2 1z"/><path fill-rule="evenodd" d="M12.5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0zm-6-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0z"/><path d="M3 1h10c-.495 3.467-.5 10-5 10S3.495 4.467 3 1zm0 15a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1H3zm2-1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1H5z"/></g><circle cx="8" cy="6" r="4" fill="#bf91f3"/><text x="6" y="8" font-family="Courier,Monospace" font-size="7" fill="#0d1117">A</text></svg>
+ 
+ <text x="55" y="85" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#38bdae">High Issuer</text>
+ <text x="55" y="97" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" font-weight="bold" fill="#38bdae">41pt</text>
+ <rect x="15" y="101" rx="1" width="80" height="3.2" opacity=".3" fill="#00aeff"/>
+ <rect x="15" y="101" rx="1" width="56" height="3.2" fill="#00aeff"/>
+ </g>
+<g transform="translate(610 0)" data-trophy-card="stars" data-rank="A">
+ <rect x=".5" y=".5" rx="4.5" width="109" height="109" fill="none" stroke="none"/>
+ <text x="55" y="18" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#70a5fd">Stars</text>
+ <g data-laurel-wreath="true" fill="#178600" stroke="#178600" stroke-width="1.5"><path d="M36 84C12 65 12 28 38 10M74 84C98 65 98 28 72 10" fill="none"/><path d="M34 70 21 61Q22 76 34 70M25 52 15 42Q15 56 25 52M24 34 20 22Q15 37 24 34M66 70 79 61Q78 76 66 70M75 52 85 42Q85 56 75 52M76 34 80 22Q85 37 76 34"/></g>
+ <svg x="28" y="20" width="100" height="100" viewBox="0 0 15 17"><defs><linearGradient id="rank-stars" gradientTransform="rotate(45)"><stop offset="0%" stop-color="#2dde98"/><stop offset="100%" stop-color="#2dde98"/></linearGradient></defs><g fill="url(#rank-stars)"><path d="M7 10h2v4H7v-4z"/><path d="M10 11c0 .552-.895 1-2 1s-2-.448-2-1 .895-1 2-1 2 .448 2 1z"/><path fill-rule="evenodd" d="M12.5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0zm-6-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0z"/><path d="M3 1h10c-.495 3.467-.5 10-5 10S3.495 4.467 3 1zm0 15a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1H3zm2-1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1H5z"/></g><circle cx="8" cy="6" r="4" fill="#bf91f3"/><text x="6" y="8" font-family="Courier,Monospace" font-size="7" fill="#0d1117">A</text></svg>
+ 
+ <text x="55" y="85" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#38bdae">You are a Star</text>
+ <text x="55" y="97" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" font-weight="bold" fill="#38bdae">30pt</text>
+ <rect x="15" y="101" rx="1" width="80" height="3.2" opacity=".3" fill="#00aeff"/>
+ <rect x="15" y="101" rx="1" width="0" height="3.2" fill="#00aeff"/>
+ </g>
+<g transform="translate(0 122)" data-trophy-card="experience" data-rank="A">
+ <rect x=".5" y=".5" rx="4.5" width="109" height="109" fill="none" stroke="none"/>
+ <text x="55" y="18" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#70a5fd">Experience</text>
+ <g data-laurel-wreath="true" fill="#178600" stroke="#178600" stroke-width="1.5"><path d="M36 84C12 65 12 28 38 10M74 84C98 65 98 28 72 10" fill="none"/><path d="M34 70 21 61Q22 76 34 70M25 52 15 42Q15 56 25 52M24 34 20 22Q15 37 24 34M66 70 79 61Q78 76 66 70M75 52 85 42Q85 56 75 52M76 34 80 22Q85 37 76 34"/></g>
+ <svg x="28" y="20" width="100" height="100" viewBox="0 0 15 17"><defs><linearGradient id="rank-experience" gradientTransform="rotate(45)"><stop offset="0%" stop-color="#2dde98"/><stop offset="100%" stop-color="#2dde98"/></linearGradient></defs><g fill="url(#rank-experience)"><path d="M7 10h2v4H7v-4z"/><path d="M10 11c0 .552-.895 1-2 1s-2-.448-2-1 .895-1 2-1 2 .448 2 1z"/><path fill-rule="evenodd" d="M12.5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0zm-6-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0z"/><path d="M3 1h10c-.495 3.467-.5 10-5 10S3.495 4.467 3 1zm0 15a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1H3zm2-1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1H5z"/></g><circle cx="8" cy="6" r="4" fill="#bf91f3"/><text x="6" y="8" font-family="Courier,Monospace" font-size="7" fill="#0d1117">A</text></svg>
+ 
+ <text x="55" y="85" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#38bdae">Intermediate Dev</text>
+ <text x="55" y="97" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" font-weight="bold" fill="#38bdae">17pt</text>
+ <rect x="15" y="101" rx="1" width="80" height="3.2" opacity=".3" fill="#00aeff"/>
+ <rect x="15" y="101" rx="1" width="68.57" height="3.2" fill="#00aeff"/>
+ </g>
+<g transform="translate(122 122)" data-trophy-card="reviews" data-rank="B">
+ <rect x=".5" y=".5" rx="4.5" width="109" height="109" fill="none" stroke="none"/>
+ <text x="55" y="18" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#70a5fd">Reviews</text>
+ 
+ <svg x="28" y="20" width="100" height="100" viewBox="0 0 15 17"><defs><linearGradient id="rank-reviews" gradientTransform="rotate(45)"><stop offset="0%" stop-color="#8be9fd"/><stop offset="100%" stop-color="#8be9fd"/></linearGradient></defs><g fill="url(#rank-reviews)"><path d="M7 10h2v4H7v-4z"/><path d="M10 11c0 .552-.895 1-2 1s-2-.448-2-1 .895-1 2-1 2 .448 2 1z"/><path fill-rule="evenodd" d="M12.5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0zm-6-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0z"/><path d="M3 1h10c-.495 3.467-.5 10-5 10S3.495 4.467 3 1zm0 15a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1H3zm2-1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1H5z"/></g><circle cx="8" cy="6" r="4" fill="#bf91f3"/><text x="6" y="8" font-family="Courier,Monospace" font-size="7" fill="#0d1117">B</text></svg>
+ 
+ <text x="55" y="85" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#38bdae">Intermediate Reviewer</text>
+ <text x="55" y="97" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" font-weight="bold" fill="#38bdae">3pt</text>
+ <rect x="15" y="101" rx="1" width="80" height="3.2" opacity=".3" fill="#00aeff"/>
+ <rect x="15" y="101" rx="1" width="0" height="3.2" fill="#00aeff"/>
+ </g>
+<g transform="translate(244 122)" data-trophy-card="followers" data-rank="C">
+ <rect x=".5" y=".5" rx="4.5" width="109" height="109" fill="none" stroke="none"/>
+ <text x="55" y="18" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#70a5fd">Followers</text>
+ 
+ <svg x="28" y="20" width="100" height="100" viewBox="0 0 15 17"><defs><linearGradient id="rank-followers" gradientTransform="rotate(45)"><stop offset="0%" stop-color="#5c75c3"/><stop offset="100%" stop-color="#6272a4"/></linearGradient></defs><g fill="url(#rank-followers)"><path d="M7 10h2v4H7v-4z"/><path d="M10 11c0 .552-.895 1-2 1s-2-.448-2-1 .895-1 2-1 2 .448 2 1z"/><path fill-rule="evenodd" d="M12.5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0zm-6-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0z"/><path d="M3 1h10c-.495 3.467-.5 10-5 10S3.495 4.467 3 1zm0 15a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1H3zm2-1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1H5z"/></g><circle cx="8" cy="6" r="4" fill="#bf91f3"/><text x="6" y="8" font-family="Courier,Monospace" font-size="7" fill="#0d1117">C</text></svg>
+ 
+ <text x="55" y="85" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#38bdae">First Friend</text>
+ <text x="55" y="97" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" font-weight="bold" fill="#38bdae">5pt</text>
+ <rect x="15" y="101" rx="1" width="80" height="3.2" opacity=".3" fill="#00aeff"/>
+ <rect x="15" y="101" rx="1" width="35.56" height="3.2" fill="#00aeff"/>
+ </g>
+<g transform="translate(366 122)" data-trophy-card="fork-magnet" data-rank="B">
+ <rect x=".5" y=".5" rx="4.5" width="109" height="109" fill="none" stroke="none"/>
+ <text x="55" y="18" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#70a5fd">Forks</text>
+ 
+ <svg x="28" y="20" width="100" height="100" viewBox="0 0 15 17"><defs><linearGradient id="rank-fork-magnet" gradientTransform="rotate(45)"><stop offset="0%" stop-color="#8be9fd"/><stop offset="100%" stop-color="#8be9fd"/></linearGradient></defs><g fill="url(#rank-fork-magnet)"><path d="M7 10h2v4H7v-4z"/><path d="M10 11c0 .552-.895 1-2 1s-2-.448-2-1 .895-1 2-1 2 .448 2 1z"/><path fill-rule="evenodd" d="M12.5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0zm-6-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0z"/><path d="M3 1h10c-.495 3.467-.5 10-5 10S3.495 4.467 3 1zm0 15a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1H3zm2-1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1H5z"/></g><circle cx="8" cy="6" r="4" fill="#bf91f3"/><text x="6" y="8" font-family="Courier,Monospace" font-size="7" fill="#0d1117">B</text></svg>
+ 
+ <text x="55" y="85" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#38bdae">Fork Collector</text>
+ <text x="55" y="97" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" font-weight="bold" fill="#38bdae">18pt</text>
+ <rect x="15" y="101" rx="1" width="80" height="3.2" opacity=".3" fill="#00aeff"/>
+ <rect x="15" y="101" rx="1" width="32" height="3.2" fill="#00aeff"/>
+ </g>
+<g transform="translate(488 122)" data-trophy-card="watch-tower" data-rank="AA">
+ <rect x=".5" y=".5" rx="4.5" width="109" height="109" fill="none" stroke="none"/>
+ <text x="55" y="18" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#70a5fd">Watchers</text>
+ <g data-laurel-wreath="true" fill="#178600" stroke="#178600" stroke-width="1.5"><path d="M36 84C12 65 12 28 38 10M74 84C98 65 98 28 72 10" fill="none"/><path d="M34 70 21 61Q22 76 34 70M25 52 15 42Q15 56 25 52M24 34 20 22Q15 37 24 34M66 70 79 61Q78 76 66 70M75 52 85 42Q85 56 75 52M76 34 80 22Q85 37 76 34"/></g>
+ <svg x="28" y="20" width="100" height="100" viewBox="0 0 15 17"><defs><linearGradient id="rank-watch-tower" gradientTransform="rotate(45)"><stop offset="0%" stop-color="#2dde98"/><stop offset="100%" stop-color="#2dde98"/></linearGradient></defs><g fill="url(#rank-watch-tower)"><path d="M7 10h2v4H7v-4z"/><path d="M10 11c0 .552-.895 1-2 1s-2-.448-2-1 .895-1 2-1 2 .448 2 1z"/><path fill-rule="evenodd" d="M12.5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0zm-6-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0z"/><path d="M3 1h10c-.495 3.467-.5 10-5 10S3.495 4.467 3 1zm0 15a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1H3zm2-1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1H5z"/></g><circle cx="8" cy="6" r="4" fill="#bf91f3"/><text x="6" y="8" font-family="Courier,Monospace" font-size="7" fill="#0d1117">A</text></svg>
+ <svg x="68" y="35" width="65" height="65" viewBox="0 0 15 17"><g fill="url(#rank-a)"><path d="M7 10h2v4H7v-4z"/><path d="M10 11c0 .552-.895 1-2 1s-2-.448-2-1 .895-1 2-1 2 .448 2 1z"/><path fill-rule="evenodd" d="M12.5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0zm-6-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0z"/><path d="M3 1h10c-.495 3.467-.5 10-5 10S3.495 4.467 3 1zm0 15a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1H3zm2-1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1H5z"/></g><circle cx="8" cy="6" r="4" fill="#bf91f3"/><text x="6" y="8" font-family="Courier,Monospace" font-size="7" fill="#0d1117">A</text></svg>
+ <text x="55" y="85" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#38bdae">Popular Project</text>
+ <text x="55" y="97" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" font-weight="bold" fill="#38bdae">68pt</text>
+ <rect x="15" y="101" rx="1" width="80" height="3.2" opacity=".3" fill="#00aeff"/>
+ <rect x="15" y="101" rx="1" width="28.8" height="3.2" fill="#00aeff"/>
+ </g>
+<g transform="translate(610 122)" data-trophy-card="lines-added" data-rank="C">
+ <rect x=".5" y=".5" rx="4.5" width="109" height="109" fill="none" stroke="none"/>
+ <text x="55" y="18" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="bold" fill="#70a5fd">Lines Added</text>
+ 
+ <svg x="28" y="20" width="100" height="100" viewBox="0 0 15 17"><defs><linearGradient id="rank-lines-added" gradientTransform="rotate(45)"><stop offset="0%" stop-color="#5c75c3"/><stop offset="100%" stop-color="#6272a4"/></linearGradient></defs><g fill="url(#rank-lines-added)"><path d="M7 10h2v4H7v-4z"/><path d="M10 11c0 .552-.895 1-2 1s-2-.448-2-1 .895-1 2-1 2 .448 2 1z"/><path fill-rule="evenodd" d="M12.5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0zm-6-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0z"/><path d="M3 1h10c-.495 3.467-.5 10-5 10S3.495 4.467 3 1zm0 15a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1H3zm2-1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1H5z"/></g><circle cx="8" cy="6" r="4" fill="#bf91f3"/><text x="6" y="8" font-family="Courier,Monospace" font-size="7" fill="#0d1117">C</text></svg>
+ 
+ <text x="55" y="85" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#38bdae">First Lines</text>
+ <text x="55" y="97" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="10" font-weight="bold" fill="#38bdae">62.4kpt</text>
+ <rect x="15" y="101" rx="1" width="80" height="3.2" opacity=".3" fill="#00aeff"/>
+ <rect x="15" y="101" rx="1" width="6.61" height="3.2" fill="#00aeff"/>
+ </g>
 </svg>
