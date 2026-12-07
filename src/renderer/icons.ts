@@ -15,7 +15,7 @@ const SYMBOLS: Record<AchievementDefinition["icon"], string> = {
   languages: '<path d="M10 16h26M23 10v6c0 13-7 21-15 25m4-18c4 6 10 11 17 14M39 46l8-22 8 22m-13-7h10"/>',
   "git-fork": '<circle cx="16" cy="15" r="5"/><circle cx="42" cy="15" r="5"/><circle cx="29" cy="43" r="5"/><path d="M16 20v5a8 8 0 0 0 8 8h5m13-13v5a8 8 0 0 1-8 8h-5M29 33v5"/>',
   eye: '<path d="M5 29s9-16 24-16 24 16 24 16-9 16-24 16S5 29 5 29Z"/><circle cx="29" cy="29" r="8"/><circle cx="29" cy="29" r="2" fill="#c0caf5" stroke="none"/>',
-  crown: '<path d="m7 18 12 10 10-17 10 17 12-10-5 27H12L7 18Z"/><path d="M15 51h28"/>',
+  "lines-added": '<path d="M9 15h40M9 27h32M9 39h40M9 51h25"/><path d="m41 35 8 4-8 4"/>',
 };
 
 /**
@@ -27,7 +27,7 @@ export function iconMarkup(
   accentColor: string,
   tierColor: string,
   size = 68,
-  rankLetter = "B",
+  rankLetter = "-",
 ): string {
   const symbol = SYMBOLS[icon];
   const id = icon.replace(/[^a-z0-9-]/gi, "");
@@ -74,7 +74,7 @@ export function iconMarkup(
 
       <circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="${tierColor}" stroke-width="2.2" data-rank-medallion="true"/>
       <circle cx="50" cy="41" r="11.7" fill="none" stroke="#ffffff" stroke-opacity=".46" stroke-width=".8"/>
-      <text x="50" y="46.2" text-anchor="middle" fill="#1a1b27" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15.5" font-weight="800">${rankLetter}</text>
+      <text x="50" y="46.2" text-anchor="middle" fill="#1a1b27" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="${rankLetter.length > 1 ? 11.5 : 15.5}" font-weight="800">${rankLetter}</text>
       <path d="M50 10L52.4 15.3L58 17.5L52.4 19.7L50 25L47.6 19.7L42 17.5L47.6 15.3Z" fill="${tierColor}" stroke="none"/>
       <path d="M80 55L82 59L86 61L82 63L80 67L78 63L74 61L78 59Z" fill="${accentColor}" stroke="none" opacity=".9"/>
       <path d="M50 88L55 93L50 98L45 93Z" fill="${tierColor}" stroke="#1a1b27" stroke-width="1.8" data-tier-jewel="true"/>
