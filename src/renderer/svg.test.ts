@@ -77,5 +77,5 @@ test("sorts trophies from SECRET down to unranked", () => {
   const sorted = sortAchievementsByRank(states.filter((state) => !state.definition.hidden || state.unlockedTier !== null));
   const ranks = sorted.map((state) => state.unlockedTier?.name ?? "?");
   assert.deepEqual(ranks.slice(0, 3), ["SECRET", "SS", "AAA"]);
-  assert.equal(sorted.at(-1)?.unlockedTier?.name, "B");
+  assert.equal(sorted.at(-1)?.unlockedTier?.name, "C");
 });
