@@ -1,45 +1,40 @@
 # Tokyo Night Trophies
 
-A self-hosted GitHub profile achievements board. It collects activity and repository statistics through the GitHub GraphQL API and renders **12 animated SVG trophies** in a compact six-column grid.
+A self-hosted GitHub profile trophy board for **PotatoHakers**. It follows the original [GitHub Profile Trophy](https://github.com/soulteary/github-profile-trophy) layout and achievement rules, rendered on an opaque Tokyo Night background.
 
 ## Preview
 
-![Animated Tokyo Night trophies](https://raw.githubusercontent.com/PotatoHakers/GitHubTrophies/feature/trophy-individual-colors-clean-ranks/dist/trophies-preview.svg)
+![Tokyo Night trophy board](https://raw.githubusercontent.com/PotatoHakers/GitHubTrophies/feature/source-faithful-trophies-tokyo-night/dist/trophies-preview.svg)
 
-## The 12 trophies
+## Trophy logic
 
-| Trophy | What it tracks |
+The seven original public trophies are **Stars, Commits, Followers, Issues, PullRequest, Repositories, and Reviews**. Their thresholds and rank messages follow the original generator. **Experience** is also visible and uses account age in 100-day units.
+
+Three additional trophies extend the collection:
+
+| Trophy | Metric |
 | --- | --- |
-| **MultiLanguage** | Distinct programming languages across owned repositories |
-| **Repositories** | Owned repositories, excluding forks |
-| **Commits** | Commit contributions in the last 365 days |
-| **PullRequest** | Pull request contributions in the last 365 days |
-| **Issues** | Issue contributions in the last 365 days |
-| **Stars** | Stars earned across owned repositories |
-| **Experience** | Days since the GitHub account was created |
-| **Reviews** | Pull request reviews in the last 365 days |
-| **Followers** | People following the GitHub profile |
 | **Forks** | Total forks across owned repositories |
 | **Watchers** | Total watchers across owned repositories |
-| **Lines Added** | Lines added by this account in commits across owned repositories |
+| **Lines Added** | Contributor-statistics line additions for the profile account |
 
-## Design
+The original secret achievements are retained and appear only when unlocked: **MultiLanguage** (10+ languages), **AllSuperRank** (all seven original public trophies have S rank or higher), **LongTimeUser** (10+ years), **AncientUser** (account created by 2010), **OGUser** (account created by 2008), **Joined2020**, and **Organizations** (3+ organizations).
 
-The Lines Added trophy sums GitHub contributor-statistics additions for the profile account across owned repositories. This measures cumulative added lines, not the current size of the codebase. It includes additions to tracked text and documentation files too, so it is not a source-code-only LOC count. GitHub excludes merge commits and empty commits, and reports zero additions/deletions for repositories with 10,000 or more commits.
+### Rank system
 
-The trophy layout follows the profile reference: six compact trophies per row, a title above each cup, a rank letter (D, C, B, A, S, or S+) in the cup, a short achievement title, the metric value, and an animated progress bar. The cup has no diamond or star rank ornaments: the letter is the only rank mark. Laurel wreaths appear from rank A upward; locked, D, C, and B cups have no wreath. Every achievement has its own distinct accent colour from the Tokyo Night palette, consistently applied to its cup, wreath (when present), card accent, and progress bar. The styling uses Tokyo Night panels, blue headings, teal labels, and an Inter/Segoe UI sans-serif font.
+Ranks follow the source project exactly: `SECRET`, `SSS`, `SS`, `S`, `AAA`, `AA`, `A`, `B`, `C`, and unranked. Cards sort from the highest rank down. The trophy cup displays the first rank letter; repeated ranks add small cups (AA/SS show one, AAA/SSS show two). A and S ranks use laurel wreaths, and SECRET uses a three-colour gradient. Progress bars show progress from the current threshold to the next one.
 
-Ranks: Locked (–), D, C, B, A, S, and S+. Trophies are sorted automatically from the highest earned rank to the lowest.
+The original thresholds are preserved for the seven base trophies and Experience. The three additions use the same rank ladder; **Lines Added** thresholds are 50,000, 200,000, 500,000, 1,000,000, 5,000,000, 10,000,000, 20,000,000, and 50,000,000 lines.
 
-The **Lines Added** thresholds are: D — 50,000; C — 200,000; B — 500,000; A — 1,000,000; S — 5,000,000; S+ — 10,000,000. Below 50,000 lines, the trophy remains unranked.
+## Data collection
 
-## Stack
+- Commits include public and restricted contribution counts in GitHub's contribution collection.
+- Pull requests and issues use the account's lifetime authored totals.
+- Stars, repositories, forks, watchers, and language totals aggregate across owned repositories, including forks.
+- Experience and account-era secret achievements use the earliest date between account creation and owned-repository creation, matching the source generator.
+- Lines Added sums weekly additions for the profile account from each owned repository's contributor statistics. GitHub may temporarily return a processing response while calculating these statistics.
 
-- Node.js 24+
-- TypeScript
-- GitHub GraphQL API with repository pagination
-- Animated SVG using SMIL (no JavaScript or GIF)
-- GitHub Actions for CI and daily generation
+The generated board is a 6-column SVG grid with 110px trophies and 12px gutters. The card geometry, trophy cup, labels, point formatting, rank colours, laurel, mini-cups, sorting, and progress behaviour mirror the reference; the background uses Tokyo Night `#1a1b27`.
 
 ## Run locally
 
@@ -51,7 +46,7 @@ npm run build
 npm run generate:sample
 ```
 
-To fetch live data, create a GitHub personal access token with `read:user` permission. Copy `.env.example` to `.env`, then fill in `GITHUB_TOKEN` and `GITHUB_LOGIN`.
+To fetch live data, create a GitHub personal access token with access to profile and repository statistics. Copy `.env.example` to `.env`, then set `GITHUB_TOKEN` and `GITHUB_LOGIN`.
 
 ```bash
 npm run generate
@@ -62,7 +57,7 @@ Never commit `.env` or paste a personal access token into source files.
 ## GitHub Actions setup
 
 1. Add a repository secret named `PROFILE_STATS_TOKEN` under **Settings → Secrets and variables → Actions**.
-2. Give the token `read:user` permission.
+2. Give the token the required read access to profile and repository data.
 3. Under **Settings → Actions → General → Workflow permissions**, enable **Read and write permissions**.
 4. Run **Actions → Generate Tokyo Night Trophies** once. After that, generation runs daily.
 
@@ -76,7 +71,7 @@ Never commit `.env` or paste a personal access token into source files.
 
 ## Configure trophies
 
-Edit `src/config/achievements.ts` to change trophy names, colours, and tier thresholds. Edit `src/renderer/icons.ts` to refine the vector cup artwork, `src/config/theme.ts` to adjust the Tokyo Night palette, and `src/api/github.ts` to extend the collected statistics.
+Edit `src/config/achievements.ts` to configure trophy names, thresholds, and unlock conditions. Edit `src/renderer/icons.ts` to refine the cup artwork and `src/config/theme.ts` to adjust Tokyo Night colours.
 
 ## License
 
