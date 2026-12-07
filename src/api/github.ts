@@ -11,8 +11,7 @@ interface ContributionDay {
 
 interface ContributionCollection {
   totalCommitContributions: number;
-  totalPullRequestContributions: number;
-  totalIssueContributions: number;
+  restrictedContributionsCount: number;
   totalPullRequestReviewContributions: number;
   contributionCalendar: {
     totalContributions: number;
@@ -25,6 +24,7 @@ interface RepositoryNode {
   stargazerCount: number;
   forkCount: number;
   watchers: { totalCount: number };
+  createdAt?: string;
   languages: {
     edges: Array<{ size: number; node: { name: string } }>;
   };
@@ -44,6 +44,9 @@ interface GraphQLUser {
   name: string | null;
   createdAt?: string;
   followers?: { totalCount: number };
+  pullRequests?: { totalCount: number };
+  openIssues?: { totalCount: number };
+  closedIssues?: { totalCount: number };
   contributionsCollection?: ContributionCollection;
   repositories?: RepositoryConnection;
 }
@@ -73,10 +76,12 @@ const STATS_QUERY = `
       followers {
         totalCount
       }
+      pullRequests(first: 1) { totalCount }
+      openIssues: issues(states: OPEN) { totalCount }
+      closedIssues: issues(states: CLOSED) { totalCount }
       contributionsCollection(from: $from, to: $to) {
         totalCommitContributions
-        totalPullRequestContributions
-        totalIssueContributions
+        restrictedContributionsCount
         totalPullRequestReviewContributions
         contributionCalendar {
           totalContributions
@@ -96,6 +101,7 @@ const STATS_QUERY = `
         }
         nodes {
           name
+          createdAt
           stargazerCount
           forkCount
           watchers(first: 1) { totalCount }
@@ -138,6 +144,23 @@ const REPOSITORIES_QUERY = `
   }
 `;
 
+
+/** Match the reference trophy: use the earlier of account creation and first owned repository. */
+export function calculateAccountAgeDays(
+  createdAt: string,
+  repositoryCreatedAt: Array<string | undefined>,
+  now: Date,
+): number {
+  let earliest = new Date(createdAt);
+  for (const timestamp of repositoryCreatedAt) {
+    if (!timestamp) continue;
+    const candidate = new Date(timestamp);
+    if (Number.isFinite(candidate.getTime()) && candidate.getTime() < earliest.getTime()) {
+      earliest = candidate;
+    }
+  }
+  return Math.max(0, Math.floor((now.getTime() - earliest.getTime()) / 86_400_000));
+}
 
 /** Sum GitHub's weekly line additions for one contributor across repositories. */
 export function sumContributorLinesAdded(entries: ContributorStatsEntry[], login: string): number {
@@ -254,8 +277,14 @@ export async function fetchGithubStats(login: string, token: string): Promise<Gi
   const initialRepositories = user.repositories;
   const createdAt = user.createdAt ? new Date(user.createdAt) : null;
   const followers = user.followers?.totalCount;
+  const pullRequests = user.pullRequests?.totalCount;
+  const openIssues = user.openIssues?.totalCount;
+  const closedIssues = user.closedIssues?.totalCount;
 
-  if (!collection || !initialRepositories || !createdAt || !Number.isFinite(createdAt.getTime()) || followers === undefined) {
+  if (
+    !collection || !initialRepositories || !createdAt || !Number.isFinite(createdAt.getTime()) ||
+    followers === undefined || pullRequests === undefined || openIssues === undefined || closedIssues === undefined
+  ) {
     throw new Error("GitHub returned an incomplete profile response.");
   }
 
@@ -322,9 +351,9 @@ export async function fetchGithubStats(login: string, token: string): Promise<Gi
     generatedAt: new Date().toISOString(),
     periodStart: start.toISOString().slice(0, 10),
     periodEnd: end.toISOString().slice(0, 10),
-    commits: collection.totalCommitContributions,
-    pullRequests: collection.totalPullRequestContributions,
-    issues: collection.totalIssueContributions,
+    commits: collection.totalCommitContributions + collection.restrictedContributionsCount,
+    pullRequests,
+    issues: openIssues + closedIssues,
     reviews: collection.totalPullRequestReviewContributions,
     stars,
     repositories: initialRepositories.totalCount,
@@ -333,7 +362,11 @@ export async function fetchGithubStats(login: string, token: string): Promise<Gi
     currentStreak: streaks.currentStreak,
     longestStreak: streaks.longestStreak,
     followers,
-    accountAgeDays: Math.max(0, Math.floor((end.getTime() - createdAt.getTime()) / 86_400_000)),
+    accountAgeDays: calculateAccountAgeDays(
+      user.createdAt as string,
+      repositories.map((repository) => repository.createdAt),
+      end,
+    ),
     forks,
     watchers,
     linesAdded,
