@@ -1,3 +1,5 @@
+export type TrophyRank = "SECRET" | "SSS" | "SS" | "S" | "AAA" | "AA" | "A" | "B" | "C";
+
 export type MetricKey =
   | "commits"
   | "pullRequests"
@@ -6,14 +8,20 @@ export type MetricKey =
   | "stars"
   | "repositories"
   | "uniqueLanguages"
-  | "longestStreak"
-  | "currentStreak"
-  | "contributions"
   | "followers"
   | "accountAgeDays"
+  | "accountAgeYears"
+  | "accountAgeHundredDays"
+  | "organizations"
+  | "ancientAccount"
+  | "joined2020"
+  | "ogAccount"
   | "forks"
   | "watchers"
-  | "linesAdded";
+  | "linesAdded"
+  | "contributions"
+  | "longestStreak"
+  | "currentStreak";
 
 export interface LanguageStat {
   name: string;
@@ -39,6 +47,12 @@ export interface GithubStats {
   longestStreak: number;
   followers: number;
   accountAgeDays: number;
+  accountAgeYears: number;
+  accountAgeHundredDays: number;
+  organizations: number;
+  ancientAccount: number;
+  joined2020: number;
+  ogAccount: number;
   forks: number;
   watchers: number;
   linesAdded: number;
@@ -46,10 +60,9 @@ export interface GithubStats {
 }
 
 export interface AchievementTier {
-  name: string;
+  name: TrophyRank;
   requirement: number;
-  rarity: "common" | "rare" | "epic" | "legendary" | "mythic" | "transcendent";
-  color: string;
+  message: string;
 }
 
 export interface AchievementDefinition {
@@ -58,9 +71,10 @@ export interface AchievementDefinition {
   subtitle?: string;
   metric: MetricKey;
   icon: "code" | "pull-request" | "review" | "star" | "globe" | "flame" | "activity" | "repository" | "issue" | "languages" | "streak" | "followers" | "git-fork" | "eye" | "lines-added";
-  accentColor: string;
-  valueSuffix?: string;
   tiers: AchievementTier[];
+  hidden?: boolean;
+  base?: boolean;
+  special?: "all-super-rank";
 }
 
 export interface AchievementState {
