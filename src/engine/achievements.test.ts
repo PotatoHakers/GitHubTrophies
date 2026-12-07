@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { evaluateAchievements } from "./achievements.js";
+import { abridgeScore, evaluateAchievements } from "./achievements.js";
 import { calculateStreaks } from "./streaks.js";
 import type { AchievementDefinition, GithubStats } from "../types.js";
 
@@ -21,7 +21,7 @@ const baseStats: GithubStats = {
   currentStreak: 0,
   longestStreak: 0,
   followers: 0,
-  accountAgeDays: 0,
+  accountAgeDays: 1_460,
   forks: 0,
   watchers: 0,
   linesAdded: 0,
@@ -30,21 +30,49 @@ const baseStats: GithubStats = {
 
 const definitions: AchievementDefinition[] = [{
   id: "commits",
-  title: "Commit Forge",
+  title: "Commits",
   metric: "commits",
-  icon: "code",
-  accentColor: "#7aa2f7",
   tiers: [
-    { name: "Bronze", requirement: 100, rarity: "common", color: "#e0af68" },
-    { name: "Silver", requirement: 500, rarity: "rare", color: "#7dcfff" },
+    { name: "C", requirement: 100, message: "First Commit" },
+    { name: "B", requirement: 500, message: "Middle Committer" },
   ],
 }];
 
-test("unlocks the highest earned tier and calculates progress to the next", () => {
+test("unlocks the highest earned rank and calculates progress to the next", () => {
   const [result] = evaluateAchievements(baseStats, definitions);
-  assert.equal(result?.unlockedTier?.name, "Bronze");
-  assert.equal(result?.nextTier?.name, "Silver");
+  assert.equal(result?.unlockedTier?.name, "C");
+  assert.equal(result?.nextTier?.name, "B");
   assert.equal(result?.progress, 25 / 400);
+  assert.equal(result?.unlockedTier?.message, "First Commit");
+});
+
+test("keeps progress empty before the first rank and full at maximum rank", () => {
+  const [locked] = evaluateAchievements({ ...baseStats, commits: 50 }, definitions);
+  const [maxed] = evaluateAchievements({ ...baseStats, commits: 500 }, definitions);
+  assert.equal(locked?.progress, 0);
+  assert.equal(maxed?.progress, 1);
+});
+
+test("formats score labels like the reference trophy", () => {
+  assert.equal(abridgeScore(0), "0pt");
+  assert.equal(abridgeScore(13), "13pt");
+  assert.equal(abridgeScore(1_000), "1.0kpt");
+  assert.equal(abridgeScore(62_400), "62.4kpt");
+});
+
+test("experience is evaluated in 100-day units", () => {
+  const [experience] = evaluateAchievements(baseStats, [{
+    id: "experience",
+    title: "Experience",
+    metric: "accountAgeDays",
+    tiers: [
+      { name: "C", requirement: 2, message: "Newbie" },
+      { name: "A", requirement: 11, message: "Intermediate Dev" },
+      { name: "AA", requirement: 18, message: "Experienced Dev" },
+    ],
+  }]);
+  assert.equal(experience?.value, 14);
+  assert.equal(experience?.unlockedTier?.name, "A");
 });
 
 test("streak calculation handles consecutive active days", () => {
