@@ -41,8 +41,8 @@ function rankPalette(rank: TrophyRank): { base: string; shadow: string; text: st
   return { base: T.defaultRankBase, shadow: T.defaultRankShadow, text: T.defaultRankText, gradient: `<stop offset="0%" stop-color="${T.defaultRankBase}"/><stop offset="50%" stop-color="${T.defaultRankBase}"/><stop offset="100%" stop-color="${T.defaultRankShadow}"/>`, laurel: false };
 }
 
-function cupSvg(iconId: string, rank: TrophyRank, color: string, textColor: string): string {
-  const firstLetter = rank.charAt(0);
+function cupSvg(iconId: string, rank: TrophyRank | "?", color: string, textColor: string): string {
+  const firstLetter = rank === "?" ? "?" : rank.charAt(0);
   return `
     <svg x="28" y="20" width="100" height="100" viewBox="0 0 15 17" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -78,14 +78,14 @@ export function iconMarkup(
   size = 110,
 ): string {
   const safeId = icon.replace(/[^a-z0-9-]/gi, "");
-  const knownRank = rank === "?" ? "C" : rank;
-  const palette = rank === "?" ? rankPalette("C") : rankPalette(knownRank);
-  const wreath = palette.laurel ? LAUREL_WREATH.replaceAll("currentColor", T.laurel) : "";
+  const visualRank = rank === "?" ? "C" : rank;
+  const palette = rankPalette(visualRank);
+  const wreath = rank !== "?" && palette.laurel ? LAUREL_WREATH.replaceAll("currentColor", T.laurel) : "";
   return `
     <svg width="${size}" height="${size}" viewBox="0 0 110 110" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" data-rank="${rank}">
       ${wreath}
-      ${miniCups(knownRank, palette.text)}
-      ${cupSvg(safeId, knownRank, palette.base, palette.text)}
+      ${rank === "?" ? "" : miniCups(visualRank, palette.text)}
+      ${cupSvg(safeId, rank, palette.base, palette.text)}
     </svg>
   `;
 }
