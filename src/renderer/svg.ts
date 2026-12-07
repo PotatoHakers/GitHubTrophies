@@ -65,9 +65,9 @@ function cardMarkup(state: AchievementState, index: number): string {
     <svg x="${x}" y="${y}" width="${PANEL_SIZE}" height="${PANEL_SIZE}" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg" data-trophy-card="${escapeXml(id)}" data-rank="${rank}">
       <rect x="0.5" y="0.5" rx="4.5" width="109" height="109" stroke="#e1e4e8" fill="${C.background}" stroke-opacity="0" fill-opacity="0"/>
       ${icon}
-      <text x="50%" y="18" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-weight="bold" font-size="13" fill="${C.blue}">${escapeXml(state.definition.title)}</text>
-      <text x="50%" y="85" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-weight="bold" font-size="10.5" fill="${C.teal}">${escapeXml(message)}</text>
-      <text x="50%" y="97" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-weight="bold" font-size="10" fill="${C.teal}">${score}</text>
+      <text x="50%" y="18" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji" font-weight="bold" font-size="13" fill="${C.blue}">${escapeXml(state.definition.title)}</text>
+      <text x="50%" y="85" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji" font-weight="bold" font-size="10.5" fill="${C.teal}">${escapeXml(message)}</text>
+      <text x="50%" y="97" text-anchor="middle" font-family="Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji" font-weight="bold" font-size="10" fill="${C.teal}">${score}</text>
       ${renderProgressBar(id, state.progress)}
     </svg>
   `;
