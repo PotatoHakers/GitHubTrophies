@@ -29,7 +29,7 @@ test("uses the earlier account or owned-repository creation date for experience"
   const now = new Date("2026-12-07T00:00:00.000Z");
   const accountCreated = "2022-01-01T00:00:00.000Z";
   const olderRepository = "2020-01-01T00:00:00.000Z";
-  assert.equal(calculateAccountAgeDays(accountCreated, [olderRepository], now), 2_527);
+  assert.equal(calculateAccountAgeDays(accountCreated, [olderRepository], now), 2_532);
 });
 
 test("ignores invalid repository dates and clamps future dates to zero", () => {
