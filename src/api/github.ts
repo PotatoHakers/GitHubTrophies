@@ -93,7 +93,7 @@ const STATS_QUERY = `
           }
         }
       }
-      repositories(ownerAffiliations: OWNER, first: 100, isFork: false) {
+      repositories(ownerAffiliations: OWNER, first: 100) {
         totalCount
         pageInfo {
           hasNextPage
@@ -105,7 +105,7 @@ const STATS_QUERY = `
           stargazerCount
           forkCount
           watchers(first: 1) { totalCount }
-          languages(first: 20, orderBy: { field: SIZE, direction: DESC }) {
+          languages(first: 3, orderBy: { field: SIZE, direction: DESC }) {
             edges {
               size
               node { name }
@@ -133,7 +133,7 @@ const REPOSITORIES_QUERY = `
           stargazerCount
           forkCount
           watchers(first: 1) { totalCount }
-          languages(first: 20, orderBy: { field: SIZE, direction: DESC }) {
+          languages(first: 3, orderBy: { field: SIZE, direction: DESC }) {
             edges {
               size
               node { name }
