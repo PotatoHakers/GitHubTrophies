@@ -135,6 +135,6 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     icon: "lines-added",
     accentColor: "#ff9e64",
     valueSuffix: "LINES",
-    tiers: tiers([100, 500, 2_000, 5_000, 15_000, 50_000]),
+    tiers: tiers([50_000, 200_000, 500_000, 1_000_000, 5_000_000, 10_000_000]),
   },
 ];
