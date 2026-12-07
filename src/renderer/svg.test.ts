@@ -2,118 +2,80 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { ACHIEVEMENTS } from "../config/achievements.js";
 import { evaluateAchievements } from "../engine/achievements.js";
-import { TOKYO_NIGHT } from "../config/theme.js";
+import { TROPHY_THEME } from "../config/theme.js";
 import { createSampleStats } from "../sample.js";
 import { renderTrophiesSvg, sortAchievementsByRank } from "./svg.js";
 import { iconMarkup } from "./icons.js";
 
-test("renders all twelve trophies with their own Tokyo Night accent colour", () => {
+test("renders the source-style trophy collection and three extra achievements", () => {
   const stats = createSampleStats();
-  const svg = renderTrophiesSvg(stats, evaluateAchievements(stats, ACHIEVEMENTS));
+  const states = evaluateAchievements(stats, ACHIEVEMENTS);
+  const svg = renderTrophiesSvg(stats, states);
+  const visible = states.filter((state) => !state.definition.hidden || state.unlockedTier !== null);
 
-  assert.equal(ACHIEVEMENTS.length, 12);
-  const trophyColors = ACHIEVEMENTS.map((item) => item.accentColor.toLowerCase());
-  assert.equal(new Set(trophyColors).size, 12, "every trophy should have a unique colour");
-
-  const tokyoNightPalette = new Set([
-    TOKYO_NIGHT.blue, TOKYO_NIGHT.cyan, TOKYO_NIGHT.purple, TOKYO_NIGHT.teal,
-    TOKYO_NIGHT.green, TOKYO_NIGHT.yellow, TOKYO_NIGHT.red, TOKYO_NIGHT.textMuted,
-    "#73daca", "#c3e88d", "#f5c2e7", "#ff9e64",
-  ]);
-  for (const color of trophyColors) {
-    assert.ok(tokyoNightPalette.has(color), `${color} should be in the Tokyo Night palette`);
-    assert.ok(svg.includes(color), `${color} should be used in the rendered SVG`);
-  }
-
-  assert.equal((svg.match(/data-trophy-card="/g) ?? []).length, 12);
-  assert.equal((svg.match(/data-trophy-cup="true"/g) ?? []).length, 12);
-  assert.equal((svg.match(/data-rank-medallion="true"/g) ?? []).length, 12);
+  assert.equal(ACHIEVEMENTS.length, 18);
+  assert.equal(visible.length, 12);
+  assert.equal((svg.match(/data-trophy-card=/g) ?? []).length, 12);
   assert.equal((svg.match(/<animate attributeName="width"/g) ?? []).length, 12);
   assert.ok(svg.includes('width="720"'));
-  assert.ok(svg.includes('height="334"'));
-  assert.ok(svg.includes('data-tokyo-night-background="true"'));
-  assert.ok(svg.includes('data-trophy-grid="six-column"'));
+  assert.ok(svg.includes('height="232"'));
+  assert.ok(svg.includes(`fill="${TROPHY_THEME.background}" data-tokyo-night-background="true"`));
 
-  for (const title of [
-    "MultiLanguage", "Repositories", "Commits", "PullRequest", "Issues", "Stars",
-    "Experience", "Reviews", "Followers", "Forks", "Watchers", "Lines Added",
-  ]) assert.ok(svg.includes(title), title + " should be rendered");
+  for (const id of [
+    "stars", "commits", "followers", "issues", "pull-request", "repositories",
+    "reviews", "experience", "fork-magnet", "watch-tower", "lines-added", "multilanguage",
+  ]) assert.ok(svg.includes(`data-trophy-card="${id}"`), id);
+
+  assert.ok(svg.includes("Rainbow Lang User"));
+  assert.ok(svg.includes("13pt"));
+  assert.ok(svg.includes("62.4kpt"));
+  assert.ok(svg.includes("18pt"));
+  assert.ok(svg.includes("68pt"));
 });
 
-test("renders actual metric values for the three new trophies", () => {
+test("keeps original hidden achievements hidden until unlocked", () => {
   const stats = createSampleStats();
-  const svg = renderTrophiesSvg(stats, evaluateAchievements(stats, ACHIEVEMENTS));
-  assert.ok(svg.includes("18 FORKS"));
-  assert.ok(svg.includes("68 WATCHERS"));
-  assert.ok(svg.includes("62,400 LINES"));
-});
-
-test("shows only rank letters in the cup medallions", () => {
-  for (const letter of ["S+", "S", "A", "B", "C", "D", "-"]) {
-    const icon = iconMarkup("git-fork", "#7dcfff", 68, letter);
-    assert.ok(icon.includes(`>${letter}</text>`), `rank ${letter} should render inside the medallion`);
-    assert.ok(!icon.includes("data-rank-emblem="), "no separate rank emblem");
-    assert.ok(!icon.includes("M50 7L54.5"), "no separate star ornament");
-    assert.ok(!icon.includes("M50 9L61 20"), "no separate diamond ornament");
-  }
-});
-
-test("uses laurel wreaths only for A, S and S+", () => {
-  for (const rank of ["-", "D", "C", "B"]) {
-    const icon = iconMarkup("git-fork", "#bb9af7", 68, rank);
-    assert.ok(!icon.includes('data-laurel-wreath="true"'), `${rank} must have no wreath`);
-  }
-  for (const rank of ["A", "S", "S+"]) {
-    const icon = iconMarkup("git-fork", "#bb9af7", 68, rank);
-    assert.ok(icon.includes('data-laurel-wreath="true"'), `${rank} must have a wreath`);
-  }
-});
-
-test("colours the whole cup and wreath with the achievement's individual accent", () => {
-  const trophyColor = "#f7768e";
-  const icon = iconMarkup("git-fork", trophyColor, 68, "A");
-  assert.ok(icon.includes(`stop-color="${trophyColor}"`));
-  assert.ok(icon.includes(`stroke="${trophyColor}"`));
-  assert.ok(icon.includes(`fill="${trophyColor}"`));
-  assert.ok(icon.includes('data-laurel-wreath="true"'));
-});
-
-test("uses the requested Lines Added thresholds from D through S+", () => {
-  const definition = ACHIEVEMENTS.find((item) => item.id === "lines-added");
-  assert.ok(definition);
-  assert.deepEqual(
-    definition.tiers.map((tier) => tier.requirement),
-    [50_000, 200_000, 500_000, 1_000_000, 5_000_000, 10_000_000],
-  );
-
-  const sample = createSampleStats();
-  const expected = [
-    [0, null],
-    [49_999, null],
-    [50_000, "Bronze"],
-    [200_000, "Silver"],
-    [500_000, "Gold"],
-    [1_000_000, "Platinum"],
-    [5_000_000, "Mythic"],
-    [10_000_000, "S+"],
-  ] as const;
-
-  for (const [linesAdded, expectedTier] of expected) {
-    const stats = { ...sample, linesAdded };
-    const state = evaluateAchievements(stats, ACHIEVEMENTS).find((item) => item.definition.id === "lines-added");
-    assert.ok(state);
-    assert.equal(state.unlockedTier?.name ?? null, expectedTier, `${linesAdded} added lines`);
-  }
-});
-
-test("sorts trophies automatically from S+ down to locked", () => {
-  const stats = { ...createSampleStats(), linesAdded: 90_000, commits: 90_000, stars: 90_000, followers: 0 };
   const states = evaluateAchievements(stats, ACHIEVEMENTS);
-  const sorted = sortAchievementsByRank(states);
-  const ranks = sorted.map((item) => item.unlockedTier?.name ?? "-");
-  const rankOrder: Record<string, number> = { "S+": 6, Mythic: 5, Platinum: 4, Gold: 3, Silver: 2, Bronze: 1, "-": 0 };
+  const svg = renderTrophiesSvg(stats, states);
 
-  assert.equal(ranks[0], "S+");
-  assert.deepEqual(ranks, [...ranks].sort((a, b) => (rankOrder[b] ?? 0) - (rankOrder[a] ?? 0)));
-  assert.equal(sorted.at(-1)?.unlockedTier, null);
+  for (const id of ["all-super-rank", "long-time-user", "ancient-user", "og-user", "joined-2020", "organizations"]) {
+    assert.ok(!svg.includes(`data-trophy-card="${id}"`), `${id} should remain hidden`);
+  }
+  assert.ok(svg.includes('data-trophy-card="multilanguage"'));
+});
+
+test("uses the original rank decorations: letter, mini cups and A/S laurels", () => {
+  for (const rank of ["C", "B"]) {
+    const icon = iconMarkup("star", rank as "C" | "B");
+    assert.ok(!icon.includes('data-laurel-wreath="true"'));
+    assert.ok(!icon.includes("data-mini-rank-cup="));
+  }
+  for (const rank of ["A", "AA", "AAA", "S", "SS", "SSS"]) {
+    const icon = iconMarkup("star", rank as "A" | "AA" | "AAA" | "S" | "SS" | "SSS");
+    assert.ok(icon.includes('data-laurel-wreath="true"'), `${rank} has laurel`);
+    assert.equal((icon.match(/data-mini-rank-cup=/g) ?? []).length, rank.length - 1);
+  }
+  const secret = iconMarkup("globe", "SECRET");
+  assert.ok(secret.includes("#ff5555"));
+  assert.ok(secret.includes("#ff79c6"));
+  assert.ok(secret.includes("#388bfd"));
+  const unknown = iconMarkup("star", "?");
+  assert.ok(unknown.includes(">?</text>"));
+  assert.ok(!unknown.includes('data-laurel-wreath="true"'));
+});
+
+test("matches original trophy score thresholds and custom lines-added extension", () => {
+  const byId = (id: string) => ACHIEVEMENTS.find((item) => item.id === id);
+  assert.deepEqual(byId("stars")?.tiers.map((tier) => tier.requirement), [1, 10, 30, 50, 100, 200, 700, 2000]);
+  assert.deepEqual(byId("commits")?.tiers.map((tier) => tier.requirement), [1, 10, 100, 200, 500, 1000, 2000, 4000]);
+  assert.deepEqual(byId("experience")?.tiers.map((tier) => tier.requirement), [2, 6, 11, 18, 28, 40, 55, 70]);
+  assert.deepEqual(byId("lines-added")?.tiers.map((tier) => tier.requirement), [50_000, 200_000, 500_000, 1_000_000, 5_000_000, 10_000_000, 20_000_000, 50_000_000]);
+});
+
+test("sorts trophies from SECRET down to unranked", () => {
+  const states = evaluateAchievements(createSampleStats(), ACHIEVEMENTS);
+  const sorted = sortAchievementsByRank(states.filter((state) => !state.definition.hidden || state.unlockedTier !== null));
+  const ranks = sorted.map((state) => state.unlockedTier?.name ?? "?");
+  assert.deepEqual(ranks.slice(0, 3), ["SECRET", "SS", "AAA"]);
+  assert.equal(sorted.at(-1)?.unlockedTier?.name, "B");
 });
