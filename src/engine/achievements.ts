@@ -1,4 +1,4 @@
-import type { AchievementDefinition, AchievementState, GithubStats, MetricKey, TrophyRank } from "../types.js";
+import type { AchievementDefinition, AchievementState, AchievementTier, GithubStats, MetricKey, TrophyRank } from "../types.js";
 
 export const RANK_ORDER: TrophyRank[] = ["SECRET", "SSS", "SS", "S", "AAA", "AA", "A", "B", "C"];
 
@@ -16,7 +16,7 @@ function evaluateOne(
     : metricValue(stats, definition.metric);
 
   const unlockedTier = [...definition.tiers].reverse().find((tier) => value >= tier.requirement) ?? null;
-  let nextTier = null;
+  let nextTier: AchievementTier | null = null;
   let progress = 0;
 
   if (unlockedTier) {
