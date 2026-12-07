@@ -48,6 +48,19 @@ test("matches the reference card values, messages and rank sorting", () => {
   assert.ok(svg.includes(">62.4kpt</text>"));
 });
 
+test("uses the existing thresholds for the three added trophies", () => {
+  const expected = new Map([
+    ["fork-magnet", [1, 5, 15, 30, 75, 150]],
+    ["watch-tower", [5, 15, 30, 75, 150, 300]],
+    ["lines-added", [50_000, 200_000, 500_000, 1_000_000, 5_000_000, 10_000_000]],
+  ]);
+  for (const [id, thresholds] of expected) {
+    const definition = ACHIEVEMENTS.find((item) => item.id === id);
+    assert.ok(definition);
+    assert.deepEqual(definition.tiers.map((tier) => tier.requirement), thresholds);
+  }
+});
+
 test("hides the secret MultiLanguage trophy until its threshold is reached", () => {
   const stats = { ...createSampleStats(), uniqueLanguages: 9 };
   const svg = renderTrophiesSvg(stats, evaluateAchievements(stats, ACHIEVEMENTS));
