@@ -1,140 +1,123 @@
 import type { AchievementDefinition } from "../types.js";
-import { TIER_COLORS } from "./theme.js";
 
-function tiers(requirements: [number, number, number, number, number, number]): AchievementDefinition["tiers"] {
-  return [
-    { name: "Bronze", requirement: requirements[0], rarity: "common", color: TIER_COLORS.bronze },
-    { name: "Silver", requirement: requirements[1], rarity: "rare", color: TIER_COLORS.silver },
-    { name: "Gold", requirement: requirements[2], rarity: "epic", color: TIER_COLORS.gold },
-    { name: "Platinum", requirement: requirements[3], rarity: "legendary", color: TIER_COLORS.platinum },
-    { name: "Mythic", requirement: requirements[4], rarity: "mythic", color: TIER_COLORS.mythic },
-    { name: "S+", requirement: requirements[5], rarity: "transcendent", color: TIER_COLORS.transcendent },
-  ];
-}
+/** Thresholds are ordered C, B, A, AA, AAA, S, SS, SSS, as in the reference generator. */
+const standardTiers = (
+  thresholds: [number, number, number, number, number, number, number, number],
+  messages: [string, string, string, string, string, string, string, string],
+): AchievementDefinition["tiers"] => {
+  const names = ["C", "B", "A", "AA", "AAA", "S", "SS", "SSS"];
+  return names.map((name, index) => ({
+    name,
+    requirement: thresholds[index],
+    message: messages[index],
+  }));
+};
 
-/**
- * Nine core trophies follow the reference profile SVG. Three new repository
- * trophies extend that collection with forks, watchers, and total lines added.
- */
 export const ACHIEVEMENTS: AchievementDefinition[] = [
   {
     id: "multilanguage",
     title: "MultiLanguage",
-    subtitle: "Rainbow Lang User",
     metric: "uniqueLanguages",
-    icon: "globe",
-    accentColor: "#7dcfff",
-    valueSuffix: "LANG",
-    tiers: tiers([2, 4, 6, 10, 15, 20]),
+    hidden: true,
+    tiers: [{ name: "SECRET", requirement: 10, message: "Rainbow Lang User" }],
   },
   {
     id: "repositories",
     title: "Repositories",
-    subtitle: "Deep Repo Creator",
     metric: "repositories",
-    icon: "repository",
-    accentColor: "#9ece6a",
-    valueSuffix: "REPOS",
-    tiers: tiers([1, 5, 10, 25, 50, 75]),
+    tiers: standardTiers(
+      [1, 10, 20, 30, 35, 40, 45, 50],
+      ["First Repository", "Middle Repo Creator", "High Repo Creator", "Hyper Repo Creator", "Ultra Repo Creator", "Super Repo Creator", "Deep Repo Creator", "God Repo Creator"],
+    ),
   },
   {
     id: "commits",
     title: "Commits",
-    subtitle: "Ultra Committer",
     metric: "commits",
-    icon: "code",
-    accentColor: "#7aa2f7",
-    valueSuffix: "COMMITS",
-    tiers: tiers([100, 250, 500, 1000, 2500, 5000]),
+    tiers: standardTiers(
+      [1, 10, 100, 200, 500, 1_000, 2_000, 4_000],
+      ["First Commit", "Middle Committer", "High Committer", "Hyper Committer", "Ultra Committer", "Super Committer", "Deep Committer", "God Committer"],
+    ),
   },
   {
     id: "pull-request",
     title: "PullRequest",
-    subtitle: "Hyper Puller",
     metric: "pullRequests",
-    icon: "pull-request",
-    accentColor: "#bb9af7",
-    valueSuffix: "PRS",
-    tiers: tiers([5, 15, 30, 60, 120, 250]),
+    tiers: standardTiers(
+      [1, 10, 20, 50, 100, 200, 500, 1_000],
+      ["First Pull", "Middle Puller", "High Puller", "Hyper Puller", "Ultra Puller", "Super Puller", "Deep Puller", "God Puller"],
+    ),
   },
   {
     id: "issues",
     title: "Issues",
-    subtitle: "High Issuer",
     metric: "issues",
-    icon: "issue",
-    accentColor: "#38bdae",
-    valueSuffix: "ISSUES",
-    tiers: tiers([1, 5, 15, 30, 60, 120]),
+    tiers: standardTiers(
+      [1, 10, 20, 50, 100, 200, 500, 1_000],
+      ["First Issue", "Middle Issuer", "High Issuer", "Hyper Issuer", "Ultra Issuer", "Super Issuer", "Deep Issuer", "God Issuer"],
+    ),
   },
   {
     id: "stars",
     title: "Stars",
-    subtitle: "You are a Star",
     metric: "stars",
-    icon: "star",
-    accentColor: "#e0af68",
-    valueSuffix: "STARS",
-    tiers: tiers([5, 15, 30, 75, 150, 300]),
+    tiers: standardTiers(
+      [1, 10, 30, 50, 100, 200, 700, 2_000],
+      ["First Star", "Middle Star", "You are a Star", "High Star", "Super Star", "Stargazer", "High Stargazer", "Super Stargazer"],
+    ),
   },
   {
     id: "experience",
     title: "Experience",
-    subtitle: "Intermediate Dev",
     metric: "accountAgeDays",
-    icon: "languages",
-    accentColor: "#a9b1d6",
-    valueSuffix: "DAYS",
-    tiers: tiers([365, 730, 1095, 1825, 2555, 3650]),
+    tiers: standardTiers(
+      [2, 6, 11, 18, 28, 40, 55, 70],
+      ["Newbie", "Junior Dev", "Intermediate Dev", "Experienced Dev", "Expert Dev", "Master Dev", "Grandmaster", "Seasoned Veteran"],
+    ),
   },
   {
     id: "reviews",
     title: "Reviews",
-    subtitle: "Intermediate Reviewer",
     metric: "reviews",
-    icon: "review",
-    accentColor: "#f7768e",
-    valueSuffix: "REVIEWS",
-    tiers: tiers([1, 5, 15, 30, 60, 120]),
+    tiers: standardTiers(
+      [1, 3, 8, 20, 30, 45, 57, 70],
+      ["New Reviewer", "Intermediate Reviewer", "Active Reviewer", "Hyper Reviewer", "Ultra Reviewer", "Super Reviewer", "Deep Reviewer", "God Reviewer"],
+    ),
   },
   {
     id: "followers",
     title: "Followers",
-    subtitle: "First Friend",
     metric: "followers",
-    icon: "followers",
-    accentColor: "#73daca",
-    valueSuffix: "FOLLOWERS",
-    tiers: tiers([1, 5, 10, 25, 50, 100]),
+    tiers: standardTiers(
+      [1, 10, 20, 50, 100, 200, 400, 1_000],
+      ["First Friend", "Many Friends", "Dynamic User", "Active User", "Famous User", "Hyper Celebrity", "Ultra Celebrity", "Super Celebrity"],
+    ),
   },
   {
     id: "fork-magnet",
     title: "Forks",
-    subtitle: "Fork Magnet",
     metric: "forks",
-    icon: "git-fork",
-    accentColor: "#c3e88d",
-    valueSuffix: "FORKS",
-    tiers: tiers([1, 5, 15, 30, 75, 150]),
+    tiers: standardTiers(
+      [1, 5, 15, 30, 75, 150, 300, 600],
+      ["First Fork", "Forker", "Fork Collector", "Fork Enthusiast", "Fork Master", "Super Forker", "Fork Legend", "Fork God"],
+    ),
   },
   {
     id: "watch-tower",
     title: "Watchers",
-    subtitle: "Watch Tower",
     metric: "watchers",
-    icon: "eye",
-    accentColor: "#f5c2e7",
-    valueSuffix: "WATCHERS",
-    tiers: tiers([5, 15, 30, 75, 150, 300]),
+    tiers: standardTiers(
+      [1, 5, 15, 30, 75, 150, 300, 600],
+      ["First Watcher", "Watchful", "Community Watch", "Watch Magnet", "Watch Leader", "Super Watcher", "Watch Celebrity", "Watch Legend"],
+    ),
   },
   {
     id: "lines-added",
     title: "Lines Added",
-    subtitle: "Code Line Writer",
     metric: "linesAdded",
-    icon: "lines-added",
-    accentColor: "#ff9e64",
-    valueSuffix: "LINES",
-    tiers: tiers([50_000, 200_000, 500_000, 1_000_000, 5_000_000, 10_000_000]),
+    tiers: standardTiers(
+      [50_000, 100_000, 200_000, 500_000, 1_000_000, 5_000_000, 10_000_000, 20_000_000],
+      ["First Lines", "Code Writer", "Active Coder", "Code Builder", "Code Architect", "Master Coder", "Code Legend", "Code God"],
+    ),
   },
 ];
