@@ -45,11 +45,6 @@ function escapeXml(value: string): string {
     .replaceAll('"', "&quot;").replaceAll("'", "&apos;");
 }
 
-function tierColor(state: AchievementState): string {
-  if (!state.unlockedTier) return C.muted;
-  return state.unlockedTier.color;
-}
-
 function rankLetter(state: AchievementState): string {
   return state.unlockedTier ? RANK_LETTERS[state.unlockedTier.name] ?? "?" : "-";
 }
@@ -58,8 +53,7 @@ function cardMarkup(state: AchievementState, index: number): string {
   const x = LEFT_MARGIN + (index % GRID_COLUMNS) * (TILE_WIDTH + COLUMN_GAP);
   const y = TOP_MARGIN + Math.floor(index / GRID_COLUMNS) * (TILE_HEIGHT + ROW_GAP);
   const accent = state.definition.accentColor;
-  const levelColor = tierColor(state);
-  const icon = iconMarkup(state.definition.icon, accent, levelColor, 68, rankLetter(state));
+  const icon = iconMarkup(state.definition.icon, accent, 68, rankLetter(state));
   const title = escapeXml(state.definition.title);
   const subtitle = escapeXml(state.definition.subtitle ?? "");
   const value = `${formatNumber(state.value)} ${state.definition.valueSuffix ?? ""}`.trim();
@@ -73,13 +67,13 @@ function cardMarkup(state: AchievementState, index: number): string {
     <g transform="translate(${x} ${y})" data-trophy-card="${state.definition.id}">
       <title>${title} — ${subtitle} — ${escapeXml(value)}</title>
       <rect width="${TILE_WIDTH}" height="${TILE_HEIGHT}" rx="9" fill="${C.surfaceRaised}" fill-opacity=".68" stroke="${C.border}" stroke-width=".9"/>
-      <rect x="10" y="1" width="88" height="1.6" rx=".8" fill="${levelColor}" opacity=".78"/>
+      <rect x="10" y="1" width="88" height="1.6" rx=".8" fill="${accent}" opacity=".78"/>
       <text x="54" y="15.5" text-anchor="middle" fill="${C.blue}" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="${titleSize.toFixed(1)}" font-weight="800">${title}</text>
       <g transform="translate(20 19)">${icon}</g>
       <text x="54" y="105.5" text-anchor="middle" fill="${C.teal}" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="${subtitleSize.toFixed(1)}" font-weight="700">${subtitle}</text>
       <text x="54" y="117.5" text-anchor="middle" fill="${C.textMuted}" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="${valueSize.toFixed(1)}" font-weight="700">${escapeXml(value)}</text>
       <rect x="15" y="126" width="78" height="3.6" rx="1.8" fill="${C.border}"/>
-      <rect x="15" y="126" width="0" height="3.6" rx="1.8" fill="${levelColor}">
+      <rect x="15" y="126" width="0" height="3.6" rx="1.8" fill="${accent}">
         <animate attributeName="width" from="0" to="${progressWidth.toFixed(2)}" dur="900ms" begin="${delay}ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
       </rect>
     </g>`;
