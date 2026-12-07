@@ -88,7 +88,7 @@ export function renderTrophiesSvg(stats: GithubStats, achievements: AchievementS
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${SVG_WIDTH}" height="${SVG_HEIGHT}" viewBox="0 0 ${SVG_WIDTH} ${SVG_HEIGHT}" role="img" aria-labelledby="title desc">
   <title id="title">GitHub Trophies for ${escapeXml(stats.displayName)}</title>
-  <desc id="desc">${summary}. Twelve rank-styled vector trophies, automatically sorted from S+ down to locked, in a six-column Tokyo Night collection.</desc>
+  <desc id="desc">${summary}. Twelve individually coloured vector trophies with letter-only ranks and laurels from A upward, automatically sorted from S+ down to locked in a six-column Tokyo Night collection.</desc>
   <defs>
     <linearGradient id="header-rule" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="${C.blue}"/>
