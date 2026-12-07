@@ -8,8 +8,8 @@ const standardTiers = (
   const names = ["C", "B", "A", "AA", "AAA", "S", "SS", "SSS"];
   return names.map((name, index) => ({
     name,
-    requirement: thresholds[index],
-    message: messages[index],
+    requirement: thresholds[index]!,
+    message: messages[index]!,
   }));
 };
 
@@ -119,9 +119,9 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     id: "watch-tower",
     title: "Watchers",
     metric: "watchers",
-    tiers: standardTiers(
-      [1, 5, 15, 30, 75, 150, 300, 600],
-      ["First Watcher", "Watchful", "Community Watch", "Watch Magnet", "Watch Leader", "Super Watcher", "Watch Celebrity", "Watch Legend"],
+    tiers: extendedTiers(
+      [5, 15, 30, 75, 150, 300],
+      ["First Watcher", "Watchful", "Community Watch", "Watch Magnet", "Watch Leader", "Super Watcher"],
     ),
   },
   {
