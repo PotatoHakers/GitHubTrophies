@@ -44,7 +44,7 @@
 <path d="M43 60V72H38V78H62V72H57V60" fill="url(#trophy-stem-followers)" stroke="#73daca" stroke-width="2"/>
 <path d="M32 79H68L73 87H27Z" fill="url(#trophy-stem-followers)" stroke="#73daca" stroke-width="2"/>
 <path d="M35 82H65" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.4"/>
-<circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#73daca" stroke-width="2.2" data-rank-medallion="true"/>
+<circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#bb9af7" stroke-width="2.2" data-rank-medallion="true"/>
 <circle cx="50" cy="41" r="11.7" fill="none" stroke="#ffffff" stroke-opacity=".46" stroke-width=".8"/>
 <text x="50" y="46.2" text-anchor="middle" fill="#1a1b27" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15.5" font-weight="800">A</text>
 
@@ -134,7 +134,7 @@
 <path d="M43 60V72H38V78H62V72H57V60" fill="url(#trophy-stem-star)" stroke="#e0af68" stroke-width="2"/>
 <path d="M32 79H68L73 87H27Z" fill="url(#trophy-stem-star)" stroke="#e0af68" stroke-width="2"/>
 <path d="M35 82H65" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.4"/>
-<circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#e0af68" stroke-width="2.2" data-rank-medallion="true"/>
+<circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#bb9af7" stroke-width="2.2" data-rank-medallion="true"/>
 <circle cx="50" cy="41" r="11.7" fill="none" stroke="#ffffff" stroke-opacity=".46" stroke-width=".8"/>
 <text x="50" y="46.2" text-anchor="middle" fill="#1a1b27" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15.5" font-weight="800">A</text>
 
@@ -179,7 +179,7 @@
 <path d="M43 60V72H38V78H62V72H57V60" fill="url(#trophy-stem-issue)" stroke="#38bdae" stroke-width="2"/>
 <path d="M32 79H68L73 87H27Z" fill="url(#trophy-stem-issue)" stroke="#38bdae" stroke-width="2"/>
 <path d="M35 82H65" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.4"/>
-<circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#38bdae" stroke-width="2.2" data-rank-medallion="true"/>
+<circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#bb9af7" stroke-width="2.2" data-rank-medallion="true"/>
 <circle cx="50" cy="41" r="11.7" fill="none" stroke="#ffffff" stroke-opacity=".46" stroke-width=".8"/>
 <text x="50" y="46.2" text-anchor="middle" fill="#1a1b27" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15.5" font-weight="800">A</text>
 
@@ -224,7 +224,7 @@
 <path d="M43 60V72H38V78H62V72H57V60" fill="url(#trophy-stem-code)" stroke="#7aa2f7" stroke-width="2"/>
 <path d="M32 79H68L73 87H27Z" fill="url(#trophy-stem-code)" stroke="#7aa2f7" stroke-width="2"/>
 <path d="M35 82H65" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.4"/>
-<circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#7aa2f7" stroke-width="2.2" data-rank-medallion="true"/>
+<circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#bb9af7" stroke-width="2.2" data-rank-medallion="true"/>
 <circle cx="50" cy="41" r="11.7" fill="none" stroke="#ffffff" stroke-opacity=".46" stroke-width=".8"/>
 <text x="50" y="46.2" text-anchor="middle" fill="#1a1b27" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15.5" font-weight="800">A</text>
 
@@ -269,7 +269,7 @@
 <path d="M43 60V72H38V78H62V72H57V60" fill="url(#trophy-stem-repository)" stroke="#9ece6a" stroke-width="2"/>
 <path d="M32 79H68L73 87H27Z" fill="url(#trophy-stem-repository)" stroke="#9ece6a" stroke-width="2"/>
 <path d="M35 82H65" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.4"/>
-<circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#9ece6a" stroke-width="2.2" data-rank-medallion="true"/>
+<circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#e0af68" stroke-width="2.2" data-rank-medallion="true"/>
 <circle cx="50" cy="41" r="11.7" fill="none" stroke="#ffffff" stroke-opacity=".46" stroke-width=".8"/>
 <text x="50" y="46.2" text-anchor="middle" fill="#1a1b27" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15.5" font-weight="800">B</text>
 
@@ -314,7 +314,7 @@
 <path d="M43 60V72H38V78H62V72H57V60" fill="url(#trophy-stem-eye)" stroke="#f5c2e7" stroke-width="2"/>
 <path d="M32 79H68L73 87H27Z" fill="url(#trophy-stem-eye)" stroke="#f5c2e7" stroke-width="2"/>
 <path d="M35 82H65" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.4"/>
-<circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#f5c2e7" stroke-width="2.2" data-rank-medallion="true"/>
+<circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#e0af68" stroke-width="2.2" data-rank-medallion="true"/>
 <circle cx="50" cy="41" r="11.7" fill="none" stroke="#ffffff" stroke-opacity=".46" stroke-width=".8"/>
 <text x="50" y="46.2" text-anchor="middle" fill="#1a1b27" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15.5" font-weight="800">B</text>
 
@@ -359,7 +359,7 @@
 <path d="M43 60V72H38V78H62V72H57V60" fill="url(#trophy-stem-review)" stroke="#f7768e" stroke-width="2"/>
 <path d="M32 79H68L73 87H27Z" fill="url(#trophy-stem-review)" stroke="#f7768e" stroke-width="2"/>
 <path d="M35 82H65" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.4"/>
-<circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#f7768e" stroke-width="2.2" data-rank-medallion="true"/>
+<circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#e0af68" stroke-width="2.2" data-rank-medallion="true"/>
 <circle cx="50" cy="41" r="11.7" fill="none" stroke="#ffffff" stroke-opacity=".46" stroke-width=".8"/>
 <text x="50" y="46.2" text-anchor="middle" fill="#1a1b27" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15.5" font-weight="800">B</text>
 
@@ -404,7 +404,7 @@
 <path d="M43 60V72H38V78H62V72H57V60" fill="url(#trophy-stem-languages)" stroke="#a9b1d6" stroke-width="2"/>
 <path d="M32 79H68L73 87H27Z" fill="url(#trophy-stem-languages)" stroke="#a9b1d6" stroke-width="2"/>
 <path d="M35 82H65" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.4"/>
-<circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#a9b1d6" stroke-width="2.2" data-rank-medallion="true"/>
+<circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#e0af68" stroke-width="2.2" data-rank-medallion="true"/>
 <circle cx="50" cy="41" r="11.7" fill="none" stroke="#ffffff" stroke-opacity=".46" stroke-width=".8"/>
 <text x="50" y="46.2" text-anchor="middle" fill="#1a1b27" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15.5" font-weight="800">B</text>
 
@@ -449,7 +449,7 @@
 <path d="M43 60V72H38V78H62V72H57V60" fill="url(#trophy-stem-globe)" stroke="#7dcfff" stroke-width="2"/>
 <path d="M32 79H68L73 87H27Z" fill="url(#trophy-stem-globe)" stroke="#7dcfff" stroke-width="2"/>
 <path d="M35 82H65" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.4"/>
-<circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#7dcfff" stroke-width="2.2" data-rank-medallion="true"/>
+<circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#e0af68" stroke-width="2.2" data-rank-medallion="true"/>
 <circle cx="50" cy="41" r="11.7" fill="none" stroke="#ffffff" stroke-opacity=".46" stroke-width=".8"/>
 <text x="50" y="46.2" text-anchor="middle" fill="#1a1b27" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15.5" font-weight="800">B</text>
 
@@ -494,7 +494,7 @@
 <path d="M43 60V72H38V78H62V72H57V60" fill="url(#trophy-stem-git-fork)" stroke="#c3e88d" stroke-width="2"/>
 <path d="M32 79H68L73 87H27Z" fill="url(#trophy-stem-git-fork)" stroke="#c3e88d" stroke-width="2"/>
 <path d="M35 82H65" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.4"/>
-<circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#c3e88d" stroke-width="2.2" data-rank-medallion="true"/>
+<circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#e0af68" stroke-width="2.2" data-rank-medallion="true"/>
 <circle cx="50" cy="41" r="11.7" fill="none" stroke="#ffffff" stroke-opacity=".46" stroke-width=".8"/>
 <text x="50" y="46.2" text-anchor="middle" fill="#1a1b27" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15.5" font-weight="800">B</text>
 
@@ -551,7 +551,7 @@
 <path d="M43 60V72H38V78H62V72H57V60" fill="url(#trophy-stem-lines-added)" stroke="#ff9e64" stroke-width="2"/>
 <path d="M32 79H68L73 87H27Z" fill="url(#trophy-stem-lines-added)" stroke="#ff9e64" stroke-width="2"/>
 <path d="M35 82H65" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.4"/>
-<circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#ff9e64" stroke-width="2.2" data-rank-medallion="true"/>
+<circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="#c18b5d" stroke-width="2.2" data-rank-medallion="true"/>
 <circle cx="50" cy="41" r="11.7" fill="none" stroke="#ffffff" stroke-opacity=".46" stroke-width=".8"/>
 <text x="50" y="46.2" text-anchor="middle" fill="#1a1b27" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11.5" font-weight="800">D</text>
 
