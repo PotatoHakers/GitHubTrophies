@@ -23,6 +23,7 @@ interface ContributionCollection {
 
 interface RepositoryNode {
   name: string;
+  createdAt: string;
   stargazerCount: number;
   forkCount: number;
   watchers: { totalCount: number };
@@ -114,6 +115,7 @@ const STATS_QUERY = `
         }
         nodes {
           name
+          createdAt
           stargazerCount
           forkCount
           watchers(first: 1) { totalCount }
@@ -141,6 +143,7 @@ const REPOSITORIES_QUERY = `
         }
         nodes {
           name
+          createdAt
           stargazerCount
           forkCount
           watchers(first: 1) { totalCount }
@@ -332,8 +335,14 @@ export async function fetchGithubStats(login: string, token: string): Promise<Gi
   }
 
   const linesAdded = await fetchLinesAddedAcrossRepositories(repositories, user.login, token);
-  const accountAgeDays = Math.max(0, Math.floor((end.getTime() - createdAt.getTime()) / 86_400_000));
-  const accountCreatedYear = createdAt.getUTCFullYear();
+  // The reference generator anchors account experience to the earliest date
+  // among the profile and its owned repositories.
+  const earliestRepositoryDate = repositories.reduce((earliest, repository) => {
+    const repositoryDate = new Date(repository.createdAt);
+    return Number.isFinite(repositoryDate.getTime()) && repositoryDate < earliest ? repositoryDate : earliest;
+  }, createdAt);
+  const accountAgeDays = Math.max(0, Math.floor((end.getTime() - earliestRepositoryDate.getTime()) / 86_400_000));
+  const accountCreatedYear = earliestRepositoryDate.getUTCFullYear();
 
   const totalLanguageBytes = [...languageBytes.values()].reduce((sum, bytes) => sum + bytes, 0);
   const languages: LanguageStat[] = [...languageBytes.entries()]
