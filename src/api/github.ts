@@ -289,7 +289,7 @@ export async function fetchGithubStats(login: string, token: string): Promise<Gi
     throw new Error("GitHub returned an incomplete profile response.");
   }
 
-  // GitHub connections are paginated; collect every owned, non-fork repository.
+  // GitHub connections are paginated; collect every repository owned by the account.
   const repositories = [...initialRepositories.nodes];
   let hasNextPage = initialRepositories.pageInfo.hasNextPage;
   let cursor = initialRepositories.pageInfo.endCursor;
