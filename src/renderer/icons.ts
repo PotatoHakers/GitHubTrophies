@@ -35,7 +35,7 @@ const LAUREL_WREATH = `
   </g>
 `;
 
-/** Rank-based cup colouring with no star/diamond ornaments. */
+/** Uses each achievement's unique accent; rank letters are plain and laurels start at A. */
 export function iconMarkup(
   icon: AchievementDefinition["icon"],
   accentColor: string,
