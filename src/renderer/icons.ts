@@ -35,28 +35,6 @@ const LAUREL_WREATH = `
   </g>
 `;
 
-function rankDecoration(rankLetter: string): { markup: string; kind: "none" | "diamond" | "star" } {
-  if (rankLetter === "B" || rankLetter === "S") {
-    return {
-      kind: "diamond",
-      markup: '<path data-rank-emblem="diamond" d="M50 9L61 20L50 31L39 20Z" fill="currentColor" stroke="#ffffff" stroke-opacity=".38" stroke-width="1.1"/>',
-    };
-  }
-  if (rankLetter === "S+") {
-    return {
-      kind: "star",
-      markup: '<path data-rank-emblem="star" d="M50 7L54.5 16L64 17.5L57 24.5L58.7 34L50 29.5L41.3 34L43 24.5L36 17.5L45.5 16Z" fill="currentColor" stroke="#ffffff" stroke-opacity=".38" stroke-width="1.1" stroke-linejoin="round"/>',
-    };
-  }
-  return { kind: "none", markup: "" };
-}
-
-/**
- * Rank-specific ornamentation:
- * - / D / C: clean cup without wreath or center ornament
- * B: gold diamond, A: purple laurel, S: blue laurel + diamond,
- * S+: aquamarine laurel + star.
- */
 export function iconMarkup(
   icon: AchievementDefinition["icon"],
   accentColor: string,
@@ -66,20 +44,17 @@ export function iconMarkup(
 ): string {
   const symbol = SYMBOLS[icon];
   const id = icon.replace(/[^a-z0-9-]/gi, "");
-  const showWreath = ["A", "S", "S+"].includes(rankLetter);
-  const wreath = showWreath ? LAUREL_WREATH.replaceAll("currentColor", tierColor) : "";
-  const decoration = rankDecoration(rankLetter);
-  const emblem = decoration.markup.replaceAll("currentColor", tierColor);
+  const wreath = LAUREL_WREATH.replaceAll("currentColor", accentColor);
 
   return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" data-rank-style="${rankLetter}">
     <defs>
       <linearGradient id="trophy-bowl-${id}" x1="26" y1="20" x2="76" y2="62" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="${tierColor}"/>
-        <stop offset=".55" stop-color="${tierColor}" stop-opacity=".82"/>
+        <stop offset="0" stop-color="${accentColor}"/>
+        <stop offset=".55" stop-color="${accentColor}" stop-opacity=".82"/>
         <stop offset="1" stop-color="#343b58"/>
       </linearGradient>
       <linearGradient id="trophy-stem-${id}" x1="38" y1="58" x2="63" y2="88" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="${tierColor}"/>
+        <stop offset="0" stop-color="${accentColor}"/>
         <stop offset="1" stop-color="#1a1b27"/>
       </linearGradient>
       <linearGradient id="trophy-sheen-${id}" x1="30" y1="23" x2="66" y2="52" gradientUnits="userSpaceOnUse">
@@ -91,18 +66,17 @@ export function iconMarkup(
     ${wreath}
 
     <g data-trophy-cup="true" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M27 24H73V34C73 49 63 58 50 62C37 58 27 49 27 34V24Z" fill="url(#trophy-bowl-${id})" stroke="${tierColor}" stroke-width="2.8"/>
-      <path d="M27 30H18C14 30 13 34 14 40C15 47 21 51 33 52M73 30H82C86 30 87 34 86 40C85 47 79 51 67 52" fill="none" stroke="${tierColor}" stroke-width="4.4"/>
+      <path d="M27 24H73V34C73 49 63 58 50 62C37 58 27 49 27 34V24Z" fill="url(#trophy-bowl-${id})" stroke="${accentColor}" stroke-width="2.8"/>
+      <path d="M27 30H18C14 30 13 34 14 40C15 47 21 51 33 52M73 30H82C86 30 87 34 86 40C85 47 79 51 67 52" fill="none" stroke="${accentColor}" stroke-width="4.4"/>
       <path d="M31 27H69V34C69 45 61 52 50 56C39 52 31 45 31 34V27Z" fill="url(#trophy-sheen-${id})" stroke="none"/>
       <path d="M32 25H68" stroke="#ffffff" stroke-opacity=".65" stroke-width="1.5"/>
-      <path d="M43 60V72H38V78H62V72H57V60" fill="url(#trophy-stem-${id})" stroke="${tierColor}" stroke-width="2"/>
-      <path d="M32 79H68L73 87H27Z" fill="url(#trophy-stem-${id})" stroke="${tierColor}" stroke-width="2"/>
+      <path d="M43 60V72H38V78H62V72H57V60" fill="url(#trophy-stem-${id})" stroke="${accentColor}" stroke-width="2"/>
+      <path d="M32 79H68L73 87H27Z" fill="url(#trophy-stem-${id})" stroke="${accentColor}" stroke-width="2"/>
       <path d="M35 82H65" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.4"/>
 
       <circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="${tierColor}" stroke-width="2.2" data-rank-medallion="true"/>
       <circle cx="50" cy="41" r="11.7" fill="none" stroke="#ffffff" stroke-opacity=".46" stroke-width=".8"/>
       <text x="50" y="46.2" text-anchor="middle" fill="#1a1b27" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="${rankLetter.length > 1 ? 11.5 : 15.5}" font-weight="800">${rankLetter}</text>
-      ${emblem}
     </g>
 
     <g transform="translate(43.5 65.5) scale(.22)" fill="none" stroke="${accentColor}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity=".78">
