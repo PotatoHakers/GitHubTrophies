@@ -22,6 +22,12 @@ const baseStats: GithubStats = {
   longestStreak: 0,
   followers: 0,
   accountAgeDays: 0,
+  accountAgeYears: 0,
+  accountAgeHundredDays: 0,
+  organizations: 0,
+  ancientAccount: 0,
+  joined2020: 0,
+  ogAccount: 0,
   forks: 0,
   watchers: 0,
   linesAdded: 0,
@@ -30,21 +36,66 @@ const baseStats: GithubStats = {
 
 const definitions: AchievementDefinition[] = [{
   id: "commits",
-  title: "Commit Forge",
+  title: "Commits",
   metric: "commits",
   icon: "code",
-  accentColor: "#7aa2f7",
+  base: true,
   tiers: [
-    { name: "Bronze", requirement: 100, rarity: "common", color: "#e0af68" },
-    { name: "Silver", requirement: 500, rarity: "rare", color: "#7dcfff" },
+    { name: "C", requirement: 1, message: "First Commit" },
+    { name: "B", requirement: 10, message: "Middle Committer" },
+    { name: "A", requirement: 100, message: "High Committer" },
+    { name: "AA", requirement: 200, message: "Hyper Committer" },
   ],
 }];
 
-test("unlocks the highest earned tier and calculates progress to the next", () => {
+test("uses the source rank ladder and calculates progress to the next rank", () => {
   const [result] = evaluateAchievements(baseStats, definitions);
-  assert.equal(result?.unlockedTier?.name, "Bronze");
-  assert.equal(result?.nextTier?.name, "Silver");
-  assert.equal(result?.progress, 25 / 400);
+  assert.ok(result);
+  assert.equal(result.unlockedTier?.name, "A");
+  assert.equal(result.unlockedTier?.message, "High Committer");
+  assert.equal(result.nextTier?.name, "AA");
+  assert.equal(result.progress, 0.25);
+});
+
+test("keeps achievements locked before their first threshold", () => {
+  const [result] = evaluateAchievements({ ...baseStats, commits: 0 }, definitions);
+  assert.ok(result);
+  assert.equal(result.unlockedTier, null);
+  assert.equal(result.progress, 0);
+});
+
+test("calculates the AllSuperRank secret from the seven original base trophies only", () => {
+  const base = ([
+    "stars", "commits", "followers", "issues", "pull-request", "repositories", "reviews",
+  ] as const).map((id) => ({
+    ...definitions[0]!,
+    id,
+    metric: id === "pull-request" ? "pullRequests" as const
+      : id === "repositories" ? "repositories" as const
+      : id as "stars" | "commits" | "followers" | "issues" | "reviews",
+  }));
+  const all = [...base, {
+    id: "all-super-rank",
+    title: "AllSuperRank",
+    metric: "commits" as const,
+    icon: "flame" as const,
+    hidden: true,
+    special: "all-super-rank" as const,
+    tiers: [{ name: "SECRET" as const, requirement: 1, message: "S Rank Hacker" }],
+  }];
+  const stats = {
+    ...baseStats,
+    stars: 1000,
+    commits: 4000,
+    followers: 1000,
+    issues: 1000,
+    pullRequests: 1000,
+    repositories: 50,
+    reviews: 70,
+  };
+  const secret = evaluateAchievements(stats, all).find((state) => state.definition.id === "all-super-rank");
+  assert.ok(secret);
+  assert.equal(secret.unlockedTier?.name, "SECRET");
 });
 
 test("streak calculation handles consecutive active days", () => {
