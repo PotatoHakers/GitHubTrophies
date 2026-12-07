@@ -4,7 +4,7 @@ A self-hosted GitHub profile achievements board. It collects activity and reposi
 
 ## Preview
 
-![Animated Tokyo Night trophies](https://raw.githubusercontent.com/PotatoHakers/GitHubTrophies/feature/trophy-rank-ornaments-and-lines-thresholds/dist/trophies-preview.svg)
+![Animated Tokyo Night trophies](https://raw.githubusercontent.com/PotatoHakers/GitHubTrophies/feature/trophy-individual-colors-clean-ranks/dist/trophies-preview.svg)
 
 ## The 12 trophies
 
@@ -27,7 +27,7 @@ A self-hosted GitHub profile achievements board. It collects activity and reposi
 
 The Lines Added trophy sums GitHub contributor-statistics additions for the profile account across owned repositories. This measures cumulative added lines, not the current size of the codebase. It includes additions to tracked text and documentation files too, so it is not a source-code-only LOC count. GitHub excludes merge commits and empty commits, and reports zero additions/deletions for repositories with 10,000 or more commits.
 
-The trophy layout follows the provided profile reference: six compact trophies per row, title above the cup, rank letter in the cup, short achievement title, metric value, and animated progress bar. Each rank keeps its own cup treatment and colour: —, D, and C are plain cups; B is gold; A is purple with laurels; S is blue with laurels; S+ is aquamarine with laurels. There are no decorative stars or diamonds anywhere on the cups. Cup metal, laurels, top card accent, and progress bar use the earned-rank colour, while the small achievement glyph keeps its original per-achievement colour. The styling uses Tokyo Night panels, blue headings, teal labels, and an Inter/Segoe UI sans-serif font.
+The trophy layout follows the profile reference: six compact trophies per row, a title above each cup, a rank letter (D, C, B, A, S, or S+) in the cup, a short achievement title, the metric value, and an animated progress bar. The cup has no diamond or star rank ornaments: the letter is the only rank mark. Laurel wreaths appear from rank A upward; locked, D, C, and B cups have no wreath. Every achievement has its own distinct accent colour from the Tokyo Night palette, consistently applied to its cup, wreath (when present), card accent, and progress bar. The styling uses Tokyo Night panels, blue headings, teal labels, and an Inter/Segoe UI sans-serif font.
 
 Ranks: Locked (–), D, C, B, A, S, and S+. Trophies are sorted automatically from the highest earned rank to the lowest.
 
