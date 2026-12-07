@@ -1,86 +1,125 @@
-import type { AchievementDefinition } from "../types.js";
+import { TROPHY_THEME as T } from "../config/theme.js";
 
-const SYMBOLS: Record<AchievementDefinition["icon"], string> = {
-  code: '<path d="m20 20-9 9 9 9m18-18 9 9-9 9m-5-24-8 48"/>',
-  "pull-request": '<circle cx="17" cy="16" r="5"/><circle cx="41" cy="42" r="5"/><path d="M17 21v15a9 9 0 0 0 9 9h10M41 37V27a11 11 0 0 0-11-11h-5m-5-5-5 5 5 5"/>',
-  review: '<path d="m9 29 12 12 27-28"/><path d="m29 5 7 4 8-1 3 8 6 5-3 8 1 8-8 4-4 7-8-2-7 4-5-7-8-2 1-8-4-7 6-6-1-8 8-2Z" opacity=".35"/>',
-  star: '<path d="m29 7 6.7 13.6 15 2.2-10.8 10.5 2.6 14.9L29 41.2l-13.5 7.1 2.6-14.9L7.3 22.8l15-2.2L29 7Z"/>',
-  globe: '<circle cx="29" cy="29" r="20"/><path d="M9 29h40M29 9c6 6 9 13 9 20s-3 14-9 20c-6-6-9-13-9-20s3-14 9-20Z"/>',
-  flame: '<path d="M30 7c2 10-5 12-4 19 1 4 5 5 7 1 2-3 2-7 1-10 9 8 14 16 11 25-3 8-10 12-18 11-10-1-17-9-16-19 1-8 7-14 12-19 0 7 2 10 5 10 4 0 5-6 2-18Z"/><path d="M29 35c-5 5-6 10-2 14 4 4 10 1 10-4 0-4-3-7-8-10Z"/>',
-  repository: '<rect x="12" y="10" width="34" height="39" rx="5"/><path d="M19 21h20M19 29h20M19 37h12"/><circle cx="39" cy="40" r="4"/>',
-  issue: '<circle cx="29" cy="29" r="20"/><path d="M29 16v15"/><circle cx="29" cy="39" r="1.8"/>',
-  activity: '<path d="M7 30h9l6-14 10 29 7-15h11"/><circle cx="7" cy="30" r="2"/><circle cx="50" cy="30" r="2"/>',
-  streak: '<path d="M13 43c-6-9 4-16 9-23 0 8 5 9 7 3 2-5 1-10-1-16 12 10 21 22 17 34-3 9-12 14-22 11-4-1-8-4-10-9Z"/><path d="M29 34c-5 5-6 10-2 13 4 3 9 0 9-4 0-3-3-6-7-9Z"/>',
-  followers: '<circle cx="25" cy="21" r="8"/><path d="M9 48c1-10 7-15 16-15s15 5 16 15"/><path d="M42 17c6 1 9 5 9 10s-3 8-8 9m-1 2c6 1 9 4 10 10"/>',
-  languages: '<path d="M10 16h26M23 10v6c0 13-7 21-15 25m4-18c4 6 10 11 17 14M39 46l8-22 8 22m-13-7h10"/>',
-  "git-fork": '<circle cx="16" cy="15" r="5"/><circle cx="42" cy="15" r="5"/><circle cx="29" cy="43" r="5"/><path d="M16 20v5a8 8 0 0 0 8 8h5m13-13v5a8 8 0 0 1-8 8h-5M29 33v5"/>',
-  eye: '<path d="M5 29s9-16 24-16 24 16 24 16-9 16-24 16S5 29 5 29Z"/><circle cx="29" cy="29" r="8"/><circle cx="29" cy="29" r="2" fill="#c0caf5" stroke="none"/>',
-  "lines-added": '<path d="M9 15h40M9 27h32M9 39h40M9 51h25"/><path d="m41 35 8 4-8 4"/>',
-};
+// Laurel vector paths adapted from soulteary/github-profile-trophy (MIT).
+const LEAF_PATHS = [
+  "M200 5103 c0 -2 18 -40 41 -84 47 -95 62 -132 50 -125 -15 10 -18 -39 -6 -87 31 -121 265 -468 412 -608 124 -119 281 -222 383 -251 36 -10 49 -16 30 -13 -19 3 -78 12 -130 20 -117 17 -353 35 -477 35 l-93 0 53 -82 c72 -112 72 -112 59 -104 -18 11 -26 -41 -13 -84 25 -84 261 -376 404 -502 95 -83 222 -168 304 -205 98 -43 194 -73 242 -74 l46 -1 -45 -8 c-25 -5 -124 -21 -220 -36 -96 -15 -177 -29 -180 -31 -2 -2 0 -7 5 -11 27 -19 138 -144 123 -139 -18 6 -28 -10 -28 -47 0 -38 53 -108 141 -187 349 -313 631 -450 939 -453 63 0 131 2 150 7 19 4 -35 -17 -120 -46 -236 -82 -310 -110 -310 -117 0 -3 29 -28 65 -54 55 -40 102 -84 67 -62 -13 8 -32 -24 -32 -54 0 -99 486 -361 790 -426 125 -27 327 -25 444 4 113 28 261 98 309 145 39 40 56 92 38 124 -8 17 -4 24 29 49 22 16 40 32 40 36 0 4 -26 40 -58 80 -162 203 -368 328 -608 369 -89 15 -368 6 -474 -15 -131 -26 -147 -26 -59 -3 51 13 102 34 122 50 38 29 61 84 51 123 -5 18 1 26 25 39 17 8 31 19 31 23 0 4 -16 38 -35 75 -163 317 -424 501 -781 548 -113 15 -127 19 -91 30 51 14 84 58 89 118 1 20 9 33 20 37 23 7 23 6 -12 114 -108 329 -305 534 -640 662 -41 15 -59 25 -40 21 19 -5 82 -8 140 -8 81 0 113 4 142 18 39 20 73 76 65 107 -3 12 2 20 14 23 23 6 23 21 4 124 -61 320 -249 568 -544 718 -157 79 -394 147 -666 190 -88 13 -170 26 -182 29 -13 2 -23 2 -23 -1z",
+  "M12550 5099 c-232 -36 -334 -55 -445 -84 -484 -122 -761 -346 -880 -712 -26 -79 -57 -242 -48 -255 2 -5 14 -8 26 -9 12 0 16 -3 10 -6 -17 -6 -16 -38 2 -72 25 -49 75 -66 200 -66 61 0 124 4 140 8 17 5 -13 -9 -66 -31 -136 -55 -250 -126 -341 -211 -128 -120 -217 -263 -272 -439 -32 -101 -32 -110 -3 -122 12 -5 17 -9 11 -9 -8 -1 -9 -12 -5 -34 15 -66 41 -95 94 -107 31 -7 31 -7 7 -12 -14 -3 -72 -13 -130 -22 -322 -51 -553 -206 -714 -479 -25 -42 -52 -92 -60 -111 -14 -33 -14 -33 23 -54 20 -12 31 -22 26 -22 -15 0 -17 -39 -4 -78 14 -42 76 -88 130 -97 22 -4 39 -9 36 -11 -2 -2 -55 3 -118 12 -154 22 -395 15 -494 -13 -216 -62 -391 -184 -545 -380 l-41 -52 40 -32 c34 -27 39 -35 30 -51 -17 -33 -1 -85 38 -125 48 -47 196 -117 309 -145 117 -29 319 -31 444 -4 300 64 790 328 790 425 0 29 -18 63 -31 56 -5 -4 -9 -4 -9 -2 0 3 34 29 75 59 41 29 75 56 75 59 0 3 -21 13 -47 22 -349 120 -422 146 -388 140 59 -12 241 -8 310 6 208 43 437 158 636 322 241 199 314 293 265 342 -13 12 -6 24 51 86 36 40 64 73 62 75 -4 2 -107 20 -359 60 -70 12 -77 14 -39 15 48 1 144 31 241 74 139 62 318 202 451 352 104 117 225 279 249 333 21 47 21 99 0 94 -16 -3 -10 9 58 116 l50 77 -72 3 c-91 4 -362 -14 -488 -33 -179 -26 -179 -26 -116 -9 93 26 244 120 365 230 193 174 467 605 443 696 -2 10 -8 15 -13 12 -12 -7 3 30 51 126 23 45 40 85 38 89 -2 4 -23 4 -48 0z m-933 -1185 c-3 -3 -12 -4 -19 -1 -8 3 -5 6 6 6 11 1 17 -2 13 -5z m-1290 -1860 c-3 -3 -12 -4 -19 -1 -8 3 -5 6 6 6 11 1 17 -2 13 -5z m40 -10 c-3 -3 -12 -4 -19 -1 -8 3 -5 6 6 6 11 1 17 -2 13 -5z",
+  "M10242 4632 c-46 -140 -92 -319 -118 -457 -18 -94 -28 -519 -12 -509 4 3 5 -8 2 -25 -8 -40 21 -179 58 -274 75 -195 297 -437 400 -437 57 0 124 70 177 185 53 112 67 224 65 510 -1 120 -5 166 -23 233 -66 252 -206 515 -423 795 -39 51 -74 95 -77 99 -4 4 -26 -50 -49 -120z",
+  "M2407 4612 c-305 -408 -443 -757 -422 -1067 3 -55 8 -140 10 -190 5 -113 30 -204 83 -293 44 -74 88 -118 128 -128 102 -26 339 218 422 433 34 87 67 235 58 258 -3 9 -1 39 5 68 5 28 10 117 10 197 1 155 -15 284 -57 455 -33 137 -117 405 -126 405 -5 0 -55 -62 -111 -138z",
+  "M2970 3839 c-189 -385 -254 -632 -248 -941 2 -86 6 -151 10 -145 5 7 5 -2 2 -19 -19 -98 77 -354 181 -487 76 -96 141 -120 210 -77 70 43 195 240 239 375 20 63 46 197 40 207 -3 4 0 54 6 111 26 257 -51 553 -240 922 -42 83 -87 165 -98 184 l-21 35 -81 -165z",
+  "M9711 3929 c-124 -219 -230 -466 -276 -642 -39 -151 -47 -234 -41 -426 7 -237 39 -357 136 -517 136 -225 233 -251 355 -97 94 121 171 313 181 453 2 36 8 111 13 167 26 288 -56 600 -266 1017 l-60 120 -42 -75z",
+  "M3645 3278 c-2 -7 -14 -78 -27 -158 -19 -123 -22 -188 -23 -430 -2 -309 7 -401 50 -555 66 -232 204 -430 388 -552 120 -80 189 -70 245 34 36 69 74 205 78 283 1 30 5 109 9 175 9 135 -1 213 -41 339 -66 208 -198 406 -429 645 -147 152 -244 237 -250 219z",
+  "M8994 3143 c-289 -284 -435 -492 -514 -732 -32 -100 -55 -261 -45 -330 3 -25 8 -91 10 -146 7 -168 66 -347 129 -387 77 -48 196 11 347 170 94 98 156 199 205 331 37 99 67 234 59 262 -4 11 -2 19 5 19 8 0 10 8 7 21 -3 11 1 77 10 147 10 89 13 172 9 277 -7 191 -48 515 -65 515 -3 0 -74 -66 -157 -147z",
+  "M4501 2358 c52 -129 69 -179 59 -173 -6 4 -10 -12 -10 -42 0 -78 115 -313 252 -514 215 -317 529 -509 832 -509 124 0 166 27 180 112 1 11 8 23 15 27 10 7 11 27 2 98 -66 545 -401 836 -1164 1012 -97 23 -179 41 -182 41 -3 0 5 -24 16 -52z",
+  "M8159 2375 c-609 -138 -940 -344 -1096 -683 -59 -127 -110 -377 -88 -429 5 -10 10 -29 12 -42 13 -75 59 -101 179 -101 316 0 625 196 854 543 110 165 222 395 228 465 3 40 2 53 -7 48 -11 -7 -3 15 53 153 28 68 31 81 19 80 -5 0 -74 -16 -154 -34z",
+  "M4032 1479 c-193 -25 -435 -124 -667 -274 -108 -69 -314 -218 -315 -226 0 -4 28 -16 63 -29 66 -24 92 -40 65 -40 -10 0 -19 -12 -23 -30 -14 -65 45 -105 226 -154 572 -155 982 -93 1270 194 75 74 101 131 81 174 -9 21 -6 31 29 77 21 29 39 55 39 58 0 3 -25 24 -55 46 -229 167 -469 236 -713 204z",
+  "M8513 1476 c-155 -30 -317 -101 -446 -196 l-67 -50 40 -54 c37 -49 40 -56 29 -80 -21 -46 4 -101 80 -176 288 -287 698 -349 1270 -194 180 49 240 89 226 153 -3 16 -14 31 -23 33 -9 2 18 18 61 35 l79 30 -126 92 c-304 223 -550 347 -780 395 -113 23 -257 28 -343 12z",
+  "M6324 1249 c-48 -14 -120 -83 -139 -134 -13 -34 -16 -60 -11 -112 4 -37 6 -84 6 -103 -2 -95 62 -193 145 -220 138 -46 285 52 292 195 1 28 8 71 14 97 10 37 10 60 0 101 -31 139 -167 217 -307 176z",
+  "M5255 1054 c-276 -46 -587 -227 -935 -541 l-54 -50 74 -23 c41 -13 67 -25 58 -27 -23 -6 -34 -48 -20 -78 16 -35 75 -61 188 -84 568 -115 968 -37 1250 243 69 69 110 130 114 171 5 42 0 66 -12 59 -12 -8 -12 -7 39 73 18 29 33 56 33 62 0 15 -49 46 -147 95 -207 104 -386 135 -588 100z",
+  "M7249 1054 c-42 -7 -109 -25 -150 -40 -76 -27 -226 -101 -267 -133 l-24 -18 41 -66 c22 -37 36 -67 31 -67 -18 0 -11 -80 11 -121 11 -22 53 -73 92 -113 279 -282 682 -361 1251 -245 113 23 172 49 188 84 14 30 3 72 -20 77 -9 3 18 15 61 29 l78 24 -93 81 c-362 313 -622 460 -902 509 -106 18 -194 18 -297 -1z"
+] as const;
 
-const LAUREL_WREATH = `
-  <g data-laurel-wreath="true" fill="currentColor" stroke="currentColor" stroke-linejoin="round">
-    <path d="M43 88C24 78 13 61 14 41C14 26 20 15 29 8" fill="none" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
-    <path d="M57 88C76 78 87 61 86 41C86 26 80 15 71 8" fill="none" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
-    <path d="M37 80C27 82 19 76 15 68C25 65 33 70 37 80Z" opacity=".88"/>
-    <path d="M29 69C19 69 13 62 11 53C22 52 28 59 29 69Z" opacity=".82"/>
-    <path d="M23 56C14 53 10 45 11 36C21 38 25 46 23 56Z" opacity=".78"/>
-    <path d="M21 42C13 36 12 27 17 19C25 26 26 35 21 42Z" opacity=".76"/>
-    <path d="M25 27C20 18 23 11 29 8C34 18 32 24 25 27Z" opacity=".72"/>
-    <path d="M63 80C73 82 81 76 85 68C75 65 67 70 63 80Z" opacity=".88"/>
-    <path d="M71 69C81 69 87 62 89 53C78 52 72 59 71 69Z" opacity=".82"/>
-    <path d="M77 56C86 53 90 45 89 36C79 38 75 46 77 56Z" opacity=".78"/>
-    <path d="M79 42C87 36 88 27 83 19C75 26 74 35 79 42Z" opacity=".76"/>
-    <path d="M75 27C80 18 77 11 71 8C66 18 68 24 75 27Z" opacity=".72"/>
-  </g>
-`;
-
-/** Uses each achievement's unique accent; rank letters are plain and laurels start at A. */
-export function iconMarkup(
-  icon: AchievementDefinition["icon"],
-  accentColor: string,
-  size = 68,
-  rankLetter = "-",
-): string {
-  const symbol = SYMBOLS[icon];
-  const id = icon.replace(/[^a-z0-9-]/gi, "");
-  const showWreath = ["A", "S", "S+"].includes(rankLetter);
-  const wreath = showWreath ? LAUREL_WREATH.replaceAll("currentColor", accentColor) : "";
-
-  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" data-rank-style="${rankLetter}">
-    <defs>
-      <linearGradient id="trophy-bowl-${id}" x1="26" y1="20" x2="76" y2="62" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="${accentColor}"/>
-        <stop offset=".55" stop-color="${accentColor}" stop-opacity=".82"/>
-        <stop offset="1" stop-color="#343b58"/>
-      </linearGradient>
-      <linearGradient id="trophy-stem-${id}" x1="38" y1="58" x2="63" y2="88" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="${accentColor}"/>
-        <stop offset="1" stop-color="#1a1b27"/>
-      </linearGradient>
-      <linearGradient id="trophy-sheen-${id}" x1="30" y1="23" x2="66" y2="52" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#ffffff" stop-opacity=".52"/>
-        <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
-
-    ${wreath}
-
-    <g data-trophy-cup="true" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M27 24H73V34C73 49 63 58 50 62C37 58 27 49 27 34V24Z" fill="url(#trophy-bowl-${id})" stroke="${accentColor}" stroke-width="2.8"/>
-      <path d="M27 30H18C14 30 13 34 14 40C15 47 21 51 33 52M73 30H82C86 30 87 34 86 40C85 47 79 51 67 52" fill="none" stroke="${accentColor}" stroke-width="4.4"/>
-      <path d="M31 27H69V34C69 45 61 52 50 56C39 52 31 45 31 34V27Z" fill="url(#trophy-sheen-${id})" stroke="none"/>
-      <path d="M32 25H68" stroke="#ffffff" stroke-opacity=".65" stroke-width="1.5"/>
-      <path d="M43 60V72H38V78H62V72H57V60" fill="url(#trophy-stem-${id})" stroke="${accentColor}" stroke-width="2"/>
-      <path d="M32 79H68L73 87H27Z" fill="url(#trophy-stem-${id})" stroke="${accentColor}" stroke-width="2"/>
-      <path d="M35 82H65" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.4"/>
-      <circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="${accentColor}" stroke-width="2.2" data-rank-medallion="true"/>
-      <circle cx="50" cy="41" r="11.7" fill="none" stroke="#ffffff" stroke-opacity=".46" stroke-width=".8"/>
-      <text x="50" y="46.2" text-anchor="middle" fill="#1a1b27" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="${rankLetter.length > 1 ? 11.5 : 15.5}" font-weight="800">${rankLetter}</text>
-    </g>
-
-    <g transform="translate(43.5 65.5) scale(.22)" fill="none" stroke="${accentColor}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity=".78">
-      ${symbol}
+function leafIcon(color: string): string {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="90pt" height="90pt" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+    <g transform="translate(20.000000,60.000000) scale(0.00400000,-0.00400000)" fill="${color}" stroke="none">
+      ${LEAF_PATHS.map((path) => `<path d="${path}"/>`).join("")}
     </g>
   </svg>`;
+}
+
+const TROPHY_GLYPH = `
+  <path d="M7 10h2v4H7v-4z"/>
+  <path d="M10 11c0 .552-.895 1-2 1s-2-.448-2-1 .895-1 2-1 2 .448 2 1z"/>
+  <path fill-rule="evenodd" d="M12.5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0zm-6-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-3 2a3 3 0 1 1 6 0 3 3 0 0 1-6 0z"/>
+  <path d="M3 1h10c-.495 3.467-.5 10-5 10S3.495 4.467 3 1zm0 15a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1H3zm2-1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1H5z"/>
+`;
+
+interface RankStyle {
+  color: string;
+  shadow: string;
+  text: string;
+  rankText: string;
+  laurel: boolean;
+  secret: boolean;
+}
+
+function rankStyle(rank: string): RankStyle {
+  if (rank === "SECRET") {
+    return {
+      color: T.secretRank1,
+      shadow: T.secretRank3,
+      text: T.secretRankText,
+      rankText: T.secretRankText,
+      laurel: false,
+      secret: true,
+    };
+  }
+  if (rank.startsWith("S")) {
+    return {
+      color: T.sRankBase,
+      shadow: T.sRankShadow,
+      text: T.sRankText,
+      rankText: T.sRankText,
+      laurel: true,
+      secret: false,
+    };
+  }
+  if (rank.startsWith("A")) {
+    return {
+      color: T.aRankBase,
+      shadow: T.aRankShadow,
+      text: T.aRankText,
+      rankText: T.aRankText,
+      laurel: true,
+      secret: false,
+    };
+  }
+  if (rank === "B") {
+    return {
+      color: T.bRankBase,
+      shadow: T.bRankShadow,
+      text: T.bRankText,
+      rankText: T.bRankText,
+      laurel: false,
+      secret: false,
+    };
+  }
+  return {
+    color: T.defaultRankBase,
+    shadow: T.defaultRankShadow,
+    text: T.defaultRankText,
+    rankText: T.defaultRankText,
+    laurel: false,
+    secret: false,
+  };
+}
+
+function miniTrophy(rank: string, x: number, id: string, style: RankStyle): string {
+  const circle = `<circle cx="8" cy="6" r="4" fill="${T.iconCircle}"/><text x="6" y="8" font-family="Courier, Monospace" font-size="7" fill="${style.rankText}">${rank[0] ?? "?"}</text>`;
+  return `<svg data-mini-rank-trophy="true" x="${x}" y="35" width="65" height="65" viewBox="0 0 30 30" fill="${style.color}" xmlns="http://www.w3.org/2000/svg">${TROPHY_GLYPH}${circle}</svg>`;
+}
+
+/**
+ * Mirrors the reference generator's medal, rank initial, laurel, and stacked
+ * small trophies for AA/AAA/SS/SSS. The colours use the Tokyo Night palette.
+ */
+export function iconMarkup(rank: string, id: string): string {
+  const style = rankStyle(rank);
+  const first = rank[0] ?? "?";
+  const safeId = id.replace(/[^a-z0-9_-]/gi, "");
+  const gradientId = `rank-gradient-${safeId}`;
+  const gradient = style.secret
+    ? `<stop offset="0%" stop-color="${T.secretRank1}"/><stop offset="50%" stop-color="${T.secretRank2}"/><stop offset="100%" stop-color="${T.secretRank3}"/>`
+    : `<stop offset="0%" stop-color="${style.color}"/><stop offset="70%" stop-color="${style.color}"/><stop offset="100%" stop-color="${style.shadow}"/>`;
+  const laurel = style.laurel ? `<g data-rank-laurel="true">${leafIcon(T.laurel)}</g>` : "";
+  const miniCount = rank.length > 3 ? 0 : Math.max(0, rank.length - 1);
+  const minis = miniCount === 2
+    ? miniTrophy(rank, 7, safeId, style) + miniTrophy(rank, 68, safeId, style)
+    : miniCount === 1
+      ? miniTrophy(rank, 68, safeId, style)
+      : "";
+  const badge = `<circle cx="8" cy="6" r="4" fill="${T.iconCircle}"/><text x="6" y="8" font-family="Courier, Monospace" font-size="7" fill="${style.rankText}">${first}</text>`;
+  const main = `<svg x="28" y="20" width="100" height="100" viewBox="0 0 30 30" fill="url(#${gradientId})" xmlns="http://www.w3.org/2000/svg" data-main-rank-trophy="true">${TROPHY_GLYPH}${badge}</svg>`;
+
+  return `<defs><linearGradient id="${gradientId}" gradientTransform="rotate(45)">${gradient}</linearGradient></defs>${laurel}${minis}${main}`;
 }
