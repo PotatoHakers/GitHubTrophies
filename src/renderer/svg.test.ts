@@ -14,10 +14,10 @@ test("renders the nine reference trophies plus three new trophies in Tokyo Night
   assert.equal(new Set(ACHIEVEMENTS.map((item) => item.icon)).size, 12);
   assert.equal(new Set(ACHIEVEMENTS.map((item) => item.accentColor)).size, 12);
   assert.equal((svg.match(/data-trophy-card="/g) ?? []).length, 12);
-  assert.equal((svg.match(/data-laurel-wreath="true"/g) ?? []).length, 12);
+  assert.ok((svg.match(/data-laurel-wreath="true"/g) ?? []).length > 0);
   assert.equal((svg.match(/data-trophy-cup="true"/g) ?? []).length, 12);
   assert.equal((svg.match(/data-rank-medallion="true"/g) ?? []).length, 12);
-  assert.equal((svg.match(/data-tier-jewel="true"/g) ?? []).length, 12);
+  assert.equal((svg.match(/data-rank-emblem=/g) ?? []).length, 0);
   assert.equal((svg.match(/<animate attributeName="width"/g) ?? []).length, 12);
   assert.ok(svg.includes('width="720"'));
   assert.ok(svg.includes('height="334"'));
@@ -56,14 +56,55 @@ test("supports all S/A/B/C/D rank letters inside trophy medallions", () => {
   }
 });
 
-test("draws a laurel-wreathed trophy in clean vector paths", () => {
-  const icon = iconMarkup("git-fork", "#c3e88d", "#e0af68", 68, "A");
-  assert.ok(icon.includes('viewBox="0 0 100 100"'));
-  assert.ok(icon.includes('data-laurel-wreath="true"'));
-  assert.ok(icon.includes('data-trophy-cup="true"'));
-  assert.ok(icon.includes('data-rank-medallion="true"'));
-  assert.ok(icon.includes('data-tier-jewel="true"'));
-  assert.ok(icon.includes("linearGradient"));
+test("uses the requested wreath and emblem treatment for each rank", () => {
+  const render = (rank: string) => iconMarkup("git-fork", "#c3e88d", "#7aa2f7", 68, rank);
+  const noWreath = ["-", "D", "C", "B"];
+  for (const rank of noWreath) {
+    const icon = render(rank);
+    assert.ok(!icon.includes('data-laurel-wreath="true"'), `${rank} must not have a wreath`);
+  }
+
+  assert.ok(!render("C").includes('data-rank-emblem='));
+  assert.ok(render("B").includes('data-rank-emblem="diamond"'));
+  assert.ok(render("A").includes('data-laurel-wreath="true"'));
+  assert.ok(!render("A").includes('data-rank-emblem='));
+  assert.ok(render("S").includes('data-laurel-wreath="true"'));
+  assert.ok(render("S").includes('data-rank-emblem="diamond"'));
+  assert.ok(render("S+").includes('data-laurel-wreath="true"'));
+  assert.ok(render("S+").includes('data-rank-emblem="star"'));
+
+  const plain = render("-");
+  assert.ok(plain.includes('data-trophy-cup="true"'));
+  assert.ok(plain.includes('data-rank-medallion="true"'));
+  assert.ok(plain.includes("linearGradient"));
+});
+
+test("uses the requested Lines Added thresholds from D through S+", () => {
+  const definition = ACHIEVEMENTS.find((item) => item.id === "lines-added");
+  assert.ok(definition);
+  assert.deepEqual(
+    definition.tiers.map((tier) => tier.requirement),
+    [50_000, 200_000, 500_000, 1_000_000, 5_000_000, 10_000_000],
+  );
+
+  const sample = createSampleStats();
+  const expected = [
+    [0, null],
+    [49_999, null],
+    [50_000, "Bronze"],
+    [200_000, "Silver"],
+    [500_000, "Gold"],
+    [1_000_000, "Platinum"],
+    [5_000_000, "Mythic"],
+    [10_000_000, "S+"],
+  ] as const;
+
+  for (const [linesAdded, expectedTier] of expected) {
+    const stats = { ...sample, linesAdded };
+    const state = evaluateAchievements(stats, ACHIEVEMENTS).find((item) => item.definition.id === "lines-added");
+    assert.ok(state);
+    assert.equal(state.unlockedTier?.name ?? null, expectedTier, `${linesAdded} added lines`);
+  }
 });
 
 test("sorts trophies automatically from S+ down to locked", () => {
