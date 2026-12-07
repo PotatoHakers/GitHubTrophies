@@ -47,7 +47,7 @@ function cupSvg(iconId: string, rank: TrophyRank | "?", color: string, textColor
     <svg x="28" y="20" width="100" height="100" viewBox="0 0 15 17" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="cup-${iconId}" gradientTransform="rotate(45)">
-          ${rankPalette(rank).gradient}
+          ${rankPalette(rank === "?" ? "C" : rank).gradient}
         </linearGradient>
       </defs>
       <g fill="url(#cup-${iconId})">
