@@ -23,8 +23,8 @@ export const TIER_COLORS = {
   silver: "#a9b1d6",
   gold: "#e0af68",
   platinum: "#bb9af7",
-  mythic: "#7dcfff",
-  transcendent: "#ff9e64",
+  mythic: "#7aa2f7",
+  transcendent: "#38bdae",
 } as const;
 
 export const RARITY_COLORS = {
