@@ -21,8 +21,8 @@ const extendedTiers = (
   const names = ["C", "B", "A", "AA", "S", "SS"];
   return names.map((name, index) => ({
     name,
-    requirement: thresholds[index],
-    message: messages[index],
+    requirement: thresholds[index]!,
+    message: messages[index]!,
   }));
 };
 
