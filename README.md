@@ -4,7 +4,7 @@ A self-hosted GitHub profile achievements board. It collects activity and reposi
 
 ## Preview
 
-![Animated Tokyo Night trophies](https://raw.githubusercontent.com/PotatoHakers/GitHubTrophies/feature/trophy-ranks-splus-lines-added/dist/trophies-preview.svg)
+![Animated Tokyo Night trophies](https://raw.githubusercontent.com/PotatoHakers/GitHubTrophies/feature/trophy-rank-ornaments-and-lines-thresholds/dist/trophies-preview.svg)
 
 ## The 12 trophies
 
@@ -25,9 +25,13 @@ A self-hosted GitHub profile achievements board. It collects activity and reposi
 
 ## Design
 
-The Lines Added trophy sums GitHub contributor-statistics additions for the profile account across owned repositories. This measures cumulative added lines, not the current size of the codebase. It includes additions to tracked text and documentation files too, so it is not a source-code-only LOC count. GitHub excludes merge commits and empty commits, and reports zero additions/deletions for repositories with 10,000 or more commits.\n\nThe trophy layout follows the provided profile reference: six compact trophies per row, title above the cup, rank letter in the cup, short achievement title, metric value, and animated progress bar. The tier ornamentation is rank-specific: —, D, and C use a plain cup; B uses a gold diamond; A uses a purple laurel; S uses a blue laurel and diamond; S+ uses an aquamarine laurel and star. Cup metal colours follow the rank, while achievement accents remain distinct. The styling uses Tokyo Night panels, blue headings, teal labels, and an Inter/Segoe UI sans-serif font.
+The Lines Added trophy sums GitHub contributor-statistics additions for the profile account across owned repositories. This measures cumulative added lines, not the current size of the codebase. It includes additions to tracked text and documentation files too, so it is not a source-code-only LOC count. GitHub excludes merge commits and empty commits, and reports zero additions/deletions for repositories with 10,000 or more commits.
 
-Ranks: Locked (–), D, C, B, A, S, and S+. Trophies are sorted automatically from the highest earned rank to the lowest.\n\nThe **Lines Added** thresholds are: D — 50,000; C — 200,000; B — 500,000; A — 1,000,000; S — 5,000,000; S+ — 10,000,000. Below 50,000 lines, the trophy remains unranked.
+The trophy layout follows the provided profile reference: six compact trophies per row, title above the cup, rank letter in the cup, short achievement title, metric value, and animated progress bar. The tier ornamentation is rank-specific: —, D, and C use a plain cup; B uses a gold diamond; A uses a purple laurel; S uses a blue laurel and diamond; S+ uses an aquamarine laurel and star. Cup metal colours follow the rank, while achievement accents remain distinct. The styling uses Tokyo Night panels, blue headings, teal labels, and an Inter/Segoe UI sans-serif font.
+
+Ranks: Locked (–), D, C, B, A, S, and S+. Trophies are sorted automatically from the highest earned rank to the lowest.
+
+The **Lines Added** thresholds are: D — 50,000; C — 200,000; B — 500,000; A — 1,000,000; S — 5,000,000; S+ — 10,000,000. Below 50,000 lines, the trophy remains unranked.
 
 ## Stack
 
