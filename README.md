@@ -10,8 +10,8 @@ A self-hosted GitHub profile trophy generator. It collects profile and repositor
 
 | Trophy | What it tracks |
 | --- | --- |
-| **MultiLanguage** | Distinct languages across owned repositories; hidden until 10 languages unlocks the secret trophy |
-| **Repositories** | Owned repositories, excluding forks |
+| **MultiLanguage** | Distinct languages across the top three languages of each owned repository; hidden until 10 languages unlocks the secret trophy |
+| **Repositories** | Owned repositories |
 | **Commits** | Commit contributions in the last 365 days, including restricted contributions |
 | **PullRequest** | Total pull requests authored |
 | **Issues** | Total open and closed issues authored |
