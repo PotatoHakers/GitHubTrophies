@@ -56,16 +56,28 @@ test("supports all S/A/B/C/D rank letters inside trophy medallions", () => {
   }
 });
 
-test("keeps all ranks free of decorative stars and diamonds and uses achievement colours", () => {
-  const ranks = ["-", "D", "C", "B", "A", "S", "S+"];
-  for (const rank of ranks) {
-    const icon = iconMarkup("git-fork", "#c3e88d", "#7aa2f7", 68, rank);
-    assert.ok(icon.includes('data-laurel-wreath="true"'));
+test("uses rank colours and wreaths only for A, S, and S+, without diamonds or stars", () => {
+  const styles = [
+    ["-", "#565f89", false],
+    ["D", "#c18b5d", false],
+    ["C", "#a9b1d6", false],
+    ["B", "#e0af68", false],
+    ["A", "#bb9af7", true],
+    ["S", "#7aa2f7", true],
+    ["S+", "#38bdae", true],
+  ] as const;
+
+  for (const [rank, tierColor, hasWreath] of styles) {
+    const icon = iconMarkup("git-fork", "#c3e88d", tierColor, 68, rank);
+    assert.equal(icon.includes('data-laurel-wreath="true"'), hasWreath, `${rank} wreath`);
     assert.ok(icon.includes('data-trophy-cup="true"'));
     assert.ok(icon.includes('data-rank-medallion="true"'));
     assert.ok(icon.includes(`>${rank}</text>`));
-    assert.ok(icon.includes('stop-color="#c3e88d"'));
+    assert.ok(icon.includes(`stop-color="${tierColor}"`));
+    assert.ok(icon.includes('stroke="#c3e88d"'));
     assert.ok(!icon.includes("data-rank-emblem="));
+    assert.ok(!icon.includes("M50 7L54.5"));
+    assert.ok(!icon.includes("M50 9L61 20"));
   }
 });
 test("uses the requested Lines Added thresholds from D through S+", () => {
