@@ -48,18 +48,14 @@ export interface GithubStats {
 export interface AchievementTier {
   name: string;
   requirement: number;
-  rarity: "common" | "rare" | "epic" | "legendary" | "mythic" | "transcendent";
-  color: string;
+  message: string;
 }
 
 export interface AchievementDefinition {
   id: string;
   title: string;
-  subtitle?: string;
   metric: MetricKey;
-  icon: "code" | "pull-request" | "review" | "star" | "globe" | "flame" | "activity" | "repository" | "issue" | "languages" | "streak" | "followers" | "git-fork" | "eye" | "lines-added";
-  accentColor: string;
-  valueSuffix?: string;
+  hidden?: boolean;
   tiers: AchievementTier[];
 }
 
