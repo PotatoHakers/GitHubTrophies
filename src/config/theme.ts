@@ -15,23 +15,25 @@ export const TOKYO_NIGHT = {
   red: "#f7768e",
 } as const;
 
-// One stable colour per level: badge, icon accent, card edge and progress bar
-// all use the same token so a level is instantly recognisable.
-export const TIER_COLORS = {
-  locked: TOKYO_NIGHT.muted,
-  bronze: "#c18b5d",
-  silver: "#a9b1d6",
-  gold: "#e0af68",
-  platinum: "#bb9af7",
-  mythic: "#7aa2f7",
-  transcendent: "#38bdae",
-} as const;
-
-export const RARITY_COLORS = {
-  common: TIER_COLORS.bronze,
-  rare: TIER_COLORS.silver,
-  epic: TIER_COLORS.gold,
-  legendary: TIER_COLORS.platinum,
-  mythic: TIER_COLORS.mythic,
-  transcendent: TIER_COLORS.transcendent,
+/** Rank treatments mirrored from the reference trophy generator, recoloured for Tokyo Night. */
+export const TROPHY_THEME = {
+  iconCircle: TOKYO_NIGHT.purple,
+  laurel: TOKYO_NIGHT.green,
+  secretRank1: TOKYO_NIGHT.red,
+  secretRank2: TOKYO_NIGHT.purple,
+  secretRank3: TOKYO_NIGHT.blue,
+  secretRankText: TOKYO_NIGHT.background,
+  nextRankBar: TOKYO_NIGHT.cyan,
+  sRankBase: TOKYO_NIGHT.yellow,
+  sRankShadow: TOKYO_NIGHT.yellow,
+  sRankText: TOKYO_NIGHT.background,
+  aRankBase: TOKYO_NIGHT.green,
+  aRankShadow: TOKYO_NIGHT.green,
+  aRankText: TOKYO_NIGHT.background,
+  bRankBase: TOKYO_NIGHT.cyan,
+  bRankShadow: TOKYO_NIGHT.cyan,
+  bRankText: TOKYO_NIGHT.background,
+  defaultRankBase: TOKYO_NIGHT.muted,
+  defaultRankShadow: TOKYO_NIGHT.border,
+  defaultRankText: TOKYO_NIGHT.background,
 } as const;
