@@ -7,8 +7,8 @@ function ranks(requirements: Thresholds, messages: Messages): AchievementTier[] 
   const names: TrophyRank[] = ["C", "B", "A", "AA", "AAA", "S", "SS", "SSS"];
   return names.map((name, index) => ({
     name,
-    requirement: requirements[index],
-    message: messages[index],
+    requirement: requirements[index]!,
+    message: messages[index]!,
   }));
 }
 
