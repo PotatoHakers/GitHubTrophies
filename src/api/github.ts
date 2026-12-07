@@ -11,6 +11,7 @@ interface ContributionDay {
 
 interface ContributionCollection {
   totalCommitContributions: number;
+  restrictedContributionsCount: number;
   totalPullRequestContributions: number;
   totalIssueContributions: number;
   totalPullRequestReviewContributions: number;
@@ -44,6 +45,10 @@ interface GraphQLUser {
   name: string | null;
   createdAt?: string;
   followers?: { totalCount: number };
+  organizations?: { totalCount: number };
+  openIssues?: { totalCount: number };
+  closedIssues?: { totalCount: number };
+  pullRequests?: { totalCount: number };
   contributionsCollection?: ContributionCollection;
   repositories?: RepositoryConnection;
 }
@@ -70,11 +75,24 @@ const STATS_QUERY = `
       login
       name
       createdAt
-      followers {
+      followers(first: 1) {
+        totalCount
+      }
+      organizations(first: 1) {
+        totalCount
+      }
+      openIssues: issues(states: OPEN) {
+        totalCount
+      }
+      closedIssues: issues(states: CLOSED) {
+        totalCount
+      }
+      pullRequests(first: 1) {
         totalCount
       }
       contributionsCollection(from: $from, to: $to) {
         totalCommitContributions
+        restrictedContributionsCount
         totalPullRequestContributions
         totalIssueContributions
         totalPullRequestReviewContributions
@@ -88,7 +106,7 @@ const STATS_QUERY = `
           }
         }
       }
-      repositories(ownerAffiliations: OWNER, first: 100, isFork: false) {
+      repositories(ownerAffiliations: OWNER, first: 100) {
         totalCount
         pageInfo {
           hasNextPage
@@ -99,7 +117,7 @@ const STATS_QUERY = `
           stargazerCount
           forkCount
           watchers(first: 1) { totalCount }
-          languages(first: 20, orderBy: { field: SIZE, direction: DESC }) {
+          languages(first: 3, orderBy: { field: SIZE, direction: DESC }) {
             edges {
               size
               node { name }
@@ -115,7 +133,7 @@ const REPOSITORIES_QUERY = `
   query TrophyRepositories($login: String!, $after: String) {
     user(login: $login) {
       login
-      repositories(ownerAffiliations: OWNER, first: 100, after: $after, isFork: false) {
+      repositories(ownerAffiliations: OWNER, first: 100, after: $after) {
         totalCount
         pageInfo {
           hasNextPage
@@ -126,7 +144,7 @@ const REPOSITORIES_QUERY = `
           stargazerCount
           forkCount
           watchers(first: 1) { totalCount }
-          languages(first: 20, orderBy: { field: SIZE, direction: DESC }) {
+          languages(first: 3, orderBy: { field: SIZE, direction: DESC }) {
             edges {
               size
               node { name }
@@ -254,8 +272,16 @@ export async function fetchGithubStats(login: string, token: string): Promise<Gi
   const initialRepositories = user.repositories;
   const createdAt = user.createdAt ? new Date(user.createdAt) : null;
   const followers = user.followers?.totalCount;
+  const organizations = user.organizations?.totalCount;
+  const openIssues = user.openIssues?.totalCount;
+  const closedIssues = user.closedIssues?.totalCount;
+  const pullRequests = user.pullRequests?.totalCount;
 
-  if (!collection || !initialRepositories || !createdAt || !Number.isFinite(createdAt.getTime()) || followers === undefined) {
+  if (
+    !collection || !initialRepositories || !createdAt || !Number.isFinite(createdAt.getTime())
+    || followers === undefined || organizations === undefined || openIssues === undefined
+    || closedIssues === undefined || pullRequests === undefined
+  ) {
     throw new Error("GitHub returned an incomplete profile response.");
   }
 
@@ -306,6 +332,8 @@ export async function fetchGithubStats(login: string, token: string): Promise<Gi
   }
 
   const linesAdded = await fetchLinesAddedAcrossRepositories(repositories, user.login, token);
+  const accountAgeDays = Math.max(0, Math.floor((end.getTime() - createdAt.getTime()) / 86_400_000));
+  const accountCreatedYear = createdAt.getUTCFullYear();
 
   const totalLanguageBytes = [...languageBytes.values()].reduce((sum, bytes) => sum + bytes, 0);
   const languages: LanguageStat[] = [...languageBytes.entries()]
@@ -322,9 +350,9 @@ export async function fetchGithubStats(login: string, token: string): Promise<Gi
     generatedAt: new Date().toISOString(),
     periodStart: start.toISOString().slice(0, 10),
     periodEnd: end.toISOString().slice(0, 10),
-    commits: collection.totalCommitContributions,
-    pullRequests: collection.totalPullRequestContributions,
-    issues: collection.totalIssueContributions,
+    commits: collection.totalCommitContributions + collection.restrictedContributionsCount,
+    pullRequests,
+    issues: openIssues + closedIssues,
     reviews: collection.totalPullRequestReviewContributions,
     stars,
     repositories: initialRepositories.totalCount,
@@ -333,7 +361,13 @@ export async function fetchGithubStats(login: string, token: string): Promise<Gi
     currentStreak: streaks.currentStreak,
     longestStreak: streaks.longestStreak,
     followers,
-    accountAgeDays: Math.max(0, Math.floor((end.getTime() - createdAt.getTime()) / 86_400_000)),
+    accountAgeDays,
+    accountAgeYears: Math.floor(accountAgeDays / 365.25),
+    accountAgeHundredDays: Math.floor(accountAgeDays / 100),
+    organizations,
+    ancientAccount: accountCreatedYear <= 2010 ? 1 : 0,
+    joined2020: accountCreatedYear === 2020 ? 1 : 0,
+    ogAccount: accountCreatedYear <= 2008 ? 1 : 0,
     forks,
     watchers,
     linesAdded,
