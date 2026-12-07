@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { sumContributorLinesAdded } from "./github.js";
+import { calculateAccountAgeDays, sumContributorLinesAdded } from "./github.js";
 
 test("sums weekly additions for the matching GitHub contributor only", () => {
   const result = sumContributorLinesAdded([
@@ -23,4 +23,16 @@ test("sums weekly additions for the matching GitHub contributor only", () => {
 
 test("returns zero when the account has no contributor entries", () => {
   assert.equal(sumContributorLinesAdded([], "PotatoHakers"), 0);
+});
+
+test("uses the earlier account or owned-repository creation date for experience", () => {
+  const now = new Date("2026-12-07T00:00:00.000Z");
+  const accountCreated = "2022-01-01T00:00:00.000Z";
+  const olderRepository = "2020-01-01T00:00:00.000Z";
+  assert.equal(calculateAccountAgeDays(accountCreated, [olderRepository], now), 2_527);
+});
+
+test("ignores invalid repository dates and clamps future dates to zero", () => {
+  const now = new Date("2026-12-07T00:00:00.000Z");
+  assert.equal(calculateAccountAgeDays("2027-01-01T00:00:00.000Z", ["not-a-date"], now), 0);
 });
