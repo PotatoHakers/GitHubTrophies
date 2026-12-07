@@ -1,11 +1,24 @@
 import type { AchievementDefinition } from "../types.js";
 
-/** Thresholds are ordered C, B, A, AA, AAA, S, SS, SSS, as in the reference generator. */
+/** Eight original rank steps in ascending order. */
 const standardTiers = (
   thresholds: [number, number, number, number, number, number, number, number],
   messages: [string, string, string, string, string, string, string, string],
 ): AchievementDefinition["tiers"] => {
   const names = ["C", "B", "A", "AA", "AAA", "S", "SS", "SSS"];
+  return names.map((name, index) => ({
+    name,
+    requirement: thresholds[index],
+    message: messages[index],
+  }));
+};
+
+/** The three added profile trophies retain their previously chosen six thresholds. */
+const extendedTiers = (
+  thresholds: [number, number, number, number, number, number],
+  messages: [string, string, string, string, string, string],
+): AchievementDefinition["tiers"] => {
+  const names = ["C", "B", "A", "AA", "S", "SS"];
   return names.map((name, index) => ({
     name,
     requirement: thresholds[index],
@@ -97,9 +110,9 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     id: "fork-magnet",
     title: "Forks",
     metric: "forks",
-    tiers: standardTiers(
-      [1, 5, 15, 30, 75, 150, 300, 600],
-      ["First Fork", "Forker", "Fork Collector", "Fork Enthusiast", "Fork Master", "Super Forker", "Fork Legend", "Fork God"],
+    tiers: extendedTiers(
+      [1, 5, 15, 30, 75, 150],
+      ["First Fork", "Forker", "Fork Collector", "Fork Enthusiast", "Fork Master", "Super Forker"],
     ),
   },
   {
@@ -115,9 +128,9 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     id: "lines-added",
     title: "Lines Added",
     metric: "linesAdded",
-    tiers: standardTiers(
-      [50_000, 100_000, 200_000, 500_000, 1_000_000, 5_000_000, 10_000_000, 20_000_000],
-      ["First Lines", "Code Writer", "Active Coder", "Code Builder", "Code Architect", "Master Coder", "Code Legend", "Code God"],
+    tiers: extendedTiers(
+      [50_000, 200_000, 500_000, 1_000_000, 5_000_000, 10_000_000],
+      ["First Lines", "Code Writer", "Active Coder", "Code Builder", "Master Coder", "Code Legend"],
     ),
   },
 ];
