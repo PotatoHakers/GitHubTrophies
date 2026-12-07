@@ -65,6 +65,16 @@ test("keeps achievements locked before their first threshold", () => {
 });
 
 test("calculates the AllSuperRank secret from the seven original base trophies only", () => {
+  const superRankTiers = [
+    { name: "C" as const, requirement: 1, message: "C" },
+    { name: "B" as const, requirement: 10, message: "B" },
+    { name: "A" as const, requirement: 20, message: "A" },
+    { name: "AA" as const, requirement: 30, message: "AA" },
+    { name: "AAA" as const, requirement: 40, message: "AAA" },
+    { name: "S" as const, requirement: 50, message: "S" },
+    { name: "SS" as const, requirement: 60, message: "SS" },
+    { name: "SSS" as const, requirement: 70, message: "SSS" },
+  ];
   const base = ([
     "stars", "commits", "followers", "issues", "pull-request", "repositories", "reviews",
   ] as const).map((id) => ({
@@ -73,6 +83,7 @@ test("calculates the AllSuperRank secret from the seven original base trophies o
     metric: id === "pull-request" ? "pullRequests" as const
       : id === "repositories" ? "repositories" as const
       : id as "stars" | "commits" | "followers" | "issues" | "reviews",
+    tiers: superRankTiers,
   }));
   const all = [...base, {
     id: "all-super-rank",
