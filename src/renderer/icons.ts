@@ -105,7 +105,7 @@ export function iconMarkup(
       ${emblem}
     </g>
 
-    <g transform="translate(43.5 65.5) scale(.22)" fill="none" stroke="#1a1b27" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity=".78" stroke="${accentColor}">
+    <g transform="translate(43.5 65.5) scale(.22)" fill="none" stroke="${accentColor}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity=".78">
       ${symbol}
     </g>
   </svg>`;
