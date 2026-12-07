@@ -15,23 +15,28 @@ export const TOKYO_NIGHT = {
   red: "#f7768e",
 } as const;
 
-// One stable colour per level: badge, icon accent, card edge and progress bar
-// all use the same token so a level is instantly recognisable.
-export const TIER_COLORS = {
-  locked: TOKYO_NIGHT.muted,
-  bronze: "#c18b5d",
-  silver: "#a9b1d6",
-  gold: "#e0af68",
-  platinum: "#bb9af7",
-  mythic: "#7aa2f7",
-  transcendent: "#38bdae",
-} as const;
-
-export const RARITY_COLORS = {
-  common: TIER_COLORS.bronze,
-  rare: TIER_COLORS.silver,
-  epic: TIER_COLORS.gold,
-  legendary: TIER_COLORS.platinum,
-  mythic: TIER_COLORS.mythic,
-  transcendent: TIER_COLORS.transcendent,
+// The trophy rank accents follow the Tokyo Night profile theme used by the reference generator.
+export const TROPHY_THEME = {
+  background: "#1a1b27",
+  title: "#70a5fd",
+  iconCircle: "#bf91f3",
+  text: "#38bdae",
+  laurel: "#178600",
+  secretRank1: "#ff5555",
+  secretRank2: "#ff79c6",
+  secretRank3: "#388bfd",
+  secretRankText: "#ff79c6",
+  nextRankBar: "#00aeff",
+  sRankBase: "#ffb86c",
+  sRankShadow: "#ffb86c",
+  sRankText: "#0d1117",
+  aRankBase: "#2dde98",
+  aRankShadow: "#2dde98",
+  aRankText: "#0d1117",
+  bRankBase: "#8be9fd",
+  bRankShadow: "#8be9fd",
+  bRankText: "#0d1117",
+  defaultRankBase: "#5c75c3",
+  defaultRankShadow: "#6272a4",
+  defaultRankText: "#0d1117",
 } as const;
