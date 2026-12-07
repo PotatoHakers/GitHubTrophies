@@ -18,9 +18,44 @@ const SYMBOLS: Record<AchievementDefinition["icon"], string> = {
   "lines-added": '<path d="M9 15h40M9 27h32M9 39h40M9 51h25"/><path d="m41 35 8 4-8 4"/>',
 };
 
+const LAUREL_WREATH = `
+  <g data-laurel-wreath="true" fill="currentColor" stroke="currentColor" stroke-linejoin="round">
+    <path d="M43 88C24 78 13 61 14 41C14 26 20 15 29 8" fill="none" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
+    <path d="M57 88C76 78 87 61 86 41C86 26 80 15 71 8" fill="none" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
+    <path d="M37 80C27 82 19 76 15 68C25 65 33 70 37 80Z" opacity=".88"/>
+    <path d="M29 69C19 69 13 62 11 53C22 52 28 59 29 69Z" opacity=".82"/>
+    <path d="M23 56C14 53 10 45 11 36C21 38 25 46 23 56Z" opacity=".78"/>
+    <path d="M21 42C13 36 12 27 17 19C25 26 26 35 21 42Z" opacity=".76"/>
+    <path d="M25 27C20 18 23 11 29 8C34 18 32 24 25 27Z" opacity=".72"/>
+    <path d="M63 80C73 82 81 76 85 68C75 65 67 70 63 80Z" opacity=".88"/>
+    <path d="M71 69C81 69 87 62 89 53C78 52 72 59 71 69Z" opacity=".82"/>
+    <path d="M77 56C86 53 90 45 89 36C79 38 75 46 77 56Z" opacity=".78"/>
+    <path d="M79 42C87 36 88 27 83 19C75 26 74 35 79 42Z" opacity=".76"/>
+    <path d="M75 27C80 18 77 11 71 8C66 18 68 24 75 27Z" opacity=".72"/>
+  </g>
+`;
+
+function rankDecoration(rankLetter: string): { markup: string; kind: "none" | "diamond" | "star" } {
+  if (rankLetter === "B" || rankLetter === "S") {
+    return {
+      kind: "diamond",
+      markup: '<path data-rank-emblem="diamond" d="M50 9L61 20L50 31L39 20Z" fill="currentColor" stroke="#ffffff" stroke-opacity=".38" stroke-width="1.1"/>',
+    };
+  }
+  if (rankLetter === "S+") {
+    return {
+      kind: "star",
+      markup: '<path data-rank-emblem="star" d="M50 7L54.5 16L64 17.5L57 24.5L58.7 34L50 29.5L41.3 34L43 24.5L36 17.5L45.5 16Z" fill="currentColor" stroke="#ffffff" stroke-opacity=".38" stroke-width="1.1" stroke-linejoin="round"/>',
+    };
+  }
+  return { kind: "none", markup: "" };
+}
+
 /**
- * A Tokyo Night take on the classic profile trophy: a bright cup medallion,
- * symmetrical laurel branches, a bold rank letter, and a small achievement glyph.
+ * Rank-specific ornamentation:
+ * - / D / C: clean cup without wreath or center ornament
+ * B: gold diamond, A: purple laurel, S: blue laurel + diamond,
+ * S+: aquamarine laurel + star.
  */
 export function iconMarkup(
   icon: AchievementDefinition["icon"],
@@ -31,16 +66,21 @@ export function iconMarkup(
 ): string {
   const symbol = SYMBOLS[icon];
   const id = icon.replace(/[^a-z0-9-]/gi, "");
-  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  const showWreath = ["A", "S", "S+"].includes(rankLetter);
+  const wreath = showWreath ? LAUREL_WREATH.replaceAll("currentColor", tierColor) : "";
+  const decoration = rankDecoration(rankLetter);
+  const emblem = decoration.markup.replaceAll("currentColor", tierColor);
+
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" data-rank-style="${rankLetter}">
     <defs>
       <linearGradient id="trophy-bowl-${id}" x1="26" y1="20" x2="76" y2="62" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="${accentColor}"/>
-        <stop offset=".55" stop-color="${accentColor}" stop-opacity=".82"/>
+        <stop offset="0" stop-color="${tierColor}"/>
+        <stop offset=".55" stop-color="${tierColor}" stop-opacity=".82"/>
         <stop offset="1" stop-color="#343b58"/>
       </linearGradient>
       <linearGradient id="trophy-stem-${id}" x1="38" y1="58" x2="63" y2="88" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="${accentColor}"/>
-        <stop offset="1" stop-color="${tierColor}"/>
+        <stop offset="0" stop-color="${tierColor}"/>
+        <stop offset="1" stop-color="#1a1b27"/>
       </linearGradient>
       <linearGradient id="trophy-sheen-${id}" x1="30" y1="23" x2="66" y2="52" gradientUnits="userSpaceOnUse">
         <stop offset="0" stop-color="#ffffff" stop-opacity=".52"/>
@@ -48,37 +88,21 @@ export function iconMarkup(
       </linearGradient>
     </defs>
 
-    <g data-laurel-wreath="true" fill="${accentColor}" stroke="${accentColor}" stroke-linejoin="round">
-      <path d="M43 88C24 78 13 61 14 41C14 26 20 15 29 8" fill="none" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
-      <path d="M57 88C76 78 87 61 86 41C86 26 80 15 71 8" fill="none" stroke-width="2.8" stroke-linecap="round" opacity=".82"/>
-      <path d="M37 80C27 82 19 76 15 68C25 65 33 70 37 80Z" opacity=".88"/>
-      <path d="M29 69C19 69 13 62 11 53C22 52 28 59 29 69Z" opacity=".82"/>
-      <path d="M23 56C14 53 10 45 11 36C21 38 25 46 23 56Z" opacity=".78"/>
-      <path d="M21 42C13 36 12 27 17 19C25 26 26 35 21 42Z" opacity=".76"/>
-      <path d="M25 27C20 18 23 11 29 8C34 18 32 24 25 27Z" opacity=".72"/>
-      <path d="M63 80C73 82 81 76 85 68C75 65 67 70 63 80Z" opacity=".88"/>
-      <path d="M71 69C81 69 87 62 89 53C78 52 72 59 71 69Z" opacity=".82"/>
-      <path d="M77 56C86 53 90 45 89 36C79 38 75 46 77 56Z" opacity=".78"/>
-      <path d="M79 42C87 36 88 27 83 19C75 26 74 35 79 42Z" opacity=".76"/>
-      <path d="M75 27C80 18 77 11 71 8C66 18 68 24 75 27Z" opacity=".72"/>
-    </g>
+    ${wreath}
 
     <g data-trophy-cup="true" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M27 24H73V34C73 49 63 58 50 62C37 58 27 49 27 34V24Z" fill="url(#trophy-bowl-${id})" stroke="${accentColor}" stroke-width="2.8"/>
-      <path d="M27 30H18C14 30 13 34 14 40C15 47 21 51 33 52M73 30H82C86 30 87 34 86 40C85 47 79 51 67 52" fill="none" stroke="${accentColor}" stroke-width="4.4"/>
+      <path d="M27 24H73V34C73 49 63 58 50 62C37 58 27 49 27 34V24Z" fill="url(#trophy-bowl-${id})" stroke="${tierColor}" stroke-width="2.8"/>
+      <path d="M27 30H18C14 30 13 34 14 40C15 47 21 51 33 52M73 30H82C86 30 87 34 86 40C85 47 79 51 67 52" fill="none" stroke="${tierColor}" stroke-width="4.4"/>
       <path d="M31 27H69V34C69 45 61 52 50 56C39 52 31 45 31 34V27Z" fill="url(#trophy-sheen-${id})" stroke="none"/>
       <path d="M32 25H68" stroke="#ffffff" stroke-opacity=".65" stroke-width="1.5"/>
-      <path d="M43 60V72H38V78H62V72H57V60" fill="url(#trophy-stem-${id})" stroke="${accentColor}" stroke-width="2"/>
-      <path d="M32 79H68L73 87H27Z" fill="url(#trophy-stem-${id})" stroke="${accentColor}" stroke-width="2"/>
+      <path d="M43 60V72H38V78H62V72H57V60" fill="url(#trophy-stem-${id})" stroke="${tierColor}" stroke-width="2"/>
+      <path d="M32 79H68L73 87H27Z" fill="url(#trophy-stem-${id})" stroke="${tierColor}" stroke-width="2"/>
       <path d="M35 82H65" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.4"/>
 
       <circle cx="50" cy="41" r="14.2" fill="#c0caf5" stroke="${tierColor}" stroke-width="2.2" data-rank-medallion="true"/>
       <circle cx="50" cy="41" r="11.7" fill="none" stroke="#ffffff" stroke-opacity=".46" stroke-width=".8"/>
       <text x="50" y="46.2" text-anchor="middle" fill="#1a1b27" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="${rankLetter.length > 1 ? 11.5 : 15.5}" font-weight="800">${rankLetter}</text>
-      <path d="M50 10L52.4 15.3L58 17.5L52.4 19.7L50 25L47.6 19.7L42 17.5L47.6 15.3Z" fill="${tierColor}" stroke="none"/>
-      <path d="M80 55L82 59L86 61L82 63L80 67L78 63L74 61L78 59Z" fill="${accentColor}" stroke="none" opacity=".9"/>
-      <path d="M50 88L55 93L50 98L45 93Z" fill="${tierColor}" stroke="#1a1b27" stroke-width="1.8" data-tier-jewel="true"/>
-      <path d="M50 90L53 93L50 96L47 93Z" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width=".7"/>
+      ${emblem}
     </g>
 
     <g transform="translate(43.5 65.5) scale(.22)" fill="none" stroke="#1a1b27" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity=".78">
