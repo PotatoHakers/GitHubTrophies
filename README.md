@@ -31,8 +31,6 @@ The trophy layout follows the profile reference: six compact trophies per row, a
 
 Ranks: Locked (–), D, C, B, A, S, and S+. Trophies are sorted automatically from the highest earned rank to the lowest.
 
-The **Lines Added** thresholds are: D — 50,000; C — 200,000; B — 500,000; A — 1,000,000; S — 5,000,000; S+ — 10,000,000. Below 50,000 lines, the trophy remains unranked.
-
 ## Stack
 
 - Node.js 24+
