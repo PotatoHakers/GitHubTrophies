@@ -2,7 +2,7 @@ name: Generate Tokyo Night Trophies
 
 on:
   schedule:
-    - cron: "0 */12 * * *"
+    - cron: "15 5 * * *"
   workflow_dispatch:
 
 permissions:
