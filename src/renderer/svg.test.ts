@@ -58,6 +58,26 @@ test("shows only rank letters in the cup medallions", () => {
   }
 });
 
+test("renders the approved star ornaments only for S and S+", () => {
+  const s = iconMarkup("git-fork", "#7aa2f7", 68, "S");
+  const sPlus = iconMarkup("git-fork", "#38bdae", 68, "S+");
+
+  assert.ok(s.includes('data-rank-star="S"'));
+  assert.ok(sPlus.includes('data-rank-star="S+"'));
+  assert.ok(s.includes("scale(1.5)"));
+  assert.ok(sPlus.includes("scale(1.3125)"));
+  assert.ok(sPlus.includes('overflow="visible"'));
+  assert.ok(s.includes('fill="#7aa2f7"'));
+  assert.ok(sPlus.includes('fill="#38bdae"'));
+  assert.ok(!s.includes('fill="#ffffff"'), "S star must not have a white overlay");
+  assert.ok(!sPlus.includes('fill="#ffffff"'), "S+ star must not have a white overlay");
+
+  for (const rank of ["-", "D", "C", "B", "A"]) {
+    const icon = iconMarkup("git-fork", "#bb9af7", 68, rank);
+    assert.ok(!icon.includes("data-rank-star="), `${rank} must not have a star`);
+  }
+});
+
 test("uses laurel wreaths only for A, S and S+", () => {
   for (const rank of ["-", "D", "C", "B"]) {
     const icon = iconMarkup("git-fork", "#bb9af7", 68, rank);
