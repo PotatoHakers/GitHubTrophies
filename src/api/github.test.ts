@@ -26,17 +26,17 @@ test("returns zero when the account has no contributor entries", () => {
 });
 
 
-test("uses rolling-year contribution totals for pull requests and issues", async () => {
+test("matches Activity: lifetime PRs and issues, rolling-year commits and reviews", async () => {
   const originalFetch = globalThis.fetch;
   const user = {
     login: "tester",
     name: "Test User",
     createdAt: "2020-01-01T00:00:00.000Z",
     followers: { totalCount: 5 },
-    // Lifetime values are deliberately different: the trophy metrics use the rolling-year window.
+    // Lifetime counts intentionally differ from contribution counts in the rolling-year collection.
     pullRequests: { totalCount: 104 },
-    openIssues: { totalCount: 12 },
-    closedIssues: { totalCount: 44 },
+    openIssues: { totalCount: 18 },
+    closedIssues: { totalCount: 38 },
     contributionsCollection: {
       totalCommitContributions: 910,
       totalPullRequestContributions: 97,
@@ -61,8 +61,8 @@ test("uses rolling-year contribution totals for pull requests and issues", async
 
   try {
     const stats = await fetchGithubStats("tester", "test-token");
-    assert.equal(stats.pullRequests, 97);
-    assert.equal(stats.issues, 42);
+    assert.equal(stats.pullRequests, 104);
+    assert.equal(stats.issues, 56);
     assert.equal(stats.commits, 910, "commit count remains the rolling-period contribution total");
   } finally {
     globalThis.fetch = originalFetch;
