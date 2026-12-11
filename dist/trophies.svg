@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="334" viewBox="0 0 720 334" role="img" aria-labelledby="title desc">
   <title id="title">GitHub Trophies for Gerzha Alexander</title>
-  <desc id="desc">11 / 12 unlocked. Twelve individually coloured vector trophies with letter-only ranks and laurels from A upward, automatically sorted from S+ down to locked in a six-column Tokyo Night collection.</desc>
+  <desc id="desc">11 / 12 unlocked. Twelve individually coloured vector trophies with rank letters in their cup medallions, stars above S and S+, and laurels from A upward, automatically sorted from S+ down to locked in a six-column Tokyo Night collection.</desc>
   <defs>
     <linearGradient id="header-rule" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#7aa2f7"/>
@@ -59,6 +59,7 @@
     <path d="M75 27C80 18 77 11 71 8C66 18 68 24 75 27Z" opacity=".72"/>
   </g>
 
+    
 
     <g data-trophy-cup="true" stroke-linecap="round" stroke-linejoin="round">
       <path d="M27 24H73V34C73 49 63 58 50 62C37 58 27 49 27 34V24Z" fill="url(#trophy-bowl-repository)" stroke="#9ece6a" stroke-width="2.8"/>
@@ -123,6 +124,7 @@
     <path d="M75 27C80 18 77 11 71 8C66 18 68 24 75 27Z" opacity=".72"/>
   </g>
 
+    
 
     <g data-trophy-cup="true" stroke-linecap="round" stroke-linejoin="round">
       <path d="M27 24H73V34C73 49 63 58 50 62C37 58 27 49 27 34V24Z" fill="url(#trophy-bowl-issue)" stroke="#38bdae" stroke-width="2.8"/>
@@ -187,6 +189,7 @@
     <path d="M75 27C80 18 77 11 71 8C66 18 68 24 75 27Z" opacity=".72"/>
   </g>
 
+    
 
     <g data-trophy-cup="true" stroke-linecap="round" stroke-linejoin="round">
       <path d="M27 24H73V34C73 49 63 58 50 62C37 58 27 49 27 34V24Z" fill="url(#trophy-bowl-globe)" stroke="#7dcfff" stroke-width="2.8"/>
@@ -214,7 +217,7 @@
     </g>
 
     <g transform="translate(362 44)" data-trophy-card="pull-request">
-      <title>PullRequest — Hyper Puller — 97 PRS</title>
+      <title>PullRequest — Hyper Puller — 105 PRS</title>
       <rect width="108" height="136" rx="9" fill="#24283b" fill-opacity=".68" stroke="#343b58" stroke-width=".9"/>
       <rect x="10" y="1" width="88" height="1.6" rx=".8" fill="#bb9af7" opacity=".78"/>
       <text x="54" y="15.5" text-anchor="middle" fill="#7aa2f7" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9.5" font-weight="800">PullRequest</text>
@@ -251,6 +254,7 @@
     <path d="M75 27C80 18 77 11 71 8C66 18 68 24 75 27Z" opacity=".72"/>
   </g>
 
+    
 
     <g data-trophy-cup="true" stroke-linecap="round" stroke-linejoin="round">
       <path d="M27 24H73V34C73 49 63 58 50 62C37 58 27 49 27 34V24Z" fill="url(#trophy-bowl-pull-request)" stroke="#bb9af7" stroke-width="2.8"/>
@@ -270,10 +274,10 @@
     </g>
   </svg></g>
       <text x="54" y="105.5" text-anchor="middle" fill="#38bdae" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.2" font-weight="700">Hyper Puller</text>
-      <text x="54" y="117.5" text-anchor="middle" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.8" font-weight="700">97 PRS</text>
+      <text x="54" y="117.5" text-anchor="middle" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.8" font-weight="700">105 PRS</text>
       <rect x="15" y="126" width="78" height="3.6" rx="1.8" fill="#343b58"/>
       <rect x="15" y="126" width="0" height="3.6" rx="1.8" fill="#bb9af7">
-        <animate attributeName="width" from="0" to="48.10" dur="900ms" begin="165ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
+        <animate attributeName="width" from="0" to="58.50" dur="900ms" begin="165ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
       </rect>
     </g>
 
@@ -299,6 +303,7 @@
       </linearGradient>
     </defs>
 
+    
     
 
     <g data-trophy-cup="true" stroke-linecap="round" stroke-linejoin="round">
@@ -327,7 +332,7 @@
     </g>
 
     <g transform="translate(598 44)" data-trophy-card="commits">
-      <title>Commits — Ultra Committer — 910 COMMITS</title>
+      <title>Commits — Ultra Committer — 928 COMMITS</title>
       <rect width="108" height="136" rx="9" fill="#24283b" fill-opacity=".68" stroke="#343b58" stroke-width=".9"/>
       <rect x="10" y="1" width="88" height="1.6" rx=".8" fill="#7aa2f7" opacity=".78"/>
       <text x="54" y="15.5" text-anchor="middle" fill="#7aa2f7" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9.5" font-weight="800">Commits</text>
@@ -349,6 +354,7 @@
     </defs>
 
     
+    
 
     <g data-trophy-cup="true" stroke-linecap="round" stroke-linejoin="round">
       <path d="M27 24H73V34C73 49 63 58 50 62C37 58 27 49 27 34V24Z" fill="url(#trophy-bowl-code)" stroke="#7aa2f7" stroke-width="2.8"/>
@@ -368,15 +374,15 @@
     </g>
   </svg></g>
       <text x="54" y="105.5" text-anchor="middle" fill="#38bdae" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.2" font-weight="700">Ultra Committer</text>
-      <text x="54" y="117.5" text-anchor="middle" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.8" font-weight="700">910 COMMITS</text>
+      <text x="54" y="117.5" text-anchor="middle" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.8" font-weight="700">928 COMMITS</text>
       <rect x="15" y="126" width="78" height="3.6" rx="1.8" fill="#343b58"/>
       <rect x="15" y="126" width="0" height="3.6" rx="1.8" fill="#7aa2f7">
-        <animate attributeName="width" from="0" to="63.96" dur="900ms" begin="275ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
+        <animate attributeName="width" from="0" to="66.77" dur="900ms" begin="275ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
       </rect>
     </g>
 
     <g transform="translate(8 188)" data-trophy-card="lines-added">
-      <title>Lines Added — Code Line Writer — 749,992 LINES</title>
+      <title>Lines Added — Code Line Writer — 750,399 LINES</title>
       <rect width="108" height="136" rx="9" fill="#24283b" fill-opacity=".68" stroke="#343b58" stroke-width=".9"/>
       <rect x="10" y="1" width="88" height="1.6" rx=".8" fill="#ff9e64" opacity=".78"/>
       <text x="54" y="15.5" text-anchor="middle" fill="#7aa2f7" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9.5" font-weight="800">Lines Added</text>
@@ -398,6 +404,7 @@
     </defs>
 
     
+    
 
     <g data-trophy-cup="true" stroke-linecap="round" stroke-linejoin="round">
       <path d="M27 24H73V34C73 49 63 58 50 62C37 58 27 49 27 34V24Z" fill="url(#trophy-bowl-lines-added)" stroke="#ff9e64" stroke-width="2.8"/>
@@ -417,10 +424,10 @@
     </g>
   </svg></g>
       <text x="54" y="105.5" text-anchor="middle" fill="#38bdae" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.2" font-weight="700">Code Line Writer</text>
-      <text x="54" y="117.5" text-anchor="middle" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.8" font-weight="700">749,992 LINES</text>
+      <text x="54" y="117.5" text-anchor="middle" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.8" font-weight="700">750,399 LINES</text>
       <rect x="15" y="126" width="78" height="3.6" rx="1.8" fill="#343b58"/>
       <rect x="15" y="126" width="0" height="3.6" rx="1.8" fill="#ff9e64">
-        <animate attributeName="width" from="0" to="39.00" dur="900ms" begin="330ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
+        <animate attributeName="width" from="0" to="39.06" dur="900ms" begin="330ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
       </rect>
     </g>
 
@@ -446,6 +453,7 @@
       </linearGradient>
     </defs>
 
+    
     
 
     <g data-trophy-cup="true" stroke-linecap="round" stroke-linejoin="round">
@@ -496,6 +504,7 @@
     </defs>
 
     
+    
 
     <g data-trophy-cup="true" stroke-linecap="round" stroke-linejoin="round">
       <path d="M27 24H73V34C73 49 63 58 50 62C37 58 27 49 27 34V24Z" fill="url(#trophy-bowl-star)" stroke="#e0af68" stroke-width="2.8"/>
@@ -544,6 +553,7 @@
       </linearGradient>
     </defs>
 
+    
     
 
     <g data-trophy-cup="true" stroke-linecap="round" stroke-linejoin="round">
@@ -594,6 +604,7 @@
     </defs>
 
     
+    
 
     <g data-trophy-cup="true" stroke-linecap="round" stroke-linejoin="round">
       <path d="M27 24H73V34C73 49 63 58 50 62C37 58 27 49 27 34V24Z" fill="url(#trophy-bowl-review)" stroke="#f7768e" stroke-width="2.8"/>
@@ -642,6 +653,7 @@
       </linearGradient>
     </defs>
 
+    
     
 
     <g data-trophy-cup="true" stroke-linecap="round" stroke-linejoin="round">
