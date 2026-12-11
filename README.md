@@ -14,7 +14,7 @@ A self-hosted GitHub profile achievements board. It collects activity and reposi
 | **Repositories** | Owned repositories, excluding forks |
 | **Commits** | Commit contributions in the last 365 days |
 | **PullRequest** | Pull requests authored by the profile (all time) |
-| **Issues** | Issues authored by the profile (all time) |
+| **Issues** | Issues associated with the profile (all time) |
 | **Stars** | Stars earned across owned repositories |
 | **Experience** | Days since the GitHub account was created |
 | **Reviews** | Pull request reviews in the last 365 days |
@@ -37,7 +37,7 @@ Metric windows mirror the GitHub Activity card: commits and pull-request reviews
 - TypeScript
 - GitHub GraphQL API with repository pagination
 - Animated SVG using SMIL (no JavaScript or GIF)
-- GitHub Actions for CI and twice-daily generation
+- GitHub Actions for CI and daily generation
 
 ## Run locally
 
@@ -62,7 +62,7 @@ Never commit `.env` or paste a personal access token into source files.
 1. Add a repository secret named `PROFILE_STATS_TOKEN` under **Settings → Secrets and variables → Actions**.
 2. Give the token `read:user` permission.
 3. Under **Settings → Actions → General → Workflow permissions**, enable **Read and write permissions**.
-4. Run **Actions → Generate Tokyo Night Trophies** once. After that, generation runs every 12 hours.
+4. Run **Actions → Generate Tokyo Night Trophies** once. After that, generation runs daily at 05:15 UTC.
 
 ## Embed in a GitHub profile README
 
