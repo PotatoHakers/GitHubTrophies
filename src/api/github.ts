@@ -128,7 +128,7 @@ const REPOSITORIES_QUERY = `
           stargazerCount
           forkCount
           watchers(first: 1) { totalCount }
-          languages(first: 20, orderBy: { field: SIZE, direction: DESC }) {
+          languages(first: 100, orderBy: { field: SIZE, direction: DESC }) {
             edges {
               size
               node { name }
