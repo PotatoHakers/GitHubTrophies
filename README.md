@@ -29,7 +29,7 @@ The Lines Added trophy sums GitHub contributor-statistics additions for the prof
 
 The trophy layout follows the profile reference: six compact trophies per row, a title above each cup, a rank letter (D, C, B, A, S, or S+) in the cup, a short achievement title, the metric value, and an animated progress bar. Laurel wreaths appear from rank A upward; S and S+ also have a star centered above the cup between the laurel branches. The letter remains inside the cup medallion. Locked, D, C, and B cups have no wreath or star. Every achievement has its own distinct accent colour from the Tokyo Night palette, consistently applied to its cup, wreath (when present), card accent, and progress bar. The styling uses Tokyo Night panels, blue headings, teal labels, and an Inter/Segoe UI sans-serif font.
 
-Ranks: Locked (–), D, C, B, A, S, and S+. Trophies are sorted automatically from the highest earned rank to the lowest.
+Metric windows are explicit: commits and pull-request reviews use a rolling 365-day window; pull requests and issues are lifetime totals, matching the GitHub Readme Stats card. Ranks: Locked (–), D, C, B, A, S, and S+. Trophies are sorted automatically from the highest earned rank to the lowest.
 
 ## Stack
 
@@ -37,7 +37,7 @@ Ranks: Locked (–), D, C, B, A, S, and S+. Trophies are sorted automatically fr
 - TypeScript
 - GitHub GraphQL API with repository pagination
 - Animated SVG using SMIL (no JavaScript or GIF)
-- GitHub Actions for CI and daily generation
+- GitHub Actions for CI and twice-daily generation
 
 ## Run locally
 
@@ -62,7 +62,7 @@ Never commit `.env` or paste a personal access token into source files.
 1. Add a repository secret named `PROFILE_STATS_TOKEN` under **Settings → Secrets and variables → Actions**.
 2. Give the token `read:user` permission.
 3. Under **Settings → Actions → General → Workflow permissions**, enable **Read and write permissions**.
-4. Run **Actions → Generate Tokyo Night Trophies** once. After that, generation runs daily.
+4. Run **Actions → Generate Tokyo Night Trophies** once. After that, generation runs every 12 hours.
 
 ## Embed in a GitHub profile README
 
