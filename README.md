@@ -13,8 +13,8 @@ A self-hosted GitHub profile achievements board. It collects activity and reposi
 | **MultiLanguage** | Distinct programming languages across owned repositories |
 | **Repositories** | Owned repositories, excluding forks |
 | **Commits** | Commit contributions in the last 365 days |
-| **PullRequest** | Pull request contributions in the last 365 days |
-| **Issues** | Issue contributions in the last 365 days |
+| **PullRequest** | Pull requests authored by the profile (all time) |
+| **Issues** | Issues authored by the profile (all time) |
 | **Stars** | Stars earned across owned repositories |
 | **Experience** | Days since the GitHub account was created |
 | **Reviews** | Pull request reviews in the last 365 days |
@@ -29,7 +29,7 @@ The Lines Added trophy sums GitHub contributor-statistics additions for the prof
 
 The trophy layout follows the profile reference: six compact trophies per row, a title above each cup, a rank letter (D, C, B, A, S, or S+) in the cup, a short achievement title, the metric value, and an animated progress bar. Laurel wreaths appear from rank A upward; S and S+ also have a star centered above the cup between the laurel branches. The letter remains inside the cup medallion. Locked, D, C, and B cups have no wreath or star. Every achievement has its own distinct accent colour from the Tokyo Night palette, consistently applied to its cup, wreath (when present), card accent, and progress bar. The styling uses Tokyo Night panels, blue headings, teal labels, and an Inter/Segoe UI sans-serif font.
 
-Metric windows are explicit: commits, pull requests, issues, and pull-request reviews all use a rolling 365-day contribution window. Repository totals, stars, forks, watchers, followers, experience, and lines added are lifetime/current totals. Ranks: Locked (–), D, C, B, A, S, and S+. Trophies are sorted automatically from the highest earned rank to the lowest.
+Metric windows mirror the GitHub Activity card: commits and pull-request reviews use a rolling 365-day contribution window; pull requests and issues are lifetime totals. Repository totals, stars, forks, watchers, followers, experience, and lines added are lifetime/current totals. Ranks: Locked (–), D, C, B, A, S, and S+. Trophies are sorted automatically from the highest earned rank to the lowest.
 
 ## Stack
 
