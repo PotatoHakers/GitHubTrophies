@@ -282,7 +282,7 @@
     </g>
 
     <g transform="translate(480 44)" data-trophy-card="experience">
-      <title>Experience — Intermediate Dev — 1,796 DAYS</title>
+      <title>Experience — Intermediate Dev — 1,797 DAYS</title>
       <rect width="108" height="136" rx="9" fill="#24283b" fill-opacity=".68" stroke="#343b58" stroke-width=".9"/>
       <rect x="10" y="1" width="88" height="1.6" rx=".8" fill="#a9b1d6" opacity=".78"/>
       <text x="54" y="15.5" text-anchor="middle" fill="#7aa2f7" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9.5" font-weight="800">Experience</text>
@@ -324,15 +324,15 @@
     </g>
   </svg></g>
       <text x="54" y="105.5" text-anchor="middle" fill="#38bdae" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.2" font-weight="700">Intermediate Dev</text>
-      <text x="54" y="117.5" text-anchor="middle" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.8" font-weight="700">1,796 DAYS</text>
+      <text x="54" y="117.5" text-anchor="middle" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.8" font-weight="700">1,797 DAYS</text>
       <rect x="15" y="126" width="78" height="3.6" rx="1.8" fill="#343b58"/>
       <rect x="15" y="126" width="0" height="3.6" rx="1.8" fill="#a9b1d6">
-        <animate attributeName="width" from="0" to="74.90" dur="900ms" begin="220ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
+        <animate attributeName="width" from="0" to="75.01" dur="900ms" begin="220ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
       </rect>
     </g>
 
     <g transform="translate(598 44)" data-trophy-card="commits">
-      <title>Commits — Ultra Committer — 928 COMMITS</title>
+      <title>Commits — Ultra Committer — 938 COMMITS</title>
       <rect width="108" height="136" rx="9" fill="#24283b" fill-opacity=".68" stroke="#343b58" stroke-width=".9"/>
       <rect x="10" y="1" width="88" height="1.6" rx=".8" fill="#7aa2f7" opacity=".78"/>
       <text x="54" y="15.5" text-anchor="middle" fill="#7aa2f7" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9.5" font-weight="800">Commits</text>
@@ -374,15 +374,15 @@
     </g>
   </svg></g>
       <text x="54" y="105.5" text-anchor="middle" fill="#38bdae" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.2" font-weight="700">Ultra Committer</text>
-      <text x="54" y="117.5" text-anchor="middle" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.8" font-weight="700">928 COMMITS</text>
+      <text x="54" y="117.5" text-anchor="middle" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.8" font-weight="700">938 COMMITS</text>
       <rect x="15" y="126" width="78" height="3.6" rx="1.8" fill="#343b58"/>
       <rect x="15" y="126" width="0" height="3.6" rx="1.8" fill="#7aa2f7">
-        <animate attributeName="width" from="0" to="66.77" dur="900ms" begin="275ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
+        <animate attributeName="width" from="0" to="68.33" dur="900ms" begin="275ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
       </rect>
     </g>
 
     <g transform="translate(8 188)" data-trophy-card="lines-added">
-      <title>Lines Added — Code Line Writer — 750,399 LINES</title>
+      <title>Lines Added — Code Line Writer — 750,397 LINES</title>
       <rect width="108" height="136" rx="9" fill="#24283b" fill-opacity=".68" stroke="#343b58" stroke-width=".9"/>
       <rect x="10" y="1" width="88" height="1.6" rx=".8" fill="#ff9e64" opacity=".78"/>
       <text x="54" y="15.5" text-anchor="middle" fill="#7aa2f7" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="9.5" font-weight="800">Lines Added</text>
@@ -424,7 +424,7 @@
     </g>
   </svg></g>
       <text x="54" y="105.5" text-anchor="middle" fill="#38bdae" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="8.2" font-weight="700">Code Line Writer</text>
-      <text x="54" y="117.5" text-anchor="middle" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.8" font-weight="700">750,399 LINES</text>
+      <text x="54" y="117.5" text-anchor="middle" fill="#a9b1d6" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="7.8" font-weight="700">750,397 LINES</text>
       <rect x="15" y="126" width="78" height="3.6" rx="1.8" fill="#343b58"/>
       <rect x="15" y="126" width="0" height="3.6" rx="1.8" fill="#ff9e64">
         <animate attributeName="width" from="0" to="39.06" dur="900ms" begin="330ms" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>
