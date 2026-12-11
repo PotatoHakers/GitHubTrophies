@@ -44,6 +44,9 @@ interface GraphQLUser {
   name: string | null;
   createdAt?: string;
   followers?: { totalCount: number };
+  pullRequests?: { totalCount: number };
+  openIssues?: { totalCount: number };
+  closedIssues?: { totalCount: number };
   contributionsCollection?: ContributionCollection;
   repositories?: RepositoryConnection;
 }
@@ -73,6 +76,9 @@ const STATS_QUERY = `
       followers {
         totalCount
       }
+      pullRequests(first: 1) { totalCount }
+      openIssues: issues(states: OPEN) { totalCount }
+      closedIssues: issues(states: CLOSED) { totalCount }
       contributionsCollection(from: $from, to: $to) {
         totalCommitContributions
         totalPullRequestContributions
@@ -99,7 +105,7 @@ const STATS_QUERY = `
           stargazerCount
           forkCount
           watchers(first: 1) { totalCount }
-          languages(first: 20, orderBy: { field: SIZE, direction: DESC }) {
+          languages(first: 100, orderBy: { field: SIZE, direction: DESC }) {
             edges {
               size
               node { name }
@@ -126,7 +132,7 @@ const REPOSITORIES_QUERY = `
           stargazerCount
           forkCount
           watchers(first: 1) { totalCount }
-          languages(first: 20, orderBy: { field: SIZE, direction: DESC }) {
+          languages(first: 100, orderBy: { field: SIZE, direction: DESC }) {
             edges {
               size
               node { name }
@@ -254,8 +260,12 @@ export async function fetchGithubStats(login: string, token: string): Promise<Gi
   const initialRepositories = user.repositories;
   const createdAt = user.createdAt ? new Date(user.createdAt) : null;
   const followers = user.followers?.totalCount;
+  const pullRequests = user.pullRequests?.totalCount;
+  const openIssues = user.openIssues?.totalCount;
+  const closedIssues = user.closedIssues?.totalCount;
 
-  if (!collection || !initialRepositories || !createdAt || !Number.isFinite(createdAt.getTime()) || followers === undefined) {
+  if (!collection || !initialRepositories || !createdAt || !Number.isFinite(createdAt.getTime()) ||
+      followers === undefined || pullRequests === undefined || openIssues === undefined || closedIssues === undefined) {
     throw new Error("GitHub returned an incomplete profile response.");
   }
 
@@ -323,8 +333,8 @@ export async function fetchGithubStats(login: string, token: string): Promise<Gi
     periodStart: start.toISOString().slice(0, 10),
     periodEnd: end.toISOString().slice(0, 10),
     commits: collection.totalCommitContributions,
-    pullRequests: collection.totalPullRequestContributions,
-    issues: collection.totalIssueContributions,
+    pullRequests,
+    issues: openIssues + closedIssues,
     reviews: collection.totalPullRequestReviewContributions,
     stars,
     repositories: initialRepositories.totalCount,

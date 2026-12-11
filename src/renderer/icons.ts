@@ -35,6 +35,30 @@ const LAUREL_WREATH = `
   </g>
 `;
 
+/**
+ * S and S+ rank ornaments are intentionally limited to the SVG artwork.
+ * Their transforms preserve the approved preview proportions and spacing.
+ */
+function rankStarMarkup(rankLetter: string, accentColor: string): string {
+  if (rankLetter === "S") {
+    return `
+      <g transform="translate(50 9.5) scale(1.5) translate(-50 -12.745)" data-rank-star="S" aria-label="S rank star">
+        <polygon points="50.00,7.50 51.50,11.24 55.52,11.51 52.43,14.09 53.41,17.99 50.00,15.85 46.59,17.99 47.57,14.09 44.48,11.51 48.50,11.24"
+          fill="${accentColor}" stroke="#ffffff" stroke-opacity=".62" stroke-width=".8" stroke-linejoin="round"/>
+      </g>`;
+  }
+
+  if (rankLetter === "S+") {
+    return `
+      <g transform="translate(50 4.019375) scale(1.3125) translate(-50 -11.19)" data-rank-star="S+" aria-label="S+ rank star">
+        <polygon points="50.00,5.50 52.35,10.76 58.65,11.19 53.80,15.24 55.35,21.36 50.00,18.00 44.65,21.36 46.20,15.24 41.35,11.19 47.65,10.76"
+          fill="${accentColor}" stroke="#ffffff" stroke-opacity=".62" stroke-width=".8" stroke-linejoin="round"/>
+      </g>`;
+  }
+
+  return "";
+}
+
 /** Uses each achievement's unique accent; rank letters are plain and laurels start at A. */
 export function iconMarkup(
   icon: AchievementDefinition["icon"],
@@ -46,8 +70,10 @@ export function iconMarkup(
   const id = icon.replace(/[^a-z0-9-]/gi, "");
   const showWreath = ["A", "S", "S+"].includes(rankLetter);
   const wreath = showWreath ? LAUREL_WREATH.replaceAll("currentColor", accentColor) : "";
+  const rankStar = rankStarMarkup(rankLetter, accentColor);
+  const starCanOverflow = rankLetter === "S+" ? ' overflow="visible"' : "";
 
-  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" data-rank-style="${rankLetter}">
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100"${starCanOverflow} role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" data-rank-style="${rankLetter}">
     <defs>
       <linearGradient id="trophy-bowl-${id}" x1="26" y1="20" x2="76" y2="62" gradientUnits="userSpaceOnUse">
         <stop offset="0" stop-color="${accentColor}"/>
@@ -65,6 +91,7 @@ export function iconMarkup(
     </defs>
 
     ${wreath}
+    ${rankStar}
 
     <g data-trophy-cup="true" stroke-linecap="round" stroke-linejoin="round">
       <path d="M27 24H73V34C73 49 63 58 50 62C37 58 27 49 27 34V24Z" fill="url(#trophy-bowl-${id})" stroke="${accentColor}" stroke-width="2.8"/>

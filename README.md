@@ -4,7 +4,7 @@ A self-hosted GitHub profile achievements board. It collects activity and reposi
 
 ## Preview
 
-![Animated Tokyo Night trophies](https://raw.githubusercontent.com/PotatoHakers/GitHubTrophies/feature/trophy-individual-colors-clean-ranks/dist/trophies-preview.svg)
+![Animated Tokyo Night trophies](https://raw.githubusercontent.com/PotatoHakers/GitHubTrophies/master/dist/trophies-preview.svg)
 
 ## The 12 trophies
 
@@ -13,8 +13,8 @@ A self-hosted GitHub profile achievements board. It collects activity and reposi
 | **MultiLanguage** | Distinct programming languages across owned repositories |
 | **Repositories** | Owned repositories, excluding forks |
 | **Commits** | Commit contributions in the last 365 days |
-| **PullRequest** | Pull request contributions in the last 365 days |
-| **Issues** | Issue contributions in the last 365 days |
+| **PullRequest** | Pull requests authored by the profile (all time) |
+| **Issues** | Issues associated with the profile (all time) |
 | **Stars** | Stars earned across owned repositories |
 | **Experience** | Days since the GitHub account was created |
 | **Reviews** | Pull request reviews in the last 365 days |
@@ -27,9 +27,9 @@ A self-hosted GitHub profile achievements board. It collects activity and reposi
 
 The Lines Added trophy sums GitHub contributor-statistics additions for the profile account across owned repositories. This measures cumulative added lines, not the current size of the codebase. It includes additions to tracked text and documentation files too, so it is not a source-code-only LOC count. GitHub excludes merge commits and empty commits, and reports zero additions/deletions for repositories with 10,000 or more commits.
 
-The trophy layout follows the profile reference: six compact trophies per row, a title above each cup, a rank letter (D, C, B, A, S, or S+) in the cup, a short achievement title, the metric value, and an animated progress bar. The cup has no diamond or star rank ornaments: the letter is the only rank mark. Laurel wreaths appear from rank A upward; locked, D, C, and B cups have no wreath. Every achievement has its own distinct accent colour from the Tokyo Night palette, consistently applied to its cup, wreath (when present), card accent, and progress bar. The styling uses Tokyo Night panels, blue headings, teal labels, and an Inter/Segoe UI sans-serif font.
+The trophy layout follows the profile reference: six compact trophies per row, a title above each cup, a rank letter (D, C, B, A, S, or S+) in the cup, a short achievement title, the metric value, and an animated progress bar. Laurel wreaths appear from rank A upward; S and S+ also have a star centered above the cup between the laurel branches. The letter remains inside the cup medallion. Locked, D, C, and B cups have no wreath or star. Every achievement has its own distinct accent colour from the Tokyo Night palette, consistently applied to its cup, wreath (when present), card accent, and progress bar. The styling uses Tokyo Night panels, blue headings, teal labels, and an Inter/Segoe UI sans-serif font.
 
-Ranks: Locked (–), D, C, B, A, S, and S+. Trophies are sorted automatically from the highest earned rank to the lowest.
+Metric windows mirror the GitHub Activity card: commits and pull-request reviews use a rolling 365-day contribution window; pull requests and issues are lifetime totals. Repository totals, stars, forks, watchers, followers, experience, and lines added are lifetime/current totals. Ranks: Locked (–), D, C, B, A, S, and S+. Trophies are sorted automatically from the highest earned rank to the lowest.
 
 ## Stack
 
@@ -62,7 +62,7 @@ Never commit `.env` or paste a personal access token into source files.
 1. Add a repository secret named `PROFILE_STATS_TOKEN` under **Settings → Secrets and variables → Actions**.
 2. Give the token `read:user` permission.
 3. Under **Settings → Actions → General → Workflow permissions**, enable **Read and write permissions**.
-4. Run **Actions → Generate Tokyo Night Trophies** once. After that, generation runs daily.
+4. Run **Actions → Generate Tokyo Night Trophies** once. After that, generation runs daily at 05:15 UTC.
 
 ## Embed in a GitHub profile README
 
