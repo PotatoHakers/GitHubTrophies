@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { sumContributorLinesAdded } from "./github.js";
+import { fetchGithubStats, sumContributorLinesAdded } from "./github.js";
 
 test("sums weekly additions for the matching GitHub contributor only", () => {
   const result = sumContributorLinesAdded([
@@ -23,4 +23,45 @@ test("sums weekly additions for the matching GitHub contributor only", () => {
 
 test("returns zero when the account has no contributor entries", () => {
   assert.equal(sumContributorLinesAdded([], "PotatoHakers"), 0);
+});
+
+
+test("uses lifetime pull request and issue totals", async () => {
+  const originalFetch = globalThis.fetch;
+  const user = {
+    login: "tester",
+    name: "Test User",
+    createdAt: "2020-01-01T00:00:00.000Z",
+    followers: { totalCount: 5 },
+    pullRequests: { totalCount: 104 },
+    openIssues: { totalCount: 12 },
+    closedIssues: { totalCount: 44 },
+    contributionsCollection: {
+      totalCommitContributions: 910,
+      totalPullRequestReviewContributions: 4,
+      contributionCalendar: {
+        totalContributions: 1_481,
+        weeks: [],
+      },
+    },
+    repositories: {
+      totalCount: 0,
+      pageInfo: { hasNextPage: false, endCursor: null },
+      nodes: [],
+    },
+  };
+
+  globalThis.fetch = async () => new Response(JSON.stringify({ data: { user } }), {
+    status: 200,
+    headers: { "Content-Type": "application/json" },
+  });
+
+  try {
+    const stats = await fetchGithubStats("tester", "test-token");
+    assert.equal(stats.pullRequests, 104);
+    assert.equal(stats.issues, 56);
+    assert.equal(stats.commits, 910, "commit count remains the rolling-period contribution total");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
